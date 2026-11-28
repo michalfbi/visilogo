@@ -66,7 +66,7 @@
     "start": "craco start",
     "build": "craco build",
     "test": "craco test",
-    "postbuild": "react-snap"
+    "postbuild": "react-snap && node scripts/postbuild.js"
   },
   "browserslist": {
     "production": [
@@ -99,16 +99,31 @@
   "reactSnap": {
     "include": [
       "/",
+      "/strony-internetowe-kielce",
+      "/naprawa-stron-internetowych",
+      "/opieka-nad-strona",
+      "/cennik",
+      "/proces",
       "/blog",
+      "/blog/ile-kosztuje-strona-internetowa-kielce",
+      "/blog/objawy-ze-strona-wymaga-naprawy",
+      "/blog/strona-wolno-sie-laduje",
+      "/blog/naprawa-czy-nowa-strona",
+      "/zamowienie/strona-wizytowka",
+      "/zamowienie/strona-firmowa",
+      "/zamowienie/strona-rozbudowana",
+      "/zamowienie/szybka-naprawa",
+      "/zamowienie/naprawa-i-przyspieszenie",
+      "/zamowienie/odswiezenie-strony",
+      "/zamowienie/opieka",
+      "/zamowienie/opieka-plus",
+      "/zamowienie/pakiet-godzin",
       "/pojedynek",
       "/skaner",
       "/szpieg-reklam",
       "/generator-qr",
       "/baza-promptow",
-      "/komisy",
-      "/trucki",
-      "/busy",
-      "/proces"
+      "/polityka-prywatnosci"
     ],
     "puppeteerArgs": [
       "--no-sandbox",

@@ -3,8 +3,10 @@ import { ExternalLink } from 'lucide-react';
 import ConsentCheckbox from './ConsentCheckbox';
 import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
+import Seo from './Seo';
+import PrivacyNote from './PrivacyNote';
+import { WEBHOOK_URL } from '../lib/site';
 
-const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 
 const SCAN_STEPS = [
   'Łączymy się z publiczną Biblioteką reklam Meta…',
@@ -58,11 +60,6 @@ const AdsSpy = () => {
       return;
     }
 
-    if (!marketingConsent) {
-      setFormError('Aby kontynuować, musisz wyrazić zgodę na otrzymywanie materiałów marketingowych.');
-      return;
-    }
-
     setFormError('');
     setStatus('scanning');
     setProgress(0);
@@ -78,9 +75,9 @@ const AdsSpy = () => {
       body: JSON.stringify({
         form_type: "Lead z Narzędzia: Szpieg Reklam",
         email_klienta: email.trim(),
-        marketing_consent: true,
+        marketing_consent: marketingConsent,
         szpiegowana_firma: competitor.trim(),
-        message: `BINGO! Klient zostawił maila: ${email.trim()} i szpieguje reklamy firmy: "${competitor.trim()}". To idealny moment na uderzenie z ofertą!`
+        message: `Szpieg reklam, sprawdzana firma: ${competitor.trim()}.`
       })
     }).catch(e => console.error("Webhook error", e));
   };
@@ -89,10 +86,15 @@ const AdsSpy = () => {
 
   return (
     <>
+      <Seo
+        title="Szpieg reklam: zobacz reklamy konkurencji na Facebooku | VisiLogo"
+        description="Darmowe narzędzie: wpisz nazwę konkurenta i zobacz jego aktywne reklamy w publicznej Bibliotece reklam Meta."
+        path="/szpieg-reklam"
+      />
       <PageHead
         crumbs={[{ label: 'Narzędzia' }, { label: 'Szpieg reklam' }]}
         title="Zobacz reklamy, które puszcza Twoja konkurencja."
-        lead="Wpisz nazwę rywala, a przygotujemy wyszukiwanie w oficjalnej, publicznej Bibliotece reklam Meta. Zobaczysz wszystkie jego aktywne reklamy na Facebooku i Instagramie."
+        lead="Wpisz nazwę konkurenta, a przygotujemy wyszukiwanie w oficjalnej, publicznej Bibliotece reklam Meta. Zobaczysz wszystkie jego aktywne reklamy na Facebooku i Instagramie."
         aside={
           <div className="tool-card crop crop--sheet">
             {status === 'idle' && (
@@ -111,10 +113,11 @@ const AdsSpy = () => {
                     {formError}
                   </p>
                 )}
-                <button type="submit" className="btn btn--primary btn--block" disabled={!marketingConsent}>
+                <button type="submit" className="btn btn--primary btn--block">
                   Przygotuj wyszukiwanie
                 </button>
                 <p className="note">Korzystamy wyłącznie z publicznych danych Meta.</p>
+                <PrivacyNote purpose="aby udostępnić narzędzie" />
               </form>
             )}
             {scanning && (
@@ -162,10 +165,10 @@ const AdsSpy = () => {
 
       {status === 'complete' ? (
         <CtaBand
-          title="Oni już tam są. A Ty?"
-          text="Jeśli widzisz ich reklamy, wydają budżet, żeby codziennie pokazywać się Twoim klientom. Skoro znasz już ich strategię, zbudujmy kampanię, która przejmie ten ruch."
-          primary={{ href: '/#contact', label: 'Zleć nam zbadanie Twojego rynku' }}
-          secondary={null}
+          title="Reklama prowadzi na stronę. Czy Twoja jest gotowa?"
+          text="Konkurent płaci za kliknięcia, a o tym, czy klient zadzwoni, decyduje strona, na którą trafia. Sprawdzimy bezpłatnie, jak Twoja wypada na telefonie."
+          primary={{ href: '/#contact', label: 'Zamów bezpłatną diagnozę' }}
+          secondary={{ href: '/pojedynek', label: 'Porównaj szybkość stron' }}
         />
       ) : (
         <ToolsStrip current="/szpieg-reklam" />

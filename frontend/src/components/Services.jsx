@@ -1,35 +1,32 @@
 import React from 'react';
-import { mockServices } from '../mock';
+import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { services } from '../data/offer';
 import { nb } from '../lib/typo';
-
-// The lowest single-service price for each service, from the a la carte list in mock.js.
-const fromPrice = {
-  branding: 'od 990 PLN',
-  'social-media': 'od 350 PLN',
-  websites: 'od 600 PLN',
-  campaigns: 'od 600 PLN',
-};
 
 const Services = () => (
   <section id="services" className="section" aria-labelledby="services-title">
     <div className="container services">
       <div className="services__head">
-        <h2 id="services-title">{nb('Cztery usługi, jeden zespół')}</h2>
-        <p className="lead">{nb('Nie musisz szukać grafika w Kielcach, programisty w Krakowie i agencji reklamowej w Warszawie. Logo, strona i reklamy powstają w jednym miejscu, z jedną osobą do kontaktu.')}</p>
-        <a href="#pricing" className="link">
-          Ceny pakietów i pojedynczych usług
-        </a>
+        <h2 id="services-title">{nb('Robimy strony. Nowe i te do naprawy.')}</h2>
+        <p className="lead">{nb('Nie zajmujemy się wszystkim naraz. Budujemy strony internetowe dla lokalnych firm, naprawiamy te, które zawodzą, i pilnujemy ich po starcie.')}</p>
+        <Link to="/cennik" className="link">
+          Pełny cennik
+        </Link>
       </div>
 
       <ol className="services__grid">
-        {mockServices.map((service) => (
+        {services.map((service) => (
           <li key={service.id} className="service">
             <h3>{nb(service.title)}</h3>
             <p>{nb(service.description)}</p>
-            <p className="service__gain">{nb(service.details)}</p>
+            <p className="service__gain">{nb(service.gain)}</p>
             <p className="service__price">
-              <span className="label">Jako pojedyncza usługa</span>
-              <span>{fromPrice[service.id]}</span>
+              <span>{service.price}</span>
+              <Link to={service.href} className="link service__more">
+                {service.cta}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </p>
           </li>
         ))}

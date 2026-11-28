@@ -1,0 +1,377 @@
+// The whole offer in one file: what VisiLogo sells, for how much, and on what terms.
+// Prices are net (PLN). Change a price here and every page follows.
+
+export const services = [
+  {
+    id: 'nowa-strona',
+    title: 'Nowa strona internetowa',
+    description:
+      'Strona wizytówka albo serwis z podstronami. Projekt pod Twoją branżę, treści ułożone pod klienta, wersja na telefon i podstawy widoczności w Google.',
+    gain: 'Dostajesz stronę gotową do działania: z domeną, certyfikatem SSL, formularzem i statystykami.',
+    price: 'od 1 900 zł netto',
+    href: '/strony-internetowe-kielce',
+    cta: 'Pakiety stron',
+  },
+  {
+    id: 'naprawa',
+    title: 'Naprawa strony',
+    description:
+      'Strona nie działa, wyświetla błąd, rozjeżdża się na telefonie albo ładuje się za długo? Najpierw bezpłatnie sprawdzamy przyczynę, potem podajemy cenę.',
+    gain: 'Płacisz za naprawę, nie za szukanie. Na wykonaną naprawę dajemy 30 dni gwarancji.',
+    price: 'od 290 zł netto',
+    href: '/naprawa-stron-internetowych',
+    cta: 'Jak naprawiamy',
+  },
+  {
+    id: 'odswiezenie',
+    title: 'Odświeżenie strony',
+    description:
+      'Strona działa, ale wygląda jak sprzed dziesięciu lat. Zostawiamy adres i treści, zmieniamy wygląd, układ i szybkość ładowania.',
+    gain: 'Szybciej i taniej niż budowa od zera. Zachowujemy adresy podstron, żeby nie stracić widoczności w Google.',
+    price: 'od 2 400 zł netto',
+    href: '/naprawa-stron-internetowych#odswiezenie',
+    cta: 'Zakres odświeżenia',
+  },
+  {
+    id: 'opieka',
+    title: 'Opieka nad stroną',
+    description:
+      'Aktualizacje, kopie zapasowe, monitoring i drobne zmiany w treści. Ktoś pilnuje strony, żebyś o awarii nie dowiadywał się od klienta.',
+    gain: 'Stała miesięczna kwota zamiast nagłego rachunku za awarię.',
+    price: 'od 149 zł netto miesięcznie',
+    href: '/opieka-nad-strona',
+    cta: 'Pakiety opieki',
+  },
+];
+
+export const sitePlans = [
+  {
+    id: 'strona-wizytowka',
+    name: 'Wizytówka',
+    price: '1 900',
+    fixed: true,
+    range: 'jedna długa strona, do 6 sekcji',
+    desc: 'Dla firm, które potrzebują prostej strony z ofertą i kontaktem.',
+    meta: [
+      ['Termin', '7–10 dni roboczych'],
+      ['Poprawki', '2 rundy w cenie'],
+    ],
+    features: [
+      'Strona na jednej podstronie, do 6 sekcji',
+      'Projekt dopasowany do Twojej branży',
+      'Wersja na telefon i tablet',
+      'Formularz kontaktowy i przycisk „Zadzwoń”',
+      'Mapa dojazdu i godziny otwarcia',
+      'Certyfikat SSL i podpięcie domeny',
+      'Podstawowe ustawienia pod Google',
+      'Statystyki odwiedzin',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Zakres, cena i termin na piśmie' },
+      { title: 'Projekt', desc: 'Pierwszy ekran do akceptacji' },
+      { title: 'Start', desc: 'Domena, SSL i statystyki' },
+    ],
+  },
+  {
+    id: 'strona-firmowa',
+    name: 'Strona firmowa',
+    price: '3 900',
+    fixed: true,
+    highlight: true,
+    range: 'do 6 podstron, każda kolejna 250 zł',
+    desc: 'Dla firm z kilkoma usługami, które chcą być znajdowane w Google.',
+    meta: [
+      ['Termin', '2–3 tygodnie'],
+      ['Poprawki', '3 rundy w cenie'],
+    ],
+    features: [
+      'Do 6 podstron: oferta, o firmie, realizacje, kontakt',
+      'Osobna podstrona dla każdej głównej usługi',
+      'Projekt pierwszego ekranu do akceptacji przed budową',
+      'Wersja na telefon i tablet',
+      'Formularze z powiadomieniem na e-mail',
+      'Ustawienia pod wyszukiwania „usługa + miasto”',
+      'Mapa strony i dane o firmie dla Google',
+      'Statystyki odwiedzin i zapytań',
+      'Certyfikat SSL i podpięcie domeny',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Zakres, cena i termin na piśmie' },
+      { title: 'Struktura i projekt', desc: 'Układ podstron i pierwszy ekran' },
+      { title: 'Budowa i start', desc: 'Adres testowy, poprawki, uruchomienie' },
+    ],
+  },
+  {
+    id: 'strona-rozbudowana',
+    name: 'Strona rozbudowana',
+    price: '6 900',
+    range: 'zależnie od liczby podstron i integracji',
+    desc: 'Dla firm z szeroką ofertą, rezerwacjami albo kilkoma lokalizacjami.',
+    meta: [
+      ['Termin', '4–6 tygodni'],
+      ['Poprawki', '3 rundy w cenie'],
+    ],
+    features: [
+      'Do 15 podstron oraz blog lub aktualności',
+      'Teksty na całą stronę w cenie',
+      'Rezerwacje, zapisy online lub kalkulator wyceny',
+      'Galeria realizacji z podziałem na kategorie',
+      'Połączenie formularzy z pocztą lub CRM',
+      'Ustawienia pod Google dla każdej podstrony',
+      'Wersja na telefon i tablet',
+      '3 miesiące opieki nad stroną w cenie',
+    ],
+    steps: [
+      { title: 'Rozmowa i plan', desc: 'Lista podstron i funkcji' },
+      { title: 'Treści i projekt', desc: 'Teksty, układ, wygląd' },
+      { title: 'Budowa i start', desc: 'Testy, poprawki, uruchomienie' },
+    ],
+  },
+];
+
+export const repairPlans = [
+  {
+    id: 'szybka-naprawa',
+    name: 'Szybka naprawa',
+    price: '290',
+    range: 'dokładną cenę podajemy po bezpłatnej diagnozie',
+    desc: 'Jedna konkretna usterka: błąd na stronie, niedziałający formularz, rozjechany układ.',
+    meta: [
+      ['Termin', 'zwykle 1–3 dni robocze'],
+      ['Gwarancja', '30 dni'],
+    ],
+    features: [
+      'Bezpłatna diagnoza przed wyceną',
+      'Naprawa jednej zgłoszonej usterki',
+      'Kopia zapasowa strony przed zmianami',
+      'Test na telefonie i komputerze po naprawie',
+      'Krótki opis przyczyny i tego, co zmieniliśmy',
+    ],
+    steps: [
+      { title: 'Zgłoszenie', desc: 'Adres strony i opis problemu' },
+      { title: 'Diagnoza i cena', desc: 'Bezpłatnie, przed startem' },
+      { title: 'Naprawa', desc: 'Kopia, poprawka, test' },
+    ],
+  },
+  {
+    id: 'naprawa-i-przyspieszenie',
+    name: 'Naprawa i przyspieszenie',
+    price: '1 190',
+    fixed: true,
+    highlight: true,
+    range: 'dla stron do 10 podstron',
+    desc: 'Dla stron, które działają, ale wolno, z błędami i słabo na telefonie.',
+    meta: [
+      ['Termin', 'do 7 dni roboczych'],
+      ['Gwarancja', '30 dni'],
+    ],
+    features: [
+      'Przegląd całej strony z listą usterek',
+      'Naprawa do 5 zgłoszonych usterek',
+      'Przyspieszenie ładowania: obrazy, skrypty, pamięć podręczna',
+      'Poprawki widoku na telefonie',
+      'Sprawdzenie formularzy i linków',
+      'Aktualizacje i kopia zapasowa',
+      'Raport „przed i po” z testu Google PageSpeed',
+    ],
+    steps: [
+      { title: 'Przegląd', desc: 'Lista usterek i pomiar szybkości' },
+      { title: 'Naprawa', desc: 'Usterki, szybkość, widok na telefonie' },
+      { title: 'Raport', desc: 'Wyniki przed i po' },
+    ],
+  },
+  {
+    id: 'odswiezenie-strony',
+    name: 'Odświeżenie strony',
+    price: '2 400',
+    range: 'zależnie od liczby podstron',
+    desc: 'Strona działa, ale wygląda staro. Nowy wygląd na tych samych treściach.',
+    meta: [
+      ['Termin', '2–3 tygodnie'],
+      ['Poprawki', '2 rundy w cenie'],
+    ],
+    features: [
+      'Nowy projekt graficzny strony',
+      'Zachowane treści i adresy podstron',
+      'Wersja na telefon i tablet',
+      'Przyspieszenie ładowania',
+      'Nowe formularze i przyciski kontaktu',
+      'Przekierowania starych adresów',
+      'Statystyki odwiedzin',
+    ],
+    steps: [
+      { title: 'Przegląd', desc: 'Co zostaje, co się zmienia' },
+      { title: 'Projekt', desc: 'Nowy wygląd do akceptacji' },
+      { title: 'Wdrożenie', desc: 'Podmiana bez przerwy w działaniu' },
+    ],
+  },
+];
+
+export const carePlans = [
+  {
+    id: 'opieka',
+    name: 'Opieka',
+    price: '149',
+    fixed: true,
+    unit: 'zł / mies.',
+    desc: 'Strona jest aktualna, ma kopie zapasowe i ktoś reaguje, gdy przestanie działać.',
+    meta: [
+      ['Start', 'w 3 dni robocze'],
+      ['Umowa', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Aktualizacje systemu strony i wtyczek co miesiąc',
+      'Kopia zapasowa co tydzień',
+      'Monitoring działania strony',
+      'Pilnowanie certyfikatu SSL i domeny',
+      '30 minut zmian w treści miesięcznie',
+      'Reakcja na awarię w 1 dzień roboczy',
+    ],
+    steps: [
+      { title: 'Przegląd', desc: 'Stan strony na start' },
+      { title: 'Zabezpieczenie', desc: 'Kopie i monitoring' },
+      { title: 'Co miesiąc', desc: 'Aktualizacje i zmiany' },
+    ],
+  },
+  {
+    id: 'opieka-plus',
+    name: 'Opieka Plus',
+    price: '290',
+    fixed: true,
+    highlight: true,
+    unit: 'zł / mies.',
+    desc: 'Dla firm, które często zmieniają ofertę, ceny albo zdjęcia.',
+    meta: [
+      ['Start', 'w 3 dni robocze'],
+      ['Umowa', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Wszystko z pakietu Opieka',
+      '2 godziny zmian w treści miesięcznie',
+      'Kopia zapasowa codziennie',
+      'Raport miesięczny: odwiedziny i zapytania',
+      'Test szybkości co kwartał z poprawkami',
+      'Reakcja na awarię tego samego dnia roboczego',
+    ],
+    steps: [
+      { title: 'Przegląd', desc: 'Stan strony na start' },
+      { title: 'Zabezpieczenie', desc: 'Kopie i monitoring' },
+      { title: 'Co miesiąc', desc: 'Zmiany, raport, aktualizacje' },
+    ],
+  },
+  {
+    id: 'pakiet-godzin',
+    name: 'Pakiet 5 godzin',
+    price: '690',
+    fixed: true,
+    range: 'jednorazowo, bez abonamentu',
+    desc: 'Dla firm, które nie chcą abonamentu, a mają listę zmian do zrobienia.',
+    meta: [
+      ['Ważność', '6 miesięcy'],
+      ['Rozliczenie', 'co 15 minut'],
+    ],
+    features: [
+      '5 godzin prac na stronie',
+      'Zmiany w treści, zdjęciach i układzie',
+      'Drobne naprawy i poprawki',
+      'Podsumowanie wykonanych prac',
+    ],
+    steps: [
+      { title: 'Lista zmian', desc: 'Wysyłasz, co trzeba zrobić' },
+      { title: 'Realizacja', desc: 'Zmiany na stronie' },
+      { title: 'Rozliczenie', desc: 'Ile czasu zostało' },
+    ],
+  },
+];
+
+export const planSets = [
+  {
+    id: 'strony',
+    tab: 'Nowa strona',
+    title: 'Pakiety stron internetowych',
+    description: 'Stała cena za jasno opisany zakres. Wybierz pakiet najbliższy Twojej sytuacji, szczegóły potwierdzimy w rozmowie.',
+    plans: sitePlans,
+    terms: [
+      'Ceny netto, doliczamy 23% VAT',
+      'Płatność 50% na start i 50% po odbiorze',
+      'Umowa i faktura VAT',
+      '12 miesięcy gwarancji na działanie strony',
+    ],
+    more: { href: '/strony-internetowe-kielce', label: 'Co wchodzi w skład strony' },
+  },
+  {
+    id: 'naprawa',
+    tab: 'Naprawa',
+    title: 'Naprawa i odświeżenie strony',
+    description: 'Diagnoza jest bezpłatna. Cenę naprawy znasz, zanim cokolwiek zmienimy na stronie.',
+    plans: repairPlans,
+    terms: [
+      'Ceny netto, doliczamy 23% VAT',
+      'Diagnoza bezpłatna i bez zobowiązań',
+      'Szybka naprawa płatna po wykonaniu',
+      '30 dni gwarancji na wykonaną naprawę',
+    ],
+    more: { href: '/naprawa-stron-internetowych', label: 'Jak wygląda naprawa' },
+  },
+  {
+    id: 'opieka',
+    tab: 'Opieka',
+    title: 'Opieka nad stroną',
+    description: 'Stała miesięczna kwota za aktualizacje, kopie zapasowe i zmiany w treści. Dla stron zrobionych u nas i gdzie indziej.',
+    plans: carePlans,
+    terms: [
+      'Ceny netto, doliczamy 23% VAT',
+      'Abonament od 3 miesięcy, potem miesięczne wypowiedzenie',
+      'Hosting i domenę opłacasz u dostawcy',
+      'Niewykorzystany czas nie przechodzi na kolejny miesiąc',
+    ],
+    more: { href: '/opieka-nad-strona', label: 'Co obejmuje opieka' },
+  },
+];
+
+export const allPlans = [...sitePlans, ...repairPlans, ...carePlans];
+
+// Single jobs that do not need a package.
+export const singleJobs = [
+  {
+    category: 'Pojedyncze naprawy',
+    items: [
+      { name: 'Usunięcie wirusa i zabezpieczenie strony', price: 'od 690 zł', desc: 'Czyszczenie plików i bazy, zmiana haseł, zabezpieczenia.' },
+      { name: 'Przyspieszenie strony', price: '690 zł', desc: 'Obrazy, skrypty, pamięć podręczna, pomiar przed i po.' },
+      { name: 'Dostosowanie strony do telefonów', price: 'od 490 zł', desc: 'Układ, czcionki i przyciski na małym ekranie.' },
+      { name: 'Przeniesienie strony na inny hosting', price: '390 zł', desc: 'Pliki, baza, domena i poczta bez przerwy w działaniu.' },
+      { name: 'Certyfikat SSL i komunikat „Niezabezpieczona”', price: '190 zł', desc: 'Instalacja certyfikatu i poprawa adresów na stronie.' },
+      { name: 'Godzina prac na stronie', price: '150 zł', desc: 'Zmiany i poprawki rozliczane co 15 minut.' },
+    ],
+  },
+  {
+    category: 'Dodatki do strony',
+    items: [
+      { name: 'Dodatkowa podstrona', price: '250 zł', desc: 'Kolejna usługa, lokalizacja lub wpis.' },
+      { name: 'Teksty na stronę', price: 'od 600 zł', desc: 'Napisanie treści od zera na podstawie rozmowy.' },
+      { name: 'Logo dla firmy', price: 'od 990 zł', desc: 'Znak, kolory i pliki do druku oraz internetu.' },
+      { name: 'Wersja językowa strony', price: 'od 600 zł', desc: 'Druga wersja strony z przełącznikiem języka.' },
+      { name: 'Konfiguracja wizytówki Google', price: '390 zł', desc: 'Kategorie, usługi, zdjęcia, obszar działania.' },
+      { name: 'Firmowa poczta w domenie', price: '190 zł', desc: 'Skrzynki typu biuro@twojafirma.pl.' },
+    ],
+  },
+];
+
+export const homeProcess = [
+  {
+    title: 'Rozmowa i wycena',
+    desc: 'Dzwonisz albo zostawiasz kontakt. Rozmawiamy w Kielcach, u Ciebie w firmie albo online. W ciągu jednego dnia roboczego dostajesz cenę i termin na piśmie.',
+  },
+  {
+    title: 'Projekt',
+    desc: 'Układamy strukturę strony i pokazujemy projekt pierwszego ekranu. Akceptujesz kierunek, zanim powstanie reszta.',
+  },
+  {
+    title: 'Budowa i poprawki',
+    desc: 'Budujemy stronę na adresie testowym. Oglądasz ją na telefonie i komputerze, a poprawki zgłaszasz w ramach rund z pakietu.',
+  },
+  {
+    title: 'Start i opieka',
+    desc: 'Podpinamy domenę, certyfikat SSL i statystyki. Po starcie możesz zostać w opiece albo prowadzić stronę samodzielnie.',
+  },
+];

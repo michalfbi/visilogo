@@ -3,7 +3,17 @@
   publish = "build"
   command = "yarn build"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Redirects live in frontend/public/_redirects. Every page is prerendered at build time,
+# so there is no catch-all rule: unknown addresses get 404.html with a real 404 status.
+
+[[headers]]
+  for = "/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"

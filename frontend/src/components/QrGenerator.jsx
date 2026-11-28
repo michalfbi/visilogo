@@ -3,8 +3,10 @@ import { Download, Loader2 } from 'lucide-react';
 import ConsentCheckbox from './ConsentCheckbox';
 import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
+import Seo from './Seo';
+import PrivacyNote from './PrivacyNote';
+import { WEBHOOK_URL } from '../lib/site';
 
-const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 
 const QrGenerator = () => {
   const [inputValue, setInputValue] = useState('');
@@ -25,8 +27,8 @@ const QrGenerator = () => {
 
   const handleGenerate = (e) => {
     e.preventDefault();
-    if (!inputValue || !email.trim() || !marketingConsent) {
-      setError(!inputValue ? 'Wpisz adres do wygenerowania kodu QR.' : !email.trim() ? 'Podaj adres e-mail.' : 'Aby kontynuować, musisz wyrazić zgodę na otrzymywanie materiałów marketingowych.');
+    if (!inputValue || !email.trim()) {
+      setError(!inputValue ? 'Wpisz adres do wygenerowania kodu QR.' : 'Podaj adres e-mail.');
       return;
     }
 
@@ -43,9 +45,9 @@ const QrGenerator = () => {
       body: JSON.stringify({
         form_type: "Lead z Narzędzia: Generator QR",
         email_klienta: email.trim(),
-        marketing_consent: true,
+        marketing_consent: marketingConsent,
         wpisane_dane: targetData,
-        message: `Klient właśnie generuje kod QR dla adresu: ${targetData}. Prawdopodobnie robi wizytówki, baner lub okleja auto!`
+        message: `Generator QR, adres: ${targetData}.`
       })
     }).catch(e => console.error("Webhook error", e));
 
@@ -77,6 +79,11 @@ const QrGenerator = () => {
 
   return (
     <>
+      <Seo
+        title="Generator kodów QR: darmowy, bez znaków wodnych | VisiLogo"
+        description="Darmowy generator kodów QR do druku: wizytówki, ulotki, banery, oklejenie auta. Plik PNG 500 × 500 bez znaków wodnych."
+        path="/generator-qr"
+      />
       <PageHead
         crumbs={[{ label: 'Narzędzia' }, { label: 'Generator QR' }]}
         title="Darmowy generator kodów QR"
@@ -104,12 +111,13 @@ const QrGenerator = () => {
                   <input id="qr-email" className="input" type="email" autoComplete="email" inputMode="email" placeholder="kontakt@twojafirma.pl" value={email} onChange={(e) => setEmail(e.target.value)} required disabled={loading} />
                 </div>
                 <ConsentCheckbox marketingConsent={marketingConsent} setMarketingConsent={setMarketingConsent} disabled={loading} />
+                <PrivacyNote purpose="aby udostępnić narzędzie" />
                 {error && (
                   <p className="alert" role="alert">
                     {error}
                   </p>
                 )}
-                <button type="submit" className="btn btn--primary btn--block" disabled={loading || !marketingConsent}>
+                <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
                   {loading ? (
                     <>
                       <Loader2 className="spin" size={18} aria-hidden="true" /> Generowanie pliku
@@ -127,10 +135,10 @@ const QrGenerator = () => {
 
       {qrUrl ? (
         <CtaBand
-          title="Kod działa. Ale czy strona sprzedaje?"
-          text="Klient zeskanuje kod telefonem. Jeśli strona ładuje się wolno albo wygląda przestarzale, kod zadziała, ale klient ucieknie."
-          primary={{ href: '/#contact', label: 'Zamów nowoczesną stronę mobilną' }}
-          secondary={{ href: '/pojedynek', label: 'Sprawdź szybkość obecnej strony' }}
+          title="Kod działa. A strona, na którą prowadzi?"
+          text="Klient zeskanuje kod telefonem. Jeśli strona ładuje się wolno albo rozjeżdża na małym ekranie, kod zadziała, ale klient zamknie kartę."
+          primary={{ href: '/#contact', label: 'Zamów bezpłatną diagnozę' }}
+          secondary={{ href: '/pojedynek', label: 'Sprawdź szybkość strony' }}
         />
       ) : (
         <ToolsStrip current="/generator-qr" />

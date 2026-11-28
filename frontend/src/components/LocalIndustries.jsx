@@ -6,32 +6,32 @@ const industries = [
   {
     icon: Mountain,
     title: 'Noclegi, turystyka i uzdrowiska',
-    text: 'Sandomierz, Busko-Zdrój, Solec-Zdrój i Góry Świętokrzyskie. Strony z rezerwacją, wizytówki Google, które łapią turystów, i kampanie ustawione przed sezonem, feriami i długimi weekendami.',
+    text: 'Sandomierz, Busko-Zdrój, Solec-Zdrój i Góry Świętokrzyskie. Strony ze zdjęciami, cennikiem i zapytaniem o termin, czytelne na telefonie gościa, który szuka noclegu w drodze.',
   },
   {
     icon: UtensilsCrossed,
     title: 'Restauracje, kawiarnie i catering',
-    text: 'Menu na stronie, mapa, rezerwacja stolika i opinie w Google. Tak, żeby ktoś, kto wpisuje „obiad Kielce” albo „pizza Ostrowiec”, trafił do Ciebie, a nie do sąsiada.',
+    text: 'Menu na stronie, mapa, godziny otwarcia i rezerwacja stolika. Tak, żeby ktoś, kto wpisuje „obiad Kielce” albo „pizza Ostrowiec”, od razu znalazł to, czego szuka.',
   },
   {
     icon: Stethoscope,
     title: 'Gabinety i specjaliści zdrowia',
-    text: 'Stomatolodzy, fizjoterapeuci, weterynarze, kosmetolodzy. Strona, która buduje zaufanie, czytelny cennik usług, zapisy online i widoczność w Mapach Google w Twoim mieście.',
+    text: 'Stomatolodzy, fizjoterapeuci, weterynarze, kosmetolodzy. Strona, która buduje zaufanie: zespół, czytelny cennik usług, dojazd i zapisy online.',
   },
   {
     icon: HardHat,
     title: 'Budowlanka, kamień i instalacje',
-    text: 'Świętokrzyskie stoi na kamieniu, cemencie i budowlance. Wykonawcom, firmom wykończeniowym, instalatorom i producentom materiałów robimy strony z realizacjami i reklamy na konkretne powiaty.',
+    text: 'Świętokrzyskie stoi na kamieniu, cemencie i budowlance. Wykonawcom, firmom wykończeniowym i instalatorom robimy strony z galerią realizacji, zakresem usług i obszarem działania.',
   },
   {
     icon: Apple,
     title: 'Sady i producenci żywności',
-    text: 'Ziemia Sandomierska to jeden z największych regionów sadowniczych w kraju. Gospodarstwom, grupom producenckim i przetwórniom projektujemy logo, etykiety i strony dla hurtowych odbiorców.',
+    text: 'Ziemia Sandomierska to jeden z największych regionów sadowniczych w kraju. Gospodarstwom, grupom producenckim i przetwórniom robimy strony z ofertą dla hurtowych odbiorców, także w drugim języku.',
   },
   {
     icon: Store,
     title: 'Sklepy, warsztaty i usługi',
-    text: 'Firmy, które dziś żyją z poleceń, a chcą, żeby telefon dzwonił także z Google. Prosta strona, dopracowana wizytówka i reklama ograniczona do Twojego miasta i okolicy.',
+    text: 'Firmy, które dziś żyją z poleceń, a chcą, żeby telefon dzwonił także z Google. Prosta strona z cennikiem, godzinami otwarcia i przyciskiem „Zadzwoń”.',
   },
 ];
 
@@ -39,7 +39,7 @@ const LocalIndustries = () => (
   <section id="branze" className="section" aria-labelledby="local-title">
     <div className="container">
       <div className="head">
-        <h2 id="local-title">{nb('Dla kogo pracujemy w Kielcach i regionie')}</h2>
+        <h2 id="local-title">{nb('Dla kogo budujemy strony w Kielcach i regionie')}</h2>
         <p className="lead">
           {nb('Najczęściej dla lokalnych firm, które mają dobrą usługę, ale w internecie przegrywają z konkurencją z tej samej ulicy.')}
         </p>
@@ -57,12 +57,6 @@ const LocalIndustries = () => (
         ))}
       </ul>
 
-      <p className="local-more ink-2">
-        {nb('Obsługujemy też handel pojazdami: ')}
-        <a href="/komisy" className="link">komisy samochodowe</a>,{' '}
-        <a href="/trucki" className="link">sprzedawców ciężarówek</a> i{' '}
-        <a href="/busy" className="link">aut dostawczych</a>.
-      </p>
     </div>
   </section>
 );

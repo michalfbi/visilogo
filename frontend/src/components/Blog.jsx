@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { fetchBlogPosts } from '../lib/blogApi';
+import { fallbackBlogPosts } from '../data/blogPosts';
 import { CtaBand, PageHead } from './studio/ui';
+import Seo from './Seo';
 import { nb } from '../lib/typo';
 
 export const formatDate = (value) => {
@@ -13,19 +15,16 @@ export const formatDate = (value) => {
 };
 
 const Blog = () => {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Local articles render on the first pass, so the prerendered page and the hydrated one match.
+  const [posts, setPosts] = useState(fallbackBlogPosts);
+  const loading = false;
 
   useEffect(() => {
     const loadPosts = async () => {
       try {
-        const resolvedPosts = await fetchBlogPosts();
-        setPosts(resolvedPosts);
+        setPosts(await fetchBlogPosts());
       } catch (error) {
         console.error('Failed to resolve blog posts', error);
-        setPosts([]);
-      } finally {
-        setLoading(false);
       }
     };
 
@@ -34,10 +33,16 @@ const Blog = () => {
 
   return (
     <>
+      <Seo
+        title="Poradnik: strony internetowe bez żargonu | VisiLogo Kielce"
+        description="Ile kosztuje strona internetowa, po czym poznać, że wymaga naprawy, i kiedy lepiej zbudować nową. Krótkie poradniki dla właścicieli lokalnych firm."
+        path="/blog"
+      />
       <PageHead
-        crumbs={[{ label: 'Blog' }]}
-        title="Wiedza, która buduje przewagę"
-        lead="Artykuły o brandingu, stronach WWW i kampaniach B2B. Bez ogólników, z przykładami z naszej pracy."
+        crumbs={[{ label: 'Poradnik' }]}
+        title="Poradnik: strony internetowe bez żargonu"
+        lead="Krótkie teksty o tym, ile kosztuje strona, po czym poznać, że wymaga naprawy, i jak nie przepłacić."
+        wide
       />
 
       <section id="blog" className="section section--s" aria-label="Artykuły">

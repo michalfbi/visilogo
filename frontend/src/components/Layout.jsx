@@ -1,12 +1,25 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Bot, ChevronDown, Crosshair, Eye, Menu, QrCode, X, Zap } from 'lucide-react';
-import { useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { nb } from '../lib/typo';
 import { SERVED_TOWNS } from '../lib/region';
+import { GOOGLE_PROFILE_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
-const GOOGLE_PROFILE_URL =
-  'https://www.google.com/maps/place/Visilogo/@51.8423743,13.85696,6z/data=!3m1!4b1!4m6!3m5!1s0x4719d3297fbdd97d:0xac90ba0d53d04fed!8m2!3d51.953761!4d19.1343692!16s%2Fg%2F11xv_g46sn?entry=ttu&g_ep=EgoyMDI2MDkwMi4wIKXMDSoASAFQAw%3D%3D';
-const LINKEDIN_URL = 'https://www.linkedin.com/in/micha%C5%82-paku%C5%82a-0b5b382b7';
+const NAV_LINKS = [
+  { name: 'Strony WWW', to: '/strony-internetowe-kielce' },
+  { name: 'Naprawa stron', to: '/naprawa-stron-internetowych' },
+  { name: 'Opieka', to: '/opieka-nad-strona' },
+  { name: 'Cennik', to: '/cennik' },
+  { name: 'Proces', to: '/proces' },
+];
+
+const TOOL_LINKS = [
+  { to: '/pojedynek', title: 'Test szybkości strony', subtitle: 'Twoja strona na tle konkurenta, dane z Google', icon: Gauge },
+  { to: '/baza-promptow', title: 'Baza promptów AI', subtitle: 'Prompty do wizytówki Google, strony i postów', icon: Bot },
+  { to: '/generator-qr', title: 'Generator QR', subtitle: 'Darmowe kody do druku', icon: QrCode },
+  { to: '/skaner', title: 'Skaner linków', subtitle: 'Jak wygląda Twój link po udostępnieniu', icon: Eye },
+  { to: '/szpieg-reklam', title: 'Szpieg reklam', subtitle: 'Reklamy, które puszcza konkurencja', icon: Crosshair },
+];
 
 const Layout = ({ children }) => {
   const location = useLocation();
@@ -63,40 +76,7 @@ const Layout = ({ children }) => {
     };
   }, []);
 
-  const navLinks = useMemo(
-    () => [
-      { name: 'Usługi', href: '/#services', route: '/' },
-      { name: 'Proces', href: '/proces', route: '/proces' },
-      { name: 'Realizacje', href: '/#cases', route: '/' },
-      { name: 'Pakiety', href: '/#pricing', route: '/' },
-      { name: 'Konfigurator', href: '/skonfiguruj-projekt', route: '/skonfiguruj-projekt' },
-    ],
-    []
-  );
-
-  const toolLinks = useMemo(
-    () => [
-      { href: '/pojedynek', title: 'Pojedynek stron', subtitle: 'Szybkość Twojej strony na tle rywali', icon: Zap },
-      { href: '/szpieg-reklam', title: 'Szpieg reklam', subtitle: 'Reklamy, które puszcza konkurencja', icon: Crosshair },
-      { href: '/skaner', title: 'Skaner linków', subtitle: 'Jak wygląda Twój link po udostępnieniu', icon: Eye },
-      { href: '/baza-promptow', title: 'Baza promptów AI', subtitle: 'Prompty do wizytówki Google, postów i reklam', icon: Bot },
-      { href: '/generator-qr', title: 'Generator QR', subtitle: 'Darmowe kody do druku', icon: QrCode },
-    ],
-    []
-  );
-
-  const industryLinks = [
-    { href: '/komisy', title: 'Komisy samochodowe' },
-    { href: '/trucki', title: 'Sprzedawcy taboru' },
-    { href: '/busy', title: 'Sprzedaż aut użytkowych' },
-  ];
-
-  // Only "/" path matches are section anchors; a link is current when its route owns the page.
-  const isLinkActive = (route) => {
-    if (route === '/') return false;
-    return location.pathname.startsWith(route);
-  };
-
+  const isCurrent = (to) => location.pathname.replace(/\/$/, '') === to;
 
   return (
     <div className="site">
@@ -106,21 +86,17 @@ const Layout = ({ children }) => {
 
       <header className="nav proof" data-scrolled={isScrolled || isMobileMenuOpen ? 'true' : 'false'}>
         <div className="container nav__inner">
-          <a href="/" className="wordmark" aria-label="VisiLogo, strona główna">
+          <Link to="/" className="wordmark" aria-label="VisiLogo, strona główna">
             VisiLogo
-          </a>
+          </Link>
 
           <nav aria-label="Główna">
             <ul className="nav__links">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="nav__link"
-                    aria-current={isLinkActive(link.route) ? 'page' : undefined}
-                  >
+              {NAV_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} className="nav__link" aria-current={isCurrent(link.to) ? 'page' : undefined}>
                     {link.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li
@@ -142,14 +118,14 @@ const Layout = ({ children }) => {
 
                 {isToolsOpen && (
                   <div id="tools-menu" className="menu">
-                    {toolLinks.map((tool) => {
+                    {TOOL_LINKS.map((tool) => {
                       const Icon = tool.icon;
                       return (
-                        <a key={tool.href} href={tool.href} onClick={() => setIsToolsOpen(false)}>
+                        <Link key={tool.to} to={tool.to} onClick={() => setIsToolsOpen(false)}>
                           <Icon size={18} aria-hidden="true" />
                           <strong>{tool.title}</strong>
                           <span>{tool.subtitle}</span>
-                        </a>
+                        </Link>
                       );
                     })}
                   </div>
@@ -159,9 +135,13 @@ const Layout = ({ children }) => {
           </nav>
 
           <div className="nav__actions">
-            <a href="/#contact" className="btn btn--sm crop">
-              Darmowa analiza
+            <a href={PHONE_HREF} className="nav__phone" aria-label={`Zadzwoń: ${PHONE_DISPLAY}`}>
+              <Phone size={18} aria-hidden="true" />
+              <span>{PHONE_DISPLAY}</span>
             </a>
+            <Link to="/#contact" className="btn btn--sm btn--primary nav__cta">
+              Bezpłatna wycena
+            </Link>
             <button
               type="button"
               className="btn btn--sm nav__burger"
@@ -181,36 +161,43 @@ const Layout = ({ children }) => {
         <div id="mobile-menu" className="drawer">
           <div className="container">
             <ul className="drawer__list">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a href={link.href} onClick={() => setIsMobileMenuOpen(false)}>
+              {NAV_LINKS.map((link) => (
+                <li key={link.to}>
+                  <Link to={link.to} onClick={() => setIsMobileMenuOpen(false)}>
                     {link.name}
                     <ArrowUpRight size={18} aria-hidden="true" />
-                  </a>
+                  </Link>
                 </li>
               ))}
+              <li>
+                <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)}>
+                  Poradnik
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </Link>
+              </li>
             </ul>
+
+            <div className="drawer__actions">
+              <a href={PHONE_HREF} className="btn btn--block">
+                <Phone size={18} aria-hidden="true" />
+                {`Zadzwoń: ${PHONE_DISPLAY}`}
+              </a>
+              <Link to="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="btn btn--primary btn--block">
+                Bezpłatna wycena
+              </Link>
+            </div>
 
             <p className="label drawer__tools">Darmowe narzędzia</p>
             <ul className="drawer__list drawer__tools" style={{ marginTop: 'var(--space-sm)' }}>
-              {toolLinks.map((tool) => (
-                <li key={tool.href}>
-                  <a href={tool.href} onClick={() => setIsMobileMenuOpen(false)}>
+              {TOOL_LINKS.map((tool) => (
+                <li key={tool.to}>
+                  <Link to={tool.to} onClick={() => setIsMobileMenuOpen(false)}>
                     {tool.title}
                     <span>{tool.subtitle}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
-
-            <a
-              href="/#contact"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="btn btn--primary btn--block"
-              style={{ marginTop: 'var(--space-xl)' }}
-            >
-              Darmowa analiza
-            </a>
           </div>
         </div>
       )}
@@ -226,52 +213,60 @@ const Layout = ({ children }) => {
           <div className="footer__cols">
             <nav className="footer__col" aria-labelledby="f-offer">
               <h2 id="f-offer">Oferta</h2>
-              {navLinks.map((link) => (
-                <a key={link.href} href={link.href}>
+              {NAV_LINKS.map((link) => (
+                <Link key={link.to} to={link.to}>
                   {link.name}
-                </a>
+                </Link>
               ))}
             </nav>
             <nav className="footer__col" aria-labelledby="f-tools">
               <h2 id="f-tools">Darmowe narzędzia</h2>
-              {toolLinks.map((tool) => (
-                <a key={tool.href} href={tool.href}>
+              {TOOL_LINKS.map((tool) => (
+                <Link key={tool.to} to={tool.to}>
                   {tool.title}
-                </a>
+                </Link>
               ))}
             </nav>
             <nav className="footer__col" aria-labelledby="f-more">
-              <h2 id="f-more">Branże i wiedza</h2>
-              {industryLinks.map((item) => (
-                <a key={item.href} href={item.href}>
-                  {item.title}
-                </a>
-              ))}
-              <a href="/blog">Blog</a>
-              <a href="/#report">Raport PDF</a>
+              <h2 id="f-more">Wiedza i zasady</h2>
+              <Link to="/blog">Poradnik</Link>
+              <Link to="/#faq">Pytania i odpowiedzi</Link>
+              <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
             </nav>
             <div className="footer__col">
               <h2>Kontakt</h2>
-              <p className="footer__place">Kielce, województwo świętokrzyskie</p>
-              <a href="/#contact">Darmowa analiza</a>
+              <p className="footer__place">VisiLogo, Kielce, województwo świętokrzyskie</p>
+              <a href={PHONE_HREF}>{`tel. ${PHONE_DISPLAY}`}</a>
+              <Link to="/#contact">Bezpłatna wycena</Link>
+              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
+                Opinie w Google
+              </a>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                 Michał Pakuła na LinkedIn
-              </a>
-              <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noreferrer">
-                Profil w Google
               </a>
             </div>
           </div>
 
           <p className="footer__area">
-            {nb(`Obsługujemy firmy z ${SERVED_TOWNS.map(([, gen]) => gen).join(', ')} oraz mniejszych miejscowości województwa świętokrzyskiego.`)}
+            {nb(`Budujemy i naprawiamy strony dla firm z ${SERVED_TOWNS.map(([, gen]) => gen).join(', ')} oraz mniejszych miejscowości województwa świętokrzyskiego. Naprawy wykonujemy zdalnie w całej Polsce.`)}
           </p>
 
           <div className="footer__legal label">
             <span>© 2026 VisiLogo, Kielce. Wszystkie prawa zastrzeżone.</span>
+            <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
           </div>
         </div>
       </footer>
+
+      <div className="callbar" role="navigation" aria-label="Szybki kontakt">
+        <a href={PHONE_HREF} className="btn">
+          <Phone size={18} aria-hidden="true" />
+          Zadzwoń
+        </a>
+        <Link to="/#contact" className="btn btn--primary">
+          Bezpłatna wycena
+        </Link>
+      </div>
     </div>
   );
 };

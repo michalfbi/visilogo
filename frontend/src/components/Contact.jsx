@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
+import { Loader2, Phone } from 'lucide-react';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
-import { Loader2 } from 'lucide-react';
+import { sendLead } from '../lib/leads';
+import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import ConsentCheckbox from './ConsentCheckbox';
+import PrivacyNote from './PrivacyNote';
 import { nb } from '../lib/typo';
 
-const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
+const NEEDS = ['Nowa strona', 'Naprawa strony', 'Odświeżenie strony', 'Opieka nad stroną', 'Jeszcze nie wiem'];
 
 const Contact = () => {
   const [status, setStatus] = useState('idle');
@@ -13,45 +16,41 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.target;
 
-    if (isBot(e.target)) {
+    if (isBot(form)) {
       setStatus('success');
       return;
     }
 
-    const name = e.target.name.value.trim();
-    const email = e.target.email.value.trim();
-    const phone = e.target.phone.value.trim();
-    const message = e.target.message.value.trim();
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
+    const need = form.need.value;
+    const website = form.website.value.trim();
+    const note = form.message.value.trim();
 
-    if (!name || !email || !phone) {
-      setStatus('error');
-      return;
-    }
-
-    if (!marketingConsent) {
-      setStatus('consent_error');
+    if (!name || !phone) {
+      setStatus('invalid');
       return;
     }
 
     setStatus('loading');
 
-    const formData = {
-      form_type: 'Główny Formularz Kontaktowy',
-      form_location: 'Sekcja Contact (Dół Strony)',
-      page_url: window.location.href,
-      name,
-      email,
-      phone,
-      message,
-      marketing_consent: true,
-    };
+    // The extra answers are folded into the message too, so they show up wherever the message is read.
+    const message = [`Potrzeba: ${need}`, website && `Obecna strona: ${website}`, note].filter(Boolean).join('\n');
 
     try {
-      await fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+      await sendLead({
+        form_type: 'Główny Formularz Kontaktowy',
+        form_location: 'Sekcja kontakt',
+        name,
+        phone,
+        email,
+        need,
+        website,
+        message,
+        marketing_consent: marketingConsent,
       });
       setStatus('success');
     } catch (err) {
@@ -66,16 +65,23 @@ const Contact = () => {
     <section id="contact" className="section section--l" aria-labelledby="contact-title">
       <div className="container contact">
         <div className="contact__text">
-          <h2 id="contact-title">{nb('Porozmawiajmy o Twoim biznesie')}</h2>
-          <p className="lead">{nb('Zostaw kontakt. Oddzwonimy i powiemy wprost, co warto zrobić najpierw. Wolisz rozmowę twarzą w twarz? Przyjedziemy do Twojej firmy w dowolnym miejscu w świętokrzyskim.')}</p>
+          <h2 id="contact-title">{nb('Zadzwoń albo zostaw kontakt')}</h2>
+          <p className="lead">{nb('Oddzwonimy w ciągu jednego dnia roboczego i powiemy wprost, co warto zrobić i ile to kosztuje. Wolisz rozmowę twarzą w twarz? Przyjedziemy do Twojej firmy w dowolnym miejscu w świętokrzyskim.')}</p>
+          <a href={PHONE_HREF} className="contact__phone">
+            <Phone size={22} aria-hidden="true" />
+            <span>
+              <span className="label">Telefon</span>
+              <strong className="figure">{PHONE_DISPLAY}</strong>
+            </span>
+          </a>
           <dl className="facts">
             <div>
-              <dt>Konkret</dt>
-              <dd>bez ogólników i bez marketingowej mgły</dd>
+              <dt>Wycena</dt>
+              <dd>bezpłatna, z ceną i terminem na piśmie</dd>
             </div>
             <div>
-              <dt>Strategia</dt>
-              <dd>ustalamy priorytet zamiast robić wszystko naraz</dd>
+              <dt>Diagnoza</dt>
+              <dd>sprawdzamy stronę, zanim podamy cenę naprawy</dd>
             </div>
             <div>
               <dt>Na żywo</dt>
@@ -84,31 +90,33 @@ const Contact = () => {
           </dl>
         </div>
 
-        <div className="contact__form crop crop--sheet">
+        <div className="contact__form">
           {status === 'success' ? (
             <div className="contact__done" role="status">
               <h3>Wiadomość wysłana</h3>
-              <p className="ink-2">{nb('Dziękujemy. Skontaktujemy się z Tobą telefonicznie w najbliższym czasie i zaproponujemy najlepszy kolejny krok.')}</p>
-              <button
-                type="button"
-                className="btn crop"
-                onClick={() => setStatus('idle')}
-              >
-                Wyślij jeszcze jedną wiadomość
-              </button>
+              <p className="ink-2">{nb('Dziękujemy. Oddzwonimy w ciągu jednego dnia roboczego. Jeśli sprawa jest pilna, zadzwoń od razu.')}</p>
+              <a href={PHONE_HREF} className="btn btn--primary">
+                <Phone size={18} aria-hidden="true" />
+                {PHONE_DISPLAY}
+              </a>
             </div>
           ) : (
             <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--space-lg)' }}>
+              {status === 'invalid' && (
+                <p className="alert" role="alert">
+                  Podaj imię i numer telefonu, żebyśmy mogli oddzwonić.
+                </p>
+              )}
               {status === 'error' && (
                 <p className="alert" role="alert">
-                  Uzupełnij poprawnie wszystkie wymagane pola.
+                  {`Nie udało się wysłać wiadomości. Spróbuj ponownie albo zadzwoń: ${PHONE_DISPLAY}.`}
                 </p>
               )}
 
               <div className="contact__pair">
                 <div className="field">
-                  <label htmlFor="contact-name">Imię i nazwisko *</label>
-                  <input id="contact-name" className="input" type="text" name="name" autoComplete="name" required placeholder="np. Jan Kowalski" disabled={busy} />
+                  <label htmlFor="contact-name">Imię *</label>
+                  <input id="contact-name" className="input" type="text" name="name" autoComplete="name" required placeholder="np. Jan" disabled={busy} />
                 </div>
                 <div className="field">
                   <label htmlFor="contact-phone">Telefon *</label>
@@ -116,19 +124,34 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div className="field">
-                <label htmlFor="contact-email">Twój adres e-mail *</label>
-                <input id="contact-email" className="input" type="email" name="email" autoComplete="email" inputMode="email" required placeholder="kontakt@twojafirma.pl" disabled={busy} />
+              <div className="contact__pair">
+                <div className="field">
+                  <label htmlFor="contact-need">Czego potrzebujesz?</label>
+                  <select id="contact-need" className="input" name="need" defaultValue={NEEDS[0]} disabled={busy}>
+                    {NEEDS.map((need) => (
+                      <option key={need}>{need}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="contact-email">E-mail (opcjonalnie)</label>
+                  <input id="contact-email" className="input" type="email" name="email" autoComplete="email" inputMode="email" placeholder="kontakt@twojafirma.pl" disabled={busy} />
+                </div>
               </div>
 
               <div className="field">
-                <label htmlFor="contact-message">W czym możemy pomóc? (opcjonalnie)</label>
+                <label htmlFor="contact-website">Adres obecnej strony (jeśli masz)</label>
+                <input id="contact-website" className="input" type="text" name="website" autoComplete="url" inputMode="url" placeholder="np. twojafirma.pl" disabled={busy} />
+              </div>
+
+              <div className="field">
+                <label htmlFor="contact-message">Kilka słów o sprawie (opcjonalnie)</label>
                 <textarea
                   id="contact-message"
                   className="input"
                   name="message"
-                  rows={5}
-                  placeholder="np. Potrzebuję nowej strony WWW, lepszego brandingu albo uporządkowania lejka konwersji…"
+                  rows={4}
+                  placeholder="np. Prowadzę gabinet w Kielcach, potrzebuję strony z cennikiem i zapisami. Albo: strona nie wysyła formularzy."
                   disabled={busy}
                 />
               </div>
@@ -137,21 +160,17 @@ const Contact = () => {
 
               <ConsentCheckbox marketingConsent={marketingConsent} setMarketingConsent={setMarketingConsent} disabled={busy} />
 
-              {status === 'consent_error' && (
-                <p className="alert" role="alert">{nb('Aby wysłać formularz, musisz wyrazić zgodę na otrzymywanie materiałów marketingowych.')}</p>
-              )}
-
               <div style={{ display: 'grid', gap: 'var(--space-sm)' }}>
-                <button type="submit" className="btn btn--primary btn--block" disabled={busy || !marketingConsent}>
+                <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
                   {busy ? (
                     <>
                       <Loader2 className="spin" size={18} aria-hidden="true" /> Wysyłanie
                     </>
                   ) : (
-                    'Wyślij wiadomość'
+                    'Wyślij i poproś o kontakt'
                   )}
                 </button>
-                <p className="note">{nb('Twoje dane są u nas bezpieczne i służą wyłącznie do kontaktu w sprawie zapytania.')}</p>
+                <PrivacyNote />
               </div>
             </form>
           )}

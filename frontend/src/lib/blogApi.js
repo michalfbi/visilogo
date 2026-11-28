@@ -1,59 +1,42 @@
-import axios from 'axios';
 import { fallbackBlogPosts, getFallbackBlogPostBySlug } from '../data/blogPosts';
 
-const trimTrailingSlash = (value) => value.replace(/\/+$/, '');
-
-export const getApiCandidates = () => {
-  const candidates = [];
+/*
+ * Articles ship with the site (data/blogPosts.js). A backend is asked only when
+ * REACT_APP_BACKEND_URL is set at build time; without it nothing is fetched.
+ */
+const apiBase = () => {
   const envBase = process.env.REACT_APP_BACKEND_URL?.trim();
+  return envBase ? `${envBase.replace(/\/+$/, '')}/api` : null;
+};
 
-  if (envBase) {
-    candidates.push(`${trimTrailingSlash(envBase)}/api`);
-  }
-
-  if (typeof window !== 'undefined' && window.location?.origin) {
-    candidates.push(`${trimTrailingSlash(window.location.origin)}/api`);
-  }
-
-  if (process.env.NODE_ENV === 'development') {
-    candidates.push('http://localhost:8000/api');
-  }
-
-  return [...new Set(candidates)];
+const getJson = async (url) => {
+  const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
+  if (!response.ok) throw new Error(`Blog API returned ${response.status}`);
+  return response.json();
 };
 
 export const fetchBlogPosts = async () => {
-  const candidates = getApiCandidates();
-
-  for (const apiBase of candidates) {
+  const base = apiBase();
+  if (base) {
     try {
-      const response = await axios.get(`${apiBase}/blog`, { timeout: 6000 });
-      if (Array.isArray(response.data) && response.data.length > 0) {
-        return response.data;
-      }
+      const data = await getJson(`${base}/blog`);
+      if (Array.isArray(data) && data.length > 0) return data;
     } catch (error) {
-      console.warn(`Blog API unavailable for ${apiBase}`, error);
+      console.warn('Blog API unavailable', error);
     }
   }
-
   return fallbackBlogPosts;
 };
 
 export const fetchBlogPostBySlug = async (slug) => {
-  const candidates = getApiCandidates();
-
-  for (const apiBase of candidates) {
+  const base = apiBase();
+  if (base) {
     try {
-      const response = await axios.get(`${apiBase}/blog/${slug}`, { timeout: 6000 });
-      // On Netlify an unknown /api path falls through to index.html, so only accept a real post object.
-      const post = response.data;
-      if (post && typeof post === 'object' && !Array.isArray(post) && post.title && post.slug) {
-        return post;
-      }
+      const post = await getJson(`${base}/blog/${slug}`);
+      if (post && typeof post === 'object' && !Array.isArray(post) && post.title && post.slug) return post;
     } catch (error) {
-      console.warn(`Blog post API unavailable for ${apiBase}`, error);
+      console.warn('Blog post API unavailable', error);
     }
   }
-
   return getFallbackBlogPostBySlug(slug);
 };

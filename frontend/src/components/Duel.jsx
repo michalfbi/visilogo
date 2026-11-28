@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import { Loader2 } from 'lucide-react';
 import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
+import Seo from './Seo';
+import { WEBHOOK_URL } from '../lib/site';
 
-const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 
 const Duel = () => {
   const [yourUrl, setYourUrl] = useState('');
@@ -62,7 +63,7 @@ const Duel = () => {
   const handleDuel = async (e) => {
     e.preventDefault();
     if (!yourUrl || !competitorUrl) {
-      setError('Wprowadź oba adresy URL, aby rozpocząć pojedynek.');
+      setError('Wpisz oba adresy, żeby porównać strony.');
       return;
     }
 
@@ -78,7 +79,7 @@ const Duel = () => {
         form_type: "Lead z Narzędzia: Pojedynek Stron",
         twoja_strona: yourUrl,
         strona_konkurencji: competitorUrl,
-        message: `Klient testuje swoją stronę (${yourUrl}) przeciwko rywalowi (${competitorUrl}). Sprawdź to i przygotuj uderzenie!`
+        message: `Test szybkości: ${yourUrl} kontra ${competitorUrl}.`
       })
     }).catch(e => console.error("Nie udało się wysłać leada", e));
 
@@ -111,10 +112,15 @@ const Duel = () => {
 
   return (
     <>
+      <Seo
+        title="Test szybkości strony: porównaj się z konkurencją | VisiLogo"
+        description="Darmowy test szybkości strony na telefonie. Wpisz swój adres i adres konkurenta, wynik z Google PageSpeed Insights dostajesz od razu, bez podawania e-maila."
+        path="/pojedynek"
+      />
       <PageHead
-        crumbs={[{ label: 'Narzędzia' }, { label: 'Pojedynek stron' }]}
-        title="Sprawdź, czy konkurencja kradnie Twoich klientów."
-        lead="Pobieramy dane bezpośrednio z Google PageSpeed Insights. Wpisz swój adres i adres rywala, a w kilkanaście sekund zobaczysz, czyja strona ładuje się szybciej na telefonie."
+        crumbs={[{ label: 'Narzędzia' }, { label: 'Test szybkości strony' }]}
+        title="Sprawdź szybkość swojej strony na tle konkurenta"
+        lead="Pobieramy dane bezpośrednio z Google PageSpeed Insights. Wpisz swój adres i adres konkurenta, a w kilkanaście sekund zobaczysz, czyja strona ładuje się szybciej na telefonie. Bez podawania e-maila."
         wide
       >
         <form onSubmit={handleDuel} className="tool-form tool-form--duel">
@@ -135,7 +141,7 @@ const Duel = () => {
                 <Loader2 className="spin" size={18} aria-hidden="true" /> Trwa analiza
               </>
             ) : (
-              'Rozpocznij pojedynek'
+              'Porównaj strony'
             )}
           </button>
         </form>
@@ -151,7 +157,7 @@ const Duel = () => {
         <section className="section section--s" aria-labelledby="duel-result">
           <div className="container">
             <h2 id="duel-result" className="visually-hidden">
-              Wynik pojedynku
+              Wynik porównania
             </h2>
             <div className="duel">
               {[
@@ -202,13 +208,14 @@ const Duel = () => {
 
       {results ? (
         <CtaBand
-          title={results.youWon ? 'Wygrywasz technologicznie, ale…' : 'Przegrywasz wyścig o klienta w Google'}
+          title={results.youWon ? 'Twoja strona jest szybsza' : 'Strona konkurenta ładuje się szybciej'}
           text={
             results.youWon
-              ? 'Wynik techniczny masz bardzo dobry. Pytanie, czy w B2B sam kod wystarczy. Jeśli design nie buduje zaufania, a kampanie nie generują zapytań, zróbmy to porządnie.'
-              : 'Konkurent ma szybszą stronę, więc Google promuje go wyżej, a jego klienci nie uciekają przez długie ładowanie. Tracisz budżet każdego dnia.'
+              ? 'Szybkość masz po swojej stronie. Warto jeszcze sprawdzić, czy strona dobrze wygląda na telefonie i czy formularze działają. Zrobimy to bezpłatnie.'
+              : 'Wolna strona traci część odwiedzających, zanim zobaczą ofertę. Sprawdzimy bezpłatnie, co ją spowalnia, i podamy cenę przyspieszenia. Zwykle to 690 zł netto.'
           }
-          primary={{ href: '/#contact', label: results.youWon ? 'Porozmawiajmy o rebrandingu' : 'Zamów audyt i naprawę' }}
+          primary={{ href: '/#contact', label: 'Zamów bezpłatną diagnozę' }}
+          secondary={{ href: '/naprawa-stron-internetowych', label: 'Zobacz ceny napraw' }}
         />
       ) : (
         <ToolsStrip current="/pojedynek" />

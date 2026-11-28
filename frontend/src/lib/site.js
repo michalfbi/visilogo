@@ -1,0 +1,29 @@
+// One place for the facts every page repeats: contact, profiles, the lead webhook.
+export const SITE_URL = 'https://visilogo.com';
+export const SITE_NAME = 'VisiLogo';
+export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
+
+export const PHONE_DISPLAY = '536 837 946';
+export const PHONE_E164 = '+48536837946';
+export const PHONE_HREF = `tel:${PHONE_E164}`;
+
+export const GOOGLE_PROFILE_URL =
+  'https://www.google.com/maps/place/Visilogo/@51.953761,19.1343692,6z/data=!4m6!3m5!1s0x4719d3297fbdd97d:0xac90ba0d53d04fed!8m2!3d51.953761!4d19.1343692!16s%2Fg%2F11xv_g46sn';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/micha%C5%82-paku%C5%82a-0b5b382b7';
+
+export const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
+
+// Google rating as read from the public profile. Update both values together.
+export const GOOGLE_RATING = { value: '5,0', count: 16, asOf: '27.11.2026' };
+
+// Lighthouse scores for visilogo.com (PageSpeed Insights, mobile). Re-measure after bigger changes.
+export const PAGESPEED = {
+  asOf: '27.11.2026',
+  url: 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvisilogo.com%2F&form_factor=mobile',
+  scores: [
+    ['Wydajność', 96],
+    ['Dostępność', 100],
+    ['Dobre praktyki', 96],
+    ['SEO', 100],
+  ],
+};

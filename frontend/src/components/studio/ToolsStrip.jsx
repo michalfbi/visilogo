@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const TOOLS = [
-  { href: '/pojedynek', title: 'Pojedynek stron', desc: 'Szybkość Twojej strony na tle rywala, dane z Google.' },
+  { href: '/pojedynek', title: 'Test szybkości strony', desc: 'Szybkość Twojej strony na tle konkurenta, dane z Google.' },
   { href: '/szpieg-reklam', title: 'Szpieg reklam', desc: 'Reklamy, które konkurencja puszcza na Facebooku i w Google.' },
   { href: '/skaner', title: 'Skaner linków', desc: 'Jak wygląda Twój link po wklejeniu na LinkedIn czy w komunikatorze.' },
   { href: '/baza-promptow', title: 'Baza promptów AI', desc: 'Gotowe prompty dla lokalnych firm: wizytówka Google, strona, posty, reklamy.' },

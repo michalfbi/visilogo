@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { nb } from '../../lib/typo';
+import { PHONE_DISPLAY, PHONE_HREF } from '../../lib/site';
 
 /* Shared building blocks for every subpage on the Studio system. */
 
@@ -39,10 +40,10 @@ export const PageHead = ({ crumbs, title, lead, aside, children, wide = false })
 
 /* Closing band on ink: one head, one line, two actions. */
 export const CtaBand = ({
-  title = 'Porozmawiajmy o Twojej firmie',
-  text = 'Powiemy wprost, co warto zrobić najpierw. Rozmowa i analiza są bezpłatne.',
-  primary = { href: '/#contact', label: 'Umów bezpłatną analizę' },
-  secondary = { href: '/#pricing', label: 'Zobacz pakiety i ceny' },
+  title = 'Porozmawiajmy o Twojej stronie',
+  text = 'Powiemy wprost, co warto zrobić i ile to kosztuje. Wycena i diagnoza są bezpłatne.',
+  primary = { href: '/#contact', label: 'Zamów bezpłatną wycenę' },
+  secondary = { href: PHONE_HREF, label: `Zadzwoń: ${PHONE_DISPLAY}` },
 }) => (
   <section className="section--ink cta-band" aria-labelledby="cta-title">
     <div className="container cta-band__grid">

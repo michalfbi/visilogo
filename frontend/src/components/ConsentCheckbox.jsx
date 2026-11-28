@@ -1,5 +1,6 @@
 import React from 'react';
 
+/* Marketing consent is always optional: no form on the site may depend on it. */
 const ConsentCheckbox = ({ marketingConsent, setMarketingConsent, disabled }) => (
   <label className="check">
     <input
@@ -10,7 +11,7 @@ const ConsentCheckbox = ({ marketingConsent, setMarketingConsent, disabled }) =>
       disabled={disabled}
     />
     <span>
-      Wyrażam zgodę na otrzymywanie materiałów marketingowych i informacji handlowych od VisiLogo. Rozumiem, że mogę cofnąć zgodę w każdej chwili.
+      Chcę też otrzymywać od VisiLogo informacje o ofercie (opcjonalnie). Zgodę mogę cofnąć w każdej chwili.
     </span>
   </label>
 );

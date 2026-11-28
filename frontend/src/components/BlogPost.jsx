@@ -1,15 +1,39 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import Seo from './Seo';
 import { fetchBlogPostBySlug } from '../lib/blogApi';
+import { getFallbackBlogPostBySlug } from '../data/blogPosts';
 import { formatDate } from './Blog';
 import { Crumbs, CtaBand } from './studio/ui';
 import { nb } from '../lib/typo';
 
+/* Blank line = new block. "## " opens a subheading, lines starting with "- " form a list. */
+const ArticleBody = ({ content }) =>
+  String(content)
+    .split(/\n{2,}/)
+    .map((block) => {
+      const text = block.trim();
+      const key = text.slice(0, 32);
+      if (text.startsWith('## ')) return <h2 key={key}>{nb(text.slice(3))}</h2>;
+      const lines = text.split('\n');
+      if (lines.every((line) => line.startsWith('- '))) {
+        return (
+          <ul key={key}>
+            {lines.map((line) => (
+              <li key={line}>{nb(line.slice(2))}</li>
+            ))}
+          </ul>
+        );
+      }
+      return <p key={key}>{nb(text)}</p>;
+    });
+
 const BlogPost = () => {
   const { slug } = useParams();
-  const [post, setPost] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // The local article renders on the first pass, so the prerendered page and the hydrated one match.
+  const local = getFallbackBlogPostBySlug(slug);
+  const [post, setPost] = useState(local);
+  const [loading, setLoading] = useState(!local);
   const [error, setError] = useState(false);
 
   useEffect(() => {
@@ -49,6 +73,7 @@ const BlogPost = () => {
     return (
       <section className="section">
         <div className="container empty">
+          <Seo title="Nie znaleźliśmy tego artykułu | VisiLogo" description="Artykuł mógł zostać przeniesiony albo usunięty." path="/blog" noindex />
           <h1>Nie znaleźliśmy tego artykułu</h1>
           <p className="ink-2">Mógł zostać przeniesiony albo usunięty.</p>
           <Link to="/blog" className="btn crop">
@@ -69,18 +94,26 @@ const BlogPost = () => {
   return (
     <>
       <article className="article" aria-labelledby="article-title">
-        <Helmet>
-          <title>{`${post.title} | VisiLogo`}</title>
-          <meta name="description" content={post.excerpt} />
-          <meta property="og:title" content={post.title} />
-          <meta property="og:description" content={post.excerpt} />
-          <meta property="og:type" content="article" />
-          <link rel="canonical" href={url} />
-        </Helmet>
+        <Seo
+          title={`${post.title} | VisiLogo`}
+          description={post.excerpt}
+          path={`/blog/${post.slug}`}
+          type="article"
+          jsonLd={{
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: post.title,
+            description: post.excerpt,
+            datePublished: post.date,
+            author: { '@type': 'Person', name: 'Michał Pakuła' },
+            publisher: { '@id': 'https://visilogo.com/#firma' },
+            mainEntityOfPage: url,
+          }}
+        />
 
         <header className="article__head proof">
           <div className="container">
-            <Crumbs items={[{ label: 'Blog', to: '/blog' }, { label: post.category }]} />
+            <Crumbs items={[{ label: 'Poradnik', to: '/blog' }, { label: post.category }]} />
             <h1 id="article-title">{nb(post.title)}</h1>
             <p className="label article__meta">
               <time dateTime={post.date}>{formatDate(post.date)}</time>
@@ -92,11 +125,7 @@ const BlogPost = () => {
         <div className="container article__grid">
           <div className="article__text">
             <p className="lead">{nb(post.excerpt)}</p>
-            {String(post.content)
-              .split(/\n{2,}/)
-              .map((para) => (
-                <p key={para.slice(0, 24)}>{nb(para)}</p>
-              ))}
+            <ArticleBody content={post.content} />
           </div>
           <aside className="article__aside">
             <p className="label">Udostępnij</p>

@@ -3,8 +3,10 @@ import { Loader2 } from 'lucide-react';
 import ConsentCheckbox from './ConsentCheckbox';
 import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
+import Seo from './Seo';
+import PrivacyNote from './PrivacyNote';
+import { WEBHOOK_URL } from '../lib/site';
 
-const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 
 const SocialScanner = () => {
   const [url, setUrl] = useState('');
@@ -53,11 +55,6 @@ const SocialScanner = () => {
       return;
     }
 
-    if (!marketingConsent) {
-      setError('Aby kontynuować, musisz wyrazić zgodę na otrzymywanie materiałów marketingowych.');
-      return;
-    }
-
     setLoading(true);
     setError('');
     setPreviewData(null);
@@ -72,7 +69,7 @@ const SocialScanner = () => {
         form_type: 'Lead z Narzędzia: Skaner Wizerunku',
         skanowana_strona: targetUrl,
         email_klienta: email.trim(),
-        marketing_consent: true,
+        marketing_consent: marketingConsent,
         message: `Klient sprawdza, jak jego strona (${targetUrl}) wygląda w social mediach i wiadomościach.`,
       }),
     }).catch((leadError) => console.error('Nie udało się wysłać leada', leadError));
@@ -140,6 +137,11 @@ const SocialScanner = () => {
 
   return (
     <>
+      <Seo
+        title="Skaner linków: jak wygląda Twoja strona po udostępnieniu | VisiLogo"
+        description="Darmowe narzędzie: sprawdź, jaki obrazek, tytuł i opis widzi odbiorca, gdy wkleisz link do swojej strony w wiadomości lub w mediach społecznościowych."
+        path="/skaner"
+      />
       <PageHead
         crumbs={[{ label: 'Narzędzia' }, { label: 'Skaner linków' }]}
         title="Sprawdź, czy Twój link budzi zaufanie, czy odstrasza."
@@ -156,12 +158,13 @@ const SocialScanner = () => {
               <input id="scan-email" className="input" type="email" autoComplete="email" inputMode="email" placeholder="kontakt@twojafirma.pl" value={email} onChange={(e) => setEmail(e.target.value)} required disabled={loading} />
             </div>
             <ConsentCheckbox marketingConsent={marketingConsent} setMarketingConsent={setMarketingConsent} disabled={loading} />
+            <PrivacyNote purpose="aby udostępnić narzędzie" />
             {error && (
               <p className="alert" role="alert">
                 {error}
               </p>
             )}
-            <button type="submit" className="btn btn--primary btn--block" disabled={loading || !marketingConsent}>
+            <button type="submit" className="btn btn--primary btn--block" disabled={loading}>
               {loading ? (
                 <>
                   <Loader2 className="spin" size={18} aria-hidden="true" /> Generowanie podglądu
@@ -231,7 +234,7 @@ const SocialScanner = () => {
         <CtaBand
           title={analysisCopy.title}
           text={analysisCopy.body}
-          primary={{ href: '/#contact', label: 'Chcę poprawić ten link' }}
+          primary={{ href: '/#contact', label: 'Zamów bezpłatną diagnozę' }}
           secondary={null}
         />
       ) : (

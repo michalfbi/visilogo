@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from './Seo';
+import PrivacyNote from './PrivacyNote';
+import { WEBHOOK_URL } from '../lib/site';
 import { ArrowUpRight, Check, ChevronDown, Copy, Lock, Search, X } from 'lucide-react';
 import ConsentCheckbox from './ConsentCheckbox';
 import { PageHead } from './studio/ui';
@@ -8,7 +10,6 @@ import { nb } from '../lib/typo';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
 import { CATEGORIES, FIELDS, FORMS, PROMPTS, sectionsOf, slotsOf, textOf } from '../data/promptLibrary';
 
-const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 const STORE_KEY = 'visilogo:prompts:v2';
 const EMPTY_FIELDS = Object.fromEntries(FIELDS.map((f) => [f.id, '']));
 
@@ -127,7 +128,7 @@ const PromptCard = ({ prompt, fields, forma, showCategory }) => {
             const Field = slot.paste ? 'textarea' : 'input';
             return (
               <div className="field" key={slot.raw}>
-                <label htmlFor={id}>{slot.paste ? 'Wklej' : 'Wpisz'}: {slot.hint}</label>
+                <label htmlFor={id}>{`${slot.paste ? 'Wklej' : 'Wpisz'}: ${slot.hint}`}</label>
                 <Field
                   id={id}
                   className="input"
@@ -279,10 +280,6 @@ const AIPromptLibrary = () => {
       setUnlockError('Podaj poprawny adres e-mail.');
       return;
     }
-    if (!consent) {
-      setUnlockError('Aby odblokować bazę, zaznacz zgodę na otrzymywanie materiałów.');
-      return;
-    }
     setUnlockError('');
     if (!isBot(e.target)) {
       fetch(WEBHOOK_URL, {
@@ -293,7 +290,7 @@ const AIPromptLibrary = () => {
           form_location: 'Baza promptów, odblokowanie kategorii',
           page_url: window.location.href,
           email_klienta: email.trim(),
-          marketing_consent: true,
+          marketing_consent: consent,
           branza: fields.usluga,
           miasto: fields.miasto,
           message: `Odblokowanie bazy promptów (${gatedTotal} dodatkowych). Branża: ${fields.usluga || 'nie podano'}, miasto: ${fields.miasto || 'nie podano'}.`,
@@ -307,14 +304,11 @@ const AIPromptLibrary = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Baza promptów AI dla lokalnych firm | VisiLogo</title>
-        <meta
-          name="description"
-          content={`${PROMPTS.length} gotowych promptów do ChatGPT i Claude dla lokalnych firm: opis i posty do wizytówki Google, odpowiedzi na opinie, teksty na stronę, posty, reklamy i wiadomości do klientów.`}
-        />
-        <link rel="canonical" href="https://visilogo.com/baza-promptow" />
-      </Helmet>
+      <Seo
+        title="Baza promptów AI dla lokalnych firm | VisiLogo"
+        description={`${PROMPTS.length} gotowych promptów do ChatGPT i Claude dla lokalnych firm: opis i posty do wizytówki Google, odpowiedzi na opinie, teksty na stronę, posty i wiadomości do klientów.`}
+        path="/baza-promptow"
+      />
 
       <PageHead
         crumbs={[{ label: 'Narzędzia' }, { label: 'Baza promptów AI' }]}
@@ -329,7 +323,7 @@ const AIPromptLibrary = () => {
               <div className="pl__company-head">
                 <h2 id="pl-company" className="checkout__h">Dane Twojej firmy</h2>
                 <span className="label">
-                  {filledCount} z {required.length}
+                  {`${filledCount} z ${required.length}`}
                 </span>
               </div>
               {FIELDS.map((f) => (
@@ -359,7 +353,7 @@ const AIPromptLibrary = () => {
                 </div>
               </fieldset>
               <p className="note">
-                {nb('Dane zapisujemy tylko w tej przeglądarce, żebyś nie musiał wpisywać ich ponownie.')}{' '}
+                {nb('Dane zapisujemy tylko w tej przeglądarce, żebyś nie musiał wpisywać ich ponownie.')}
                 {Object.values(fields).some((v) => v) && (
                   <button type="button" className="link" onClick={() => setFields(EMPTY_FIELDS)}>
                     Wyczyść
@@ -459,7 +453,8 @@ const AIPromptLibrary = () => {
                   </div>
                   <input className="visually-hidden" type="text" name={HONEYPOT_NAME} tabIndex={-1} autoComplete="off" aria-hidden="true" />
                   <ConsentCheckbox marketingConsent={consent} setMarketingConsent={setConsent} />
-                  <p className="note">{nb('Razem z e-mailem wyślemy nam to, co wpisałeś w polach „Czym się zajmujesz” i „Miasto”.')}</p>
+                  <p className="note">{nb('Razem z e-mailem trafi do nas to, co wpisałeś w polach „Czym się zajmujesz” i „Miasto”.')}</p>
+                  <PrivacyNote purpose="aby odblokować prompty" />
                   {unlockError && (
                     <p className="alert" role="alert">
                       {unlockError}

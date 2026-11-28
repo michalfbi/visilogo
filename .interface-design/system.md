@@ -1,5 +1,21 @@
 # VisiLogo design system (Bold)
 
+## Focus pass (28 Nov 2026): what the site sells now
+
+The look below is unchanged. What changed is the offer and the page set:
+
+- The site sells three things only: new websites, website repair (with refresh), and monthly care. Branding, social media, ad campaigns and print packages are gone from the pages; a few survive as add-ons in the price list.
+- All prices, packages, terms and single jobs live in `frontend/src/data/offer.js`. Contact facts, the Google rating and PageSpeed scores live in `frontend/src/lib/site.js`. Change them there, nowhere else.
+- Pages are in `frontend/src/pages/`: Home, SitesPage (`/strony-internetowe-kielce`), RepairPage (`/naprawa-stron-internetowych`), CarePage (`/opieka-nad-strona`), PricingPage (`/cennik`), ProcessPage, Checkout, PrivacyPage, NotFound. Shared blocks for service pages are in `components/studio/blocks.jsx`.
+- Every page sets its head through `components/Seo.jsx`. `public/index.html` carries no title or meta tags on purpose.
+- Every form shows `PrivacyNote`; marketing consent (`ConsentCheckbox`) is always optional. Forms post through `lib/leads.js`.
+- Prerender rule: react-snap snapshots the DOM, so adjacent text nodes merge and Suspense markers are missing. To keep hydration clean, write mixed text as one template string (`{`Zadzwoń: ${PHONE_DISPLAY}`}`), avoid leading or trailing spaces in text, and do not add `lazy()` routes or `<Suspense>`.
+- `scripts/postbuild.js` runs after react-snap: it flattens `x/index.html` to `x.html`, writes `sitemap.xml`, and fails the build when a page lacks exactly one title and one canonical. New routes go into `reactSnap.include` in `package.json`.
+- Styles added in this pass are in `frontend/src/styles/focus.css` (loaded last): nav phone, hero trust line, score card, phone card, job lists, mobile call bar.
+- Removed: industry pages (`/komisy`, `/trucki`, `/busy`), the configurator and its popup, the PDF report band, the invented case studies. Old addresses redirect in `public/_redirects`.
+
+---
+
 Restyled on 16 Nov 2026. The layout, sections and copy below are still the Studio build of 2 Nov; the look is now set by `frontend/src/styles/bold.css`, loaded last. Where this section and the older Studio notes disagree, this section wins.
 
 ## Bold layer (current look)

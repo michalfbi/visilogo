@@ -1,1 +1,25 @@
-/* /index.html 200
+# Pages removed on 28 Nov 2026, when the offer narrowed to websites, repair and care.
+/komisy                               /                                  301
+/trucki                               /                                  301
+/busy                                 /                                  301
+/skonfiguruj-projekt                  /cennik                            301
+/kreator-www                          /strony-internetowe-kielce         301
+
+# Old articles
+/blog/ai-w-marketingu-2025            /blog                              301
+/blog/psychologia-koloru-w-sprzedazy  /blog                              301
+/blog/seo-przyszlosci                 /blog                              301
+/blog/skuteczny-landing-page          /blog/ile-kosztuje-strona-internetowa-kielce  301
+
+# Old package pages
+/zamowienie/start                     /zamowienie/strona-wizytowka       301
+/zamowienie/rozwoj                    /zamowienie/strona-firmowa         301
+/zamowienie/dominacja                 /zamowienie/strona-rozbudowana     301
+/zamowienie/druk-podstawowy           /cennik                            301
+/zamowienie/druk-biznes               /cennik                            301
+/zamowienie/druk-premium              /cennik                            301
+/zamowienie/lokalny-start             /cennik                            301
+/zamowienie/lokalny-wzrost            /cennik                            301
+/zamowienie/lokalna-dominacja         /cennik                            301
+
+# Every page is prerendered, so there is no catch-all: unknown addresses get 404.html with a real 404 status.
