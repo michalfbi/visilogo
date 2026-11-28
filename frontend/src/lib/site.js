@@ -3,8 +3,8 @@ export const SITE_URL = 'https://visilogo.com';
 export const SITE_NAME = 'VisiLogo';
 export const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-export const PHONE_DISPLAY = '536 837 946';
-export const PHONE_E164 = '+48536837946';
+export const PHONE_DISPLAY = '727 705 664';
+export const PHONE_E164 = '+48727705664';
 export const PHONE_HREF = `tel:${PHONE_E164}`;
 
 export const GOOGLE_PROFILE_URL =
