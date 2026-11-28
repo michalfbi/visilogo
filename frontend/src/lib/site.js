@@ -18,12 +18,12 @@ export const GOOGLE_RATING = { value: '5,0', count: 16, asOf: '27.11.2026' };
 
 // Lighthouse scores for visilogo.com (PageSpeed Insights, mobile). Re-measure after bigger changes.
 export const PAGESPEED = {
-  asOf: '27.11.2026',
+  asOf: '28.11.2026',
   url: 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fvisilogo.com%2F&form_factor=mobile',
   scores: [
     ['Wydajność', 96],
     ['Dostępność', 100],
-    ['Dobre praktyki', 96],
+    ['Dobre praktyki', 100],
     ['SEO', 100],
   ],
 };
