@@ -1,5 +1,16 @@
 # VisiLogo design system (Bold)
 
+## "Plakat" pass: the Odzew look in VisiLogo colours (29 Nov 2026, night) — CURRENT
+
+Michał asked for the style of his other site, odzew.tech, with VisiLogo's colours. This replaces the dark "Noc" theme (`night.css` is deleted; its section below is history). Lives in `frontend/src/styles/stoper.css` (loaded last) and `frontend/src/fonts/`.
+
+- **Type.** Headlines in Big Shoulders Display 900, uppercase, line-height 0.92 (variable font copied from the Odzew repo, SIL OFL). Body stays Geist. The wordmark and footer mast stay Schibsted Grotesk 700: that is the logo.
+- **Colour blocks, full bleed.** Orange hero and orange contact block, ink process band, ink speed band and footer, white and light-grey sections between. `--panel-inset` and `--radius-panel` are 0; blocks are separated by 2px ink rules.
+- **Stickers.** Cards have a 2px ink edge and a hard offset shadow (`--shadow-card: 6px 6px 0 ink`), no soft shadows or glows. The recommended plan is the orange sticker. Small labels are ink tags, uppercase, turned 1–2 degrees.
+- **Buttons.** Pills with a 2px ink edge. Hover moves them up-left and throws a hard shadow (`--throw`), press pushes them in.
+- **Hero showcase.** Same component, drawn as flat stickers (no 3D tilt).
+- Phones: the H1 scales with the viewport under 40rem (fits 320px). Contrast, overflow and hydration checks pass.
+
 ## "Noc" pass: dark theme (29 Nov 2026, late evening)
 
 Michał picked "dark, technological" for the whole site. Lives in `frontend/src/styles/night.css` (loaded last).
