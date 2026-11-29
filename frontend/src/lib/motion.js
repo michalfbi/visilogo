@@ -81,9 +81,15 @@ const armHeroGlow = () => {
   let [targetX, targetY] = [x, y];
   let frame = 0;
 
+  const stage = panel.querySelector('.show__stage');
   const paint = () => {
     panel.style.setProperty('--gx', `${x.toFixed(1)}px`);
     panel.style.setProperty('--gy', `${y.toFixed(1)}px`);
+    if (stage) {
+      // The showcase leans a few degrees towards the pointer.
+      stage.style.setProperty('--px', (x / panel.clientWidth - 0.5).toFixed(3));
+      stage.style.setProperty('--py', (y / panel.clientHeight - 0.5).toFixed(3));
+    }
   };
   const tick = () => {
     x += (targetX - x) * 0.085;
@@ -116,6 +122,27 @@ const armHeroGlow = () => {
   };
 };
 
+// A thin line under the top edge that fills as the page is read.
+let progressBound = false;
+const armProgress = () => {
+  if (progressBound) return;
+  progressBound = true;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.body.style.setProperty('--scroll', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0');
+  };
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    },
+    { passive: true },
+  );
+  update();
+};
+
 // Call once per mounted page. Returns a cleanup function.
 export const armPage = () => {
   if (skip()) return () => {};
@@ -125,6 +152,7 @@ export const armPage = () => {
     frame = window.requestAnimationFrame(() => {
       frame = 0;
       armReveals();
+      armProgress();
       stopGlow = armHeroGlow();
     });
   });

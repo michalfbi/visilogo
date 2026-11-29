@@ -1,5 +1,16 @@
 # VisiLogo design system (Bold)
 
+## "Pracownia" pass (29 Nov 2026, evening)
+
+Asked for by Michał: the site of a web studio has to impress more; keep the colours and the logo, change the rest. Lives in `src/styles/atelier.css` (loaded last) and `src/components/HeroShowcase.jsx`.
+
+- **Type.** Schibsted Grotesk 800 for H1/H2 (tracking -0.032em, word-spacing 0.07em so words do not run together), 700 for H3. The wordmark and the footer mast stay at 700: that is the logo. Body stays Geist.
+- **Hero.** Copy left (7 of 12 columns), the product right: `HeroShowcase` draws a browser window and a phone with a placeholder site, a speed gauge and a lead toast, all in HTML/CSS, `aria-hidden`. Names inside are placeholders ("Twoja firma"), never a client. The gauge number comes from `PAGESPEED` in `site.js` (this site's own score). It builds in once on load and leans towards the pointer (`--px/--py` from `motion.js`). Under 75rem it sits below the copy and runs off the bottom edge of the panel; the phone hides under 40rem.
+- **Services.** Four full-width rows (number, big name, text, price and link). A row turns ink on hover.
+- **Colour blocking.** The process band is the one orange block (`.section--band:has(.steps)`); do not add a second one. Dark stays for the hero, the speed proof and the footer.
+- **Progress line.** `body::before`, 3px, driven by `--scroll` (registered, non-inheriting) from `motion.js`.
+- **Phones.** The H1 scales with the viewport under 40rem so "świętokrzyskiego" fits a 320px screen at weight 800. Check this again if the headline changes.
+
 ## Signature pass: "Punkt i linia" (29 Nov 2026)
 
 Look, layout and motion only. Copy, section order, markup, links and forms were not touched; the build's text was compared page by page with the previous build (28 pages, no differences).

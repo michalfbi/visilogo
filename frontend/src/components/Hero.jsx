@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowUpRight, MapPin, Phone, Star } from 'lucide-react';
 import { nb } from '../lib/typo';
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import HeroShowcase from './HeroShowcase';
 
 /*
  * Hero: one dark, rounded panel. The art behind the copy is drawn here, not loaded:
@@ -63,6 +64,7 @@ const Hero = () => (
           <li>Odpowiedź w 1 dzień roboczy</li>
         </ul>
       </div>
+      <HeroShowcase />
     </div>
   </section>
 );
