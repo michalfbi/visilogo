@@ -6,6 +6,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import ConsentCheckbox from './ConsentCheckbox';
 import PrivacyNote from './PrivacyNote';
 import { nb } from '../lib/typo';
+import Art from './Art';
 
 const NEEDS = ['Nowa strona', 'Naprawa strony', 'Odświeżenie strony', 'Opieka nad stroną', 'Jeszcze nie wiem'];
 
@@ -88,6 +89,7 @@ const Contact = () => {
               <dd>w Kielcach albo u Ciebie, pierwsze spotkanie bezpłatne</dd>
             </div>
           </dl>
+          <Art name="send" />
         </div>
 
         <div className="contact__form">

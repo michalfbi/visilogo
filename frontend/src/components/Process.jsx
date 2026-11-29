@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { homeProcess } from '../data/offer';
 import { nb } from '../lib/typo';
+import Art from './Art';
+
+const PICTURES = ['talk', 'sketch', 'build', 'launch'];
 
 const Process = () => (
   <section id="process" className="section section--band" aria-labelledby="process-title">
@@ -13,8 +16,9 @@ const Process = () => (
       </div>
 
       <ol className="steps">
-        {homeProcess.map((step) => (
+        {homeProcess.map((step, i) => (
           <li key={step.title}>
+            <Art name={PICTURES[i]} />
             <h3>{nb(step.title)}</h3>
             <p>{nb(step.desc)}</p>
           </li>

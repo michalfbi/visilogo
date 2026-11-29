@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { nb } from '../../lib/typo';
 import { PHONE_DISPLAY, PHONE_HREF } from '../../lib/site';
+import Art from '../Art';
 
 /* Shared building blocks for every subpage on the Studio system. */
 
@@ -22,12 +23,13 @@ export const Crumbs = ({ items }) => (
 );
 
 /* Page head: crumbs, h1, one lead line, and an optional aside on the right columns. */
-export const PageHead = ({ crumbs, title, lead, aside, children, wide = false }) => (
+export const PageHead = ({ crumbs, title, lead, aside, children, art, wide = false }) => (
   <header className={`page-head proof${aside ? ' page-head--split' : ''}`}>
     <div className="container">
       <Crumbs items={crumbs} />
       <div className="page-head__grid">
         <div className="page-head__text">
+          {art && <Art name={art} />}
           <h1 className={wide ? 'page-head__h1--wide' : undefined}>{nb(title)}</h1>
           {lead && <p className="lead">{nb(lead)}</p>}
           {children}

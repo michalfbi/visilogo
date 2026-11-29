@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin, Phone, Star } from 'lucide-react';
 import { nb } from '../lib/typo';
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import HeroShowcase from './HeroShowcase';
+import { Burst, Squiggle } from './Art';
 
 /*
  * Hero: one dark, rounded panel. The art behind the copy is drawn here, not loaded:
@@ -65,6 +66,8 @@ const Hero = () => (
         </ul>
       </div>
       <HeroShowcase />
+      <Burst className="hero__burst" />
+      <Squiggle className="hero__squiggle" />
     </div>
   </section>
 );

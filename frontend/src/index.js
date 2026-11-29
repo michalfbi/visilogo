@@ -12,6 +12,7 @@ import './styles/focus.css';
 import './styles/signature.css';
 import './styles/atelier.css';
 import './styles/stoper.css';
+import './styles/rysunek.css';
 import App from './App';
 
 const container = document.getElementById('root');

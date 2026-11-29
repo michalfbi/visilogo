@@ -1,6 +1,7 @@
 import React from 'react';
 import { homeFaqs } from '../data/faq';
 import { nb } from '../lib/typo';
+import Art from './Art';
 
 const FAQ = ({
   faqs = homeFaqs,
@@ -19,6 +20,7 @@ const FAQ = ({
             Zadaj je bezpośrednio
           </a>
         </p>
+        <Art name="question" />
       </div>
       <ul className="faq__list">
         {faqs.map((faq, index) => (

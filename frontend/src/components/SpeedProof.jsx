@@ -32,7 +32,7 @@ const SpeedProof = ({
         <h3>{nb('Ta strona w teście Google')}</h3>
         <ul className="scores__list">
           {PAGESPEED.scores.map(([label, value]) => (
-            <li key={label}>
+            <li key={label} style={{ '--v': value }}>
               <span className="scores__value figure">{value}</span>
               <span className="scores__label">{label}</span>
             </li>

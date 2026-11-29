@@ -63,6 +63,7 @@ const SitesPage = () => (
 
     <PageHead
       crumbs={[{ label: 'Strony internetowe' }]}
+      art="new"
       title="Strony internetowe dla firm z Kielc i świętokrzyskiego"
       lead="Budujemy strony, które lokalny klient rozumie w kilka sekund: co robisz, ile to kosztuje i jak się z Tobą skontaktować. Stała cena i termin na piśmie przed startem."
       wide

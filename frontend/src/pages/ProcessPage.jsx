@@ -179,6 +179,7 @@ const ProcessPage = () => (
 
     <PageHead
       crumbs={[{ label: 'Proces' }]}
+      art="sketch"
       title="Jak powstaje strona: sześć etapów bez niespodzianek"
       lead="Wiesz, co dzieje się w każdym tygodniu, czego potrzebujemy od Ciebie i ile zajmie Ci to czasu. Zakres, cena i termin są ustalone, zanim zaczniemy."
       wide

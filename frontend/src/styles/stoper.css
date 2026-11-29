@@ -4,13 +4,14 @@
  * poster headlines in Big Shoulders Display, pill buttons, cards as stickers with a
  * 2px ink edge and a hard offset shadow, and full-bleed colour blocks (orange, ink, white).
  * Orange takes the place Odzew gives to yellow. The VisiLogo wordmark keeps its own face.
+ *
+ * 29 Nov, later: the headline face, the orange blocks and the uppercase were replaced in
+ * rysunek.css, which loads after this file. What stays from here is the sticker system.
  */
 
-@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/big-shoulders-display-latin-ext-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Big Shoulders Display"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("../fonts/big-shoulders-display-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
-  --font-display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
   --display-weight: 900;
   --tracking-display: 0.005em;
   --text-section: clamp(2.5rem, 1.3rem + 4.6vw, 5.25rem);

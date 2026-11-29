@@ -19,6 +19,7 @@ const PricingPage = () => (
 
     <PageHead
       crumbs={[{ label: 'Cennik' }]}
+      art="talk"
       title="Cennik stron internetowych, napraw i opieki"
       lead="Wszystkie ceny są netto, doliczamy 23% VAT. Tam, gdzie zakres jest stały, podajemy stałą kwotę. Tam, gdzie zależy od strony, podajemy cenę „od” i dokładną kwotę przed startem prac."
       wide

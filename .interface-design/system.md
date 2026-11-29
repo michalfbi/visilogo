@@ -1,6 +1,15 @@
 # VisiLogo design system (Bold)
 
-## "Plakat" pass: the Odzew look in VisiLogo colours (29 Nov 2026, night) — CURRENT
+## "Rysunek" pass (29 Nov 2026, evening) — CURRENT
+
+Asked for: another typeface, more graphics, less orange. File: `frontend/src/styles/rysunek.css`, loaded last, on top of the sticker system in `stoper.css`.
+
+- **Type:** headlines in Bricolage Grotesque 800 (variable, optical size axis, self-hosted in `src/fonts/`, SIL OFL), sentence case, tracking -0.03em. Body stays Geist. The wordmark stays Schibsted Grotesk 700. Big Shoulders Display is gone.
+- **Colour:** white, `#f2f3f0` and ink `#16181b` carry the page. Orange only on the primary button, numerals, hover shadows and one detail per drawing. Hero and contact are grey dotted grounds (`--dots`), the recommended plan is the ink sticker with an orange shadow.
+- **Graphics:** `components/Art.jsx` holds ten drawings (new, repair, refresh, care, talk, sketch, build, launch, question, send) plus `Burst` and `Squiggle`. All are `aria-hidden`, carry no text, and take their look from classes `a-l a-d a-w a-p a-k a-o a-lw a-wn a-n`. Used in service rows (instead of the row number), process steps, FAQ, contact and subpage heads (`PageHead art="…"`). Reviews are speech bubbles, PageSpeed scores sit in rings drawn from `--v`, industries have 64px icon stickers.
+- **Rule:** new drawings use the same pen (3px ink outline, flat fills, at most one orange shape) and sit in a `.art` tile.
+
+## "Plakat" pass: the Odzew look in VisiLogo colours (29 Nov 2026, night)
 
 Michał asked for the style of his other site, odzew.tech, with VisiLogo's colours. This replaces the dark "Noc" theme (`night.css` is deleted; its section below is history). Lives in `frontend/src/styles/stoper.css` (loaded last) and `frontend/src/fonts/`.
 

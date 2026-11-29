@@ -58,6 +58,7 @@ const RepairPage = () => (
 
     <PageHead
       crumbs={[{ label: 'Naprawa stron' }]}
+      art="repair"
       title="Naprawa stron internetowych: błędy, wolne ładowanie, wirusy"
       lead="Strona nie działa, wyświetla błąd albo odstrasza klientów na telefonie? Bezpłatnie sprawdzamy przyczynę, podajemy cenę i naprawiamy. Zdalnie w całej Polsce, na miejscu w świętokrzyskim."
       wide

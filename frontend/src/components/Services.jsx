@@ -3,6 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services } from '../data/offer';
 import { nb } from '../lib/typo';
+import Art from './Art';
+
+const PICTURE = { 'nowa-strona': 'new', naprawa: 'repair', odswiezenie: 'refresh', opieka: 'care' };
 
 const Services = () => (
   <section id="services" className="section" aria-labelledby="services-title">
@@ -18,6 +21,7 @@ const Services = () => (
       <ol className="services__grid">
         {services.map((service) => (
           <li key={service.id} className="service">
+            <Art name={PICTURE[service.id]} />
             <h3>{nb(service.title)}</h3>
             <p>{nb(service.description)}</p>
             <p className="service__gain">{nb(service.gain)}</p>

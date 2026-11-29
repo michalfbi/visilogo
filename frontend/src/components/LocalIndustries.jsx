@@ -49,7 +49,7 @@ const LocalIndustries = () => (
         {industries.map(({ icon: Icon, title, text }) => (
           <li key={title} className="local-card">
             <span className="local-card__icon" aria-hidden="true">
-              <Icon size={22} strokeWidth={1.75} />
+              <Icon size={30} strokeWidth={1.75} />
             </span>
             <h3>{nb(title)}</h3>
             <p>{nb(text)}</p>

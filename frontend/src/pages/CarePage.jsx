@@ -45,6 +45,7 @@ const CarePage = () => (
 
     <PageHead
       crumbs={[{ label: 'Opieka nad stroną' }]}
+      art="care"
       title="Opieka nad stroną: aktualizacje, kopie i zmiany w treści"
       lead="Strona potrzebuje przeglądu tak jak samochód. Za stałą miesięczną kwotę pilnujemy, żeby działała, była bezpieczna i pokazywała aktualną ofertę."
       wide
