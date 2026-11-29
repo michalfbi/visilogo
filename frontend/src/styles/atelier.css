@@ -59,7 +59,7 @@ body::before {
 @keyframes pop { from { opacity: 0; transform: translate3d(0, 0.9em, 0) scale(0.96); } }
 @keyframes pop-z { from { opacity: 0; transform: translate3d(0, 1.6em, 0) scale(0.9); } }
 @keyframes cursor-go { from { opacity: 0; transform: translate3d(-13em, 15em, 0); } 20% { opacity: 1; } }
-@keyframes click { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-accent) 70%, transparent); } 100% { box-shadow: 0 0 0 1.1em transparent; } }
+@keyframes click { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(1.7, 2.2); } }
 
 .show__browser { overflow: hidden; border-radius: 1.2em; background: #fff; box-shadow: 0 0 0 0.45em rgb(255 255 255 / 0.07), 0 3.4em 6em -2em rgb(0 0 0 / 0.75); }
 .show__bar { display: flex; align-items: center; gap: 0.5em; padding: 0.8em 1em; background: #eceef2; }
@@ -73,7 +73,8 @@ body::before {
 .show__brand { margin-right: auto; font-family: var(--font-display); font-size: 1.15em; font-weight: 800; letter-spacing: -0.03em; }
 .show__nav span { width: 3.2em; height: 0.5em; border-radius: 99em; background: #d9dce1; }
 .show__pill { display: inline-block; padding: 0.6em 1.1em; border-radius: 0.7em; background: var(--color-accent); font-size: 0.85em; font-weight: 700; white-space: nowrap; }
-.show__nav .show__pill { animation: click 700ms ease-out 2050ms both; }
+.show__nav .show__pill { position: relative; }
+.show__nav .show__pill::after { content: ""; position: absolute; inset: 0; border: 0.2em solid var(--color-accent); border-radius: inherit; opacity: 0; animation: click 700ms ease-out 2050ms forwards; }
 .show__main { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4em; }
 .show__copy { display: grid; align-content: center; gap: 0.95em; }
 .show__h { margin: 0; max-width: none; font-family: var(--font-display); font-size: 2em; font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
@@ -189,7 +190,7 @@ body::before {
 .contact__phone strong { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.04em; }
 
 @media (prefers-reduced-motion: reduce) {
-  .show__stage, .show__page > *, .show__phone, .show__chip, .show__cursor, .show__nav .show__pill { animation: none; }
+  .show__stage, .show__page > *, .show__phone, .show__chip, .show__cursor, .show__nav .show__pill::after { animation: none; }
   body::before { display: none; }
 }
 @media print { body::before, .show { display: none; } }
