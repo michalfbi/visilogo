@@ -16,7 +16,7 @@ const PrivacyPage = () => (
     <PageHead
       crumbs={[{ label: 'Polityka prywatności' }]}
       title="Polityka prywatności"
-      lead="Krótko: zbieramy tylko to, co wpiszesz w formularz, żeby oddzwonić i przygotować wycenę. Strona nie używa narzędzi śledzących ani reklamowych plików cookies."
+      lead="Krótko: zbieramy tylko to, co wpiszesz w formularz, żeby oddzwonić i przygotować wycenę. Strona nie używa narzędzi śledzących ani reklamowych plików cookies. Posty z Facebooka wczytują się dopiero po Twoim kliknięciu."
       wide
     />
 
@@ -43,6 +43,7 @@ const PrivacyPage = () => (
           <li>Odpowiedź na zapytanie, wycena i przygotowanie umowy: art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy na żądanie osoby, której dane dotyczą).</li>
           <li>Realizacja umowy i rozliczenia: art. 6 ust. 1 lit. b i c RODO.</li>
           <li>Informacje o ofercie: art. 6 ust. 1 lit. a RODO, wyłącznie gdy zaznaczysz dobrowolną zgodę. Zgodę możesz cofnąć w każdej chwili, bez wpływu na obsługę zapytania.</li>
+          <li>Wczytanie postów z Facebooka: art. 6 ust. 1 lit. a RODO, czyli Twoja zgoda wyrażona kliknięciem przycisku „Pokaż najnowsze posty”.</li>
           <li>Bezpieczeństwo strony i ochrona przed spamem: art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes administratora).</li>
         </ul>
 
@@ -51,6 +52,7 @@ const PrivacyPage = () => (
         <ul>
           <li>dostawca hostingu strony (Netlify),</li>
           <li>narzędzie do automatyzacji, które przekazuje nam treść formularzy (Make, serwery w Unii Europejskiej),</li>
+          <li>Meta Platforms Ireland Ltd. (Facebook), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku,</li>
           <li>Google (pomiar szybkości w teście strony) oraz serwis generujący kody QR, tylko w zakresie danych wpisanych w dane narzędzie.</li>
         </ul>
         <p>
@@ -77,6 +79,12 @@ const PrivacyPage = () => (
           Strona nie używa narzędzi analitycznych ani reklamowych plików cookies. Baza promptów zapisuje dane firmy, które w niej wpiszesz,
           wyłącznie w pamięci Twojej przeglądarki, żeby nie trzeba było podawać ich ponownie. Możesz je usunąć, czyszcząc dane strony w przeglądarce.
         </p>
+        <p>
+          Sekcja „Obserwuj nas na Facebooku” pokazuje najpierw kopię posta zapisaną na naszym serwerze. Dopiero gdy klikniesz „Pokaż najnowsze posty”,
+          przeglądarka połączy się z serwerami Facebooka. Meta otrzyma wtedy Twój adres IP i może zapisać własne pliki cookies na zasadach opisanych
+          w swojej polityce prywatności. Twój wybór zapamiętujemy w pamięci przeglądarki, żeby przy kolejnej wizycie posty wczytały się same.
+          Wyłączysz to przyciskiem „Ukryj posty”.
+        </p>
 
         <h2>8. Dobrowolność</h2>
         <p>
@@ -84,7 +92,7 @@ const PrivacyPage = () => (
           zautomatyzowany i nie profilujemy.
         </p>
 
-        <p className="note">Ostatnia aktualizacja: 28 listopada 2026 r.</p>
+        <p className="note">Ostatnia aktualizacja: 29 listopada 2026 r.</p>
       </div>
     </section>
   </>

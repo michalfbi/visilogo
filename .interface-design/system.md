@@ -1,5 +1,12 @@
 # VisiLogo design system (Bold)
 
+## Facebook section (29 Nov 2026)
+
+- `FacebookFeed.jsx` sits on the home page after the founder block, on `section--band`. Left: heading, one sentence, the follow button. Right: `.fbcard`.
+- First paint shows our own copy of the newest post from `src/data/facebook.js`. Nothing is requested from Facebook until the visitor presses "Pokaż najnowsze posty"; then the Page Plugin iframe replaces the copy. The choice lives in `localStorage` (`visilogo:facebook-feed`) and "Ukryj posty" clears it. Keep it this way: the privacy policy describes exactly this behaviour.
+- After each new Facebook post, update `src/data/facebook.js` (date and text as published).
+- Post lines are separate `<span>` blocks, not newline characters, so the prerendered HTML and React agree.
+
 ## Focus pass (28 Nov 2026): what the site sells now
 
 The look below is unchanged. What changed is the offer and the page set:

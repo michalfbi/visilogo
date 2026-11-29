@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrC
 import { Link, useLocation } from 'react-router-dom';
 import { nb } from '../lib/typo';
 import { SERVED_TOWNS } from '../lib/region';
-import { GOOGLE_PROFILE_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { FACEBOOK_URL, GOOGLE_PROFILE_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const NAV_LINKS = [
   { name: 'Strony WWW', to: '/strony-internetowe-kielce' },
@@ -240,6 +240,9 @@ const Layout = ({ children }) => {
               <Link to="/#contact">Bezpłatna wycena</Link>
               <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
                 Opinie w Google
+              </a>
+              <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">
+                VisiLogo na Facebooku
               </a>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                 Michał Pakuła na LinkedIn

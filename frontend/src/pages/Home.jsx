@@ -7,6 +7,7 @@ import LocalIndustries from '../components/LocalIndustries';
 import Process from '../components/Process';
 import SpeedProof from '../components/SpeedProof';
 import Founder from '../components/Founder';
+import FacebookFeed from '../components/FacebookFeed';
 import Pricing from '../components/Pricing';
 import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
@@ -29,6 +30,7 @@ const Home = () => (
     <Pricing />
     <SpeedProof />
     <Founder />
+    <FacebookFeed />
     <FAQ contactHref="#contact" />
     <Contact />
   </>
