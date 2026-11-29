@@ -8,6 +8,7 @@ import './index.css';
 import './styles/studio.css';
 import './styles/bold.css';
 import './styles/focus.css';
+import './styles/signature.css';
 import App from './App';
 
 const container = document.getElementById('root');

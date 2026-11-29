@@ -1,5 +1,16 @@
 # VisiLogo design system (Bold)
 
+## Signature pass: "Punkt i linia" (29 Nov 2026)
+
+Look, layout and motion only. Copy, section order, markup, links and forms were not touched; the build's text was compared page by page with the previous build (28 pages, no differences).
+
+- **Idea.** The mark is a V with an orange dot and the hero is a field of lines, so the system is: thin ink lines that draw themselves, and one orange point that marks what matters (current nav item, step starts, review authors, the phone card).
+- **Type.** Same two families (Schibsted Grotesk, Geist, self-hosted). Bigger contrast: hero H1 up to 5.5rem at 0.98 line-height, section H2 up to 4rem, display tracking -0.036em.
+- **Hero.** H1 across the panel, lead left and both buttons right on one row (stacked under 75rem), proof line on a hairline. The orange light is `.hero__panel::before`; `src/lib/motion.js` moves it after the pointer with `--gx/--gy` (transform only). On touch devices it stays in the corner. This is the one showpiece; do not add another.
+- **Sections.** Reviews: ruled columns stepping down, no boxes, quotes in the display face. Industries: 7/5 zigzag of wide (tinted) and narrow (white) cards. Process: steps on one line, each starting at an orange point. Pricing: the recommended plan is the dark card, raised 14px. Bands carry a faint dot grid; ink bands and the footer get a soft light instead of a flat fill. Portrait sits on a drawn offset frame.
+- **Motion.** Entrance: one sequence in the hero and in `.page-head` (CSS only, under 1s; the H1 starts at 30% opacity so the largest text is readable from the first frame). Scroll: `motion.js` marks blocks below the fold with `data-rv`, reveals each once (620ms, 440ms on phones, stagger only on desktop) and then removes the hooks. Content is visible by default: no script, prerender (ReactSnap) or reduced motion means nothing is hidden. Only `transform` and `opacity` animate.
+- **Where.** All of it lives in `src/styles/signature.css` (loaded last) and `src/lib/motion.js` (armed per page in `App.js`).
+
 ## Facebook section (29 Nov 2026)
 
 - `FacebookFeed.jsx` sits on the home page after the founder block, on `section--band`. Left: heading, one sentence, the follow button. Right: `.fbcard`.

@@ -1,0 +1,273 @@
+/*
+ * Signature pass, "Punkt i linia" (29 Nov 2026). Loaded last.
+ * The brand mark is a V with an orange dot; the hero is a field of lines. This file turns
+ * those two into the system: thin ink lines that draw themselves, and one orange point that
+ * marks what matters. Look, layout and motion only. Copy, order and markup are untouched.
+ * Motion rules: transform and opacity only, content visible without scripts, one showpiece
+ * (the hero light that follows the pointer). Scroll reveals are driven by src/lib/motion.js.
+ */
+
+:root {
+  --text-section: clamp(2rem, 3vw + 1rem, 4rem);
+  --tracking-display: -0.036em;
+  --dur-reveal: 620ms;
+  --rv-y: 22px;
+  --rv-step: 70ms;
+}
+
+h1, h2 { line-height: 1; }
+
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } }
+/* The largest text on the page never starts invisible, so it is readable from the first frame. */
+@keyframes rise-lead { from { opacity: 0.3; transform: translate3d(0, 18px, 0); } }
+@keyframes ping { from { opacity: 0.55; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
+
+/* ---------- hero: bigger type, two-column foot, the moving light ---------- */
+
+.hero__panel {
+  background:
+    radial-gradient(50% 60% at 70% 0%, oklch(32% 0.02 265 / 0.9) 0, transparent 70%),
+    var(--color-night);
+}
+.hero__panel::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  left: 92%;
+  top: 100%;
+  width: max(62vw, 640px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-accent) 44%, transparent) 0, color-mix(in oklab, var(--color-accent) 16%, transparent) 46%, transparent 100%);
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+.hero__panel[data-glow]::before {
+  left: 0;
+  top: 0;
+  transform: translate3d(calc(var(--gx) - 50%), calc(var(--gy) - 50%), 0);
+  will-change: transform;
+}
+
+.hero__inner {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gap-columns);
+  align-items: end;
+}
+.hero__inner > * { grid-column: 1 / -1; animation: rise 640ms var(--ease-out) both; }
+.hero__inner > h1 {
+  max-width: 12.4em;
+  font-size: clamp(2.375rem, 5.2vw + 0.5rem, 5.5rem);
+  line-height: 0.98;
+  letter-spacing: -0.042em;
+  animation-name: rise-lead;
+  animation-delay: 40ms;
+}
+.hero__inner > .hero__lead { grid-column: 1 / span 6; animation-delay: 140ms; }
+.hero__inner > .actions { grid-column: 7 / span 6; justify-self: end; flex-wrap: nowrap; margin: 0; animation-delay: 230ms; }
+.hero__inner > .hero__trust {
+  justify-self: stretch;
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid color-mix(in oklab, var(--color-paper-hi) 16%, transparent);
+  animation-delay: 320ms;
+}
+@media (max-width: 75rem) {
+  .hero__inner > .hero__lead, .hero__inner > .actions { grid-column: 1 / -1; justify-self: start; flex-wrap: wrap; }
+}
+
+/* inner pages open with the same short sequence */
+.page-head__text > * { animation: rise 600ms var(--ease-out) both; }
+.page-head__text > h1 { animation-name: rise-lead; animation-delay: 60ms; }
+.page-head__text > h1 ~ * { animation-delay: 160ms; }
+.page-head__aside { animation: rise 600ms var(--ease-out) 240ms both; }
+
+/* ---------- nav: a line instead of a pill ---------- */
+
+.nav__link { position: relative; }
+.nav__link::after {
+  content: "";
+  position: absolute;
+  left: var(--space-sm);
+  right: var(--space-sm);
+  bottom: 7px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+.nav__link:hover, .nav__link[aria-expanded="true"] { background: transparent; }
+.nav__link[aria-current="page"] { background: transparent; color: var(--color-ink); }
+.nav__link:hover::after, .nav__link[aria-expanded="true"]::after, .nav__link[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- controls ---------- */
+
+.btn--primary:hover { transform: translateY(-1px); }
+.btn:active, .btn--primary:active { transform: scale(0.97); }
+
+/* ---------- bands: depth instead of flat fills ---------- */
+
+.section--band {
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--color-ink) 8%, transparent) 1px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+.section--ink {
+  background:
+    radial-gradient(64% 90% at 100% 112%, color-mix(in oklab, var(--color-accent) 34%, transparent) 0, transparent 62%),
+    var(--color-night);
+}
+.footer { background-image: radial-gradient(56% 70% at 0% 0%, oklch(30% 0.02 265 / 0.75) 0, transparent 70%); }
+
+/* ---------- services: the rule draws itself ---------- */
+
+.service { position: relative; border-top-color: transparent; }
+.service::after, .reviews li::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--color-ink);
+  transform-origin: left;
+  transition: transform 900ms var(--ease-out) 120ms, background-color var(--dur-short) var(--ease-out);
+}
+.service:hover::after { background: var(--color-accent); }
+
+/* ---------- reviews: ruled columns that step down, no boxes ---------- */
+
+.reviews { align-items: start; }
+.reviews li { position: relative; padding: var(--space-lg) 0 0; border: 0; border-radius: 0; background: none; }
+.reviews blockquote {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: clamp(1.25rem, 0.7vw + 1.05rem, 1.625rem);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+.reviews footer strong { display: inline-flex; align-items: center; gap: var(--space-xs); }
+.reviews footer strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-accent); }
+@media (min-width: 60.01rem) {
+  .reviews li:nth-child(2) { margin-top: var(--space-2xl); }
+  .reviews li:nth-child(3) { margin-top: calc(2 * var(--space-2xl)); }
+}
+
+/* ---------- industries: wide and narrow cards in a zigzag ---------- */
+
+.local-card { padding: var(--space-xl); transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.local-card:hover { transform: translateY(-3px); }
+.local-card__icon { border-radius: 50%; transition: transform var(--dur-short) var(--ease-out); }
+.local-card:hover .local-card__icon { transform: scale(1.08); }
+.local-card p { max-width: 54ch; }
+@media (min-width: 60.01rem) {
+  .local-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .local-card { grid-column: span 5; border: var(--card-edge); background: var(--color-paper-hi); }
+  .local-card:hover { background: var(--color-paper-hi); }
+  .local-card:nth-child(4n + 1), .local-card:nth-child(4n) { grid-column: span 7; border-color: transparent; background: var(--color-paper-2); }
+  .local-card:nth-child(4n + 1):hover, .local-card:nth-child(4n):hover { background: var(--color-paper-3); }
+  .local-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .section--band .local-card:nth-child(4n + 1), .section--band .local-card:nth-child(4n) { background: var(--color-paper-3); }
+}
+@media (max-width: 40rem) { .local-card { padding: var(--space-lg) var(--space-md); } }
+
+/* ---------- process: steps strung on one line, each starting at a point ---------- */
+
+.steps { column-gap: 0; }
+.section .steps > li, .section:not(.section--band) .steps > li {
+  position: relative;
+  padding: var(--space-xl) var(--gap-columns) 0 0;
+  border-top: 1px solid var(--color-ink);
+  border-radius: 0;
+  background: none;
+}
+.steps > li::before { color: var(--color-ink); }
+.steps > li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+/* ---------- pricing: the recommended plan is the dark one ---------- */
+
+.plan { transition: transform var(--dur-short) var(--ease-out); }
+.plan--lead {
+  --color-ink: oklch(100% 0 0);
+  --color-ink-2: oklch(88% 0.004 265);
+  --color-muted: oklch(74% 0.006 265);
+  --color-rule: oklch(100% 0 0 / 0.16);
+  --color-paper-2: oklch(100% 0 0 / 0.08);
+  border-color: transparent;
+  background:
+    radial-gradient(90% 60% at 100% 100%, color-mix(in oklab, var(--color-accent) 26%, transparent) 0, transparent 70%),
+    var(--color-night);
+  color: var(--color-ink);
+  box-shadow: 0 36px 64px -32px rgb(0 0 0 / 0.55);
+}
+.plan--lead li svg { color: var(--color-accent); }
+@media (min-width: 60.01rem) {
+  .plans .plan--lead { transform: translateY(-14px); }
+  .plans .plan:hover { transform: translateY(-4px); }
+  .plans .plan--lead:hover { transform: translateY(-18px); }
+}
+
+/* ---------- founder: the portrait sits on a drawn frame ---------- */
+
+.portrait__frame { box-shadow: 16px 16px 0 -1px var(--color-paper), 16px 16px 0 0 var(--color-ink); }
+@media (max-width: 40rem) { .portrait__frame { box-shadow: 10px 10px 0 -1px var(--color-paper), 10px 10px 0 0 var(--color-ink); } }
+
+/* ---------- faq: the answer arrives, the sign lights up ---------- */
+
+.faq__list details[open] > p { animation: rise 420ms var(--ease-out) both; }
+.faq__list summary:hover { color: var(--color-ink); }
+.faq__list summary:hover .index__sign::before, .faq__list summary:hover .index__sign::after { background: var(--color-accent); }
+
+/* ---------- contact: the point that says "call" ---------- */
+
+.contact__phone { position: relative; transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.contact__phone:hover { transform: translateY(-2px); }
+.contact__phone::before, .contact__phone::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+.contact__phone::before { animation: ping 2400ms var(--ease-out) infinite; }
+
+/* ---------- scroll reveals (hooks are set by src/lib/motion.js) ---------- */
+
+html.motion [data-rv] {
+  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--rv-step) * var(--rv-n, 0));
+}
+html.motion [data-rv=""] { opacity: 0; transform: translate3d(0, var(--rv-y), 0); }
+html.motion .service[data-rv=""]::after, html.motion .reviews li[data-rv=""]::after { transform: scaleX(0); }
+html.motion [data-rv]:focus-within { opacity: 1; transform: none; }
+html.motion [data-rv-i="1"] { --rv-n: 1; }
+html.motion [data-rv-i="2"] { --rv-n: 2; }
+html.motion [data-rv-i="3"] { --rv-n: 3; }
+html.motion [data-rv-i="4"] { --rv-n: 4; }
+html.motion [data-rv-i="5"] { --rv-n: 5; }
+
+/* lighter on phones: shorter travel, no stagger */
+@media (max-width: 40rem) {
+  :root { --dur-reveal: 440ms; --rv-y: 12px; --rv-step: 0ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__inner > *, .page-head__text > *, .page-head__aside, .faq__list details[open] > p, .contact__phone::before { animation: none; }
+  .local-card:hover, .local-card:hover .local-card__icon, .contact__phone:hover, .btn--primary:hover, .plans .plan:hover { transform: none; }
+  .plans .plan--lead:hover { transform: translateY(-14px); }
+}
+
+@media print {
+  [data-rv] { opacity: 1 !important; transform: none !important; }
+}

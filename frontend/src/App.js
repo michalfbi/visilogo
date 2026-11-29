@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { armPage } from './lib/motion';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
@@ -49,11 +50,16 @@ const ScrollManager = () => {
   return null;
 };
 
-const RoutedPage = ({ children, routeKey }) => (
-  <motion.div key={routeKey} variants={pageTransition} initial="initial" animate="animate" exit="exit">
-    {children}
-  </motion.div>
-);
+const RoutedPage = ({ children, routeKey }) => {
+  // Scroll reveals and the hero glow start once the page is in the document.
+  useEffect(() => armPage(), []);
+
+  return (
+    <motion.div key={routeKey} variants={pageTransition} initial="initial" animate="animate" exit="exit">
+      {children}
+    </motion.div>
+  );
+};
 
 const ROUTES = [
   ['/', Home],

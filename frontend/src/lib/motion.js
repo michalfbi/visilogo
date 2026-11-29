@@ -1,259 +1,135 @@
-export const viewportOnce = {
-  once: true,
-  amount: 0.2,
+/*
+ * Motion for the "Punkt i linia" pass: scroll reveals and the hero glow.
+ * Progressive by design. The prerendered page is fully visible; this script only hides
+ * what is still below the screen, then shows it once as it scrolls in. Without it
+ * (or with "reduce motion" on) nothing is hidden and nothing moves.
+ */
+const GROUPS = '.services__grid, .reviews, .local-grid, .steps, .plans';
+const CLEANUP_MS = 1500;
+
+const skip = () =>
+  typeof window === 'undefined' ||
+  /ReactSnap/i.test(window.navigator.userAgent) ||
+  !('IntersectionObserver' in window) ||
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let observer = null;
+
+const reveal = (element) => {
+  element.setAttribute('data-rv', 'in');
+  // Once shown, drop the hooks so hover transitions are not delayed by the stagger.
+  window.setTimeout(() => {
+    element.removeAttribute('data-rv');
+    element.removeAttribute('data-rv-i');
+  }, CLEANUP_MS);
 };
 
-export const easing = [0.22, 1, 0.36, 1];
-
-export const staggerContainer = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.06,
-    },
-  },
+const getObserver = () => {
+  if (!observer) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            observer.unobserve(entry.target);
+            reveal(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
+    );
+  }
+  return observer;
 };
 
-export const heroStagger = {
-  hidden: {},
-  show: {
-    transition: {
-      staggerChildren: 0.14,
-      delayChildren: 0.12,
-    },
-  },
+// A group (cards, steps, plans) reveals item by item; everything else reveals as one block.
+const collect = (element, out) => {
+  // Screen-reader-only headings have no box to scroll into view.
+  if (element.matches('.visually-hidden')) return;
+  if (element.matches(GROUPS)) {
+    Array.from(element.children).forEach((child, index) => out.push([child, Math.min(index, 5)]));
+  } else if (element.querySelector(GROUPS)) {
+    Array.from(element.children).forEach((child) => collect(child, out));
+  } else {
+    out.push([element, 0]);
+  }
 };
 
-export const fadeUp = {
-  hidden: { opacity: 0, y: 32 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      ease: easing,
-    },
-  },
+const armReveals = () => {
+  const main = document.getElementById('main');
+  if (!main) return;
+  document.documentElement.classList.add('motion');
+  const io = getObserver();
+  const fold = window.innerHeight * 0.94;
+  const targets = [];
+  main.querySelectorAll('.section > .container > *').forEach((element) => collect(element, targets));
+  targets.forEach(([element, index]) => {
+    if (element.hasAttribute('data-rv')) return;
+    // What is already on screen stays as it is: no blink after the page has painted.
+    if (element.getBoundingClientRect().top < fold) return;
+    element.setAttribute('data-rv', '');
+    if (index) element.setAttribute('data-rv-i', String(index));
+    io.observe(element);
+  });
 };
 
-export const fadeDown = {
-  hidden: { opacity: 0, y: -28 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.75,
-      ease: easing,
-    },
-  },
+// The one showpiece: the orange light in the hero follows the pointer and eases back home.
+const armHeroGlow = () => {
+  const panel = document.querySelector('.hero__panel');
+  if (!panel || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return () => {};
+  const home = () => [panel.clientWidth * 0.92, panel.clientHeight];
+  let [x, y] = home();
+  let [targetX, targetY] = [x, y];
+  let frame = 0;
+
+  const paint = () => {
+    panel.style.setProperty('--gx', `${x.toFixed(1)}px`);
+    panel.style.setProperty('--gy', `${y.toFixed(1)}px`);
+  };
+  const tick = () => {
+    x += (targetX - x) * 0.085;
+    y += (targetY - y) * 0.085;
+    paint();
+    frame = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.5 ? window.requestAnimationFrame(tick) : 0;
+  };
+  const run = () => {
+    if (!frame) frame = window.requestAnimationFrame(tick);
+  };
+  const onMove = (event) => {
+    const box = panel.getBoundingClientRect();
+    targetX = event.clientX - box.left;
+    targetY = event.clientY - box.top;
+    run();
+  };
+  const onLeave = () => {
+    [targetX, targetY] = home();
+    run();
+  };
+
+  paint();
+  panel.setAttribute('data-glow', '');
+  panel.addEventListener('pointermove', onMove, { passive: true });
+  panel.addEventListener('pointerleave', onLeave, { passive: true });
+  return () => {
+    if (frame) window.cancelAnimationFrame(frame);
+    panel.removeEventListener('pointermove', onMove);
+    panel.removeEventListener('pointerleave', onLeave);
+  };
 };
 
-export const fadeIn = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      duration: 0.7,
-      ease: easing,
-    },
-  },
-};
-
-export const revealLeft = {
-  hidden: { opacity: 0, x: -40 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.8,
-      ease: easing,
-    },
-  },
-};
-
-export const revealRight = {
-  hidden: { opacity: 0, x: 40 },
-  show: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.8,
-      ease: easing,
-    },
-  },
-};
-
-export const scaleIn = {
-  hidden: { opacity: 0, scale: 0.94 },
-  show: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 0.75,
-      ease: easing,
-    },
-  },
-};
-
-export const blurIn = {
-  hidden: { opacity: 0, filter: 'blur(14px)', y: 24 },
-  show: {
-    opacity: 1,
-    filter: 'blur(0px)',
-    y: 0,
-    transition: {
-      duration: 0.95,
-      ease: easing,
-    },
-  },
-};
-
-export const liftOnHover = {
-  y: -8,
-  scale: 1.01,
-  transition: {
-    duration: 0.35,
-    ease: easing,
-  },
-};
-
-export const cardHover = {
-  rest: {
-    y: 0,
-    scale: 1,
-    rotateX: 0,
-    rotateY: 0,
-    transition: {
-      duration: 0.4,
-      ease: easing,
-    },
-  },
-  hover: {
-    y: -10,
-    scale: 1.015,
-    rotateX: -2,
-    rotateY: 2,
-    transition: {
-      duration: 0.4,
-      ease: easing,
-    },
-  },
-};
-
-export const menuReveal = {
-  hidden: {
-    opacity: 0,
-    y: -18,
-    scale: 0.98,
-  },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: {
-      duration: 0.28,
-      ease: easing,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -12,
-    scale: 0.98,
-    transition: {
-      duration: 0.2,
-      ease: 'easeOut',
-    },
-  },
-};
-
-export const mobilePanel = {
-  hidden: { opacity: 0, y: -20 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.35,
-      ease: easing,
-      staggerChildren: 0.05,
-      delayChildren: 0.04,
-    },
-  },
-  exit: {
-    opacity: 0,
-    y: -16,
-    transition: {
-      duration: 0.22,
-      ease: 'easeOut',
-    },
-  },
-};
-
-export const navItemReveal = {
-  hidden: { opacity: 0, y: 14 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.35,
-      ease: easing,
-    },
-  },
-};
-
-export const sectionViewport = {
-  once: true,
-  amount: 0.18,
-  margin: '0px 0px -10% 0px',
-};
-
-export const springSoft = {
-  type: 'spring',
-  stiffness: 120,
-  damping: 18,
-  mass: 0.8,
-};
-
-export const springCard = {
-  type: 'spring',
-  stiffness: 160,
-  damping: 18,
-  mass: 0.7,
-};
-
-export const glowPulse = {
-  initial: { opacity: 0.45, scale: 0.92 },
-  animate: {
-    opacity: [0.42, 0.72, 0.42],
-    scale: [0.94, 1.05, 0.94],
-    transition: {
-      duration: 7,
-      repeat: Infinity,
-      ease: 'easeInOut',
-    },
-  },
-};
-
-export const floatingOrbs = {
-  animate: {
-    y: [0, -18, 0, 14, 0],
-    x: [0, 12, -10, 8, 0],
-    transition: {
-      duration: 14,
-      repeat: Infinity,
-      ease: 'easeInOut',
-    },
-  },
-};
-
-export const shimmerLine = {
-  initial: { backgroundPosition: '200% 0%' },
-  animate: {
-    backgroundPosition: ['200% 0%', '-200% 0%'],
-    transition: {
-      duration: 5,
-      repeat: Infinity,
-      ease: 'linear',
-    },
-  },
+// Call once per mounted page. Returns a cleanup function.
+export const armPage = () => {
+  if (skip()) return () => {};
+  let stopGlow = () => {};
+  // Two frames: let the route settle and the scroll position reset before measuring.
+  let frame = window.requestAnimationFrame(() => {
+    frame = window.requestAnimationFrame(() => {
+      frame = 0;
+      armReveals();
+      stopGlow = armHeroGlow();
+    });
+  });
+  return () => {
+    if (frame) window.cancelAnimationFrame(frame);
+    stopGlow();
+  };
 };
