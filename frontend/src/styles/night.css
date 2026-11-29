@@ -130,3 +130,6 @@ select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://ww
   .portrait__frame { box-shadow: 10px 10px 0 -1px var(--color-paper), 10px 10px 0 0 oklch(100% 0 0 / 0.3); }
 }
 @media print { body::after { display: none; } }
+
+/* The footer and the process band inherit a tile size from older pattern layers; their lights must not repeat. */
+.footer, .section--band:has(.steps) { background-size: auto; background-repeat: no-repeat; }
