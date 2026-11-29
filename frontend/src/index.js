@@ -11,6 +11,7 @@ import './styles/bold.css';
 import './styles/focus.css';
 import './styles/signature.css';
 import './styles/atelier.css';
+import './styles/night.css';
 import App from './App';
 
 const container = document.getElementById('root');

@@ -1,5 +1,15 @@
 # VisiLogo design system (Bold)
 
+## "Noc" pass: dark theme (29 Nov 2026, late evening)
+
+Michał picked "dark, technological" for the whole site. Lives in `frontend/src/styles/night.css` (loaded last).
+
+- The theme is the `:root` variable block: dark ground (`--color-paper` 10.5% L), light ink, translucent rules. Components read variables, so they follow.
+- Panels that were dark before (`.hero`, `.section--ink`, `.cta-band`) were written against the light values (they use paper as text colour), so `night.css` restores the light values inside them. New dark-on-dark pieces must not use `--color-paper*` as a text colour.
+- Glass: cards get a 1px translucent edge and a faint top light; the score card in the ink band is real glass (backdrop blur). Glow: primary buttons, the recommended plan, step dots, stars.
+- The process band is dark glass with an orange-lit line (the orange block from the previous pass is gone).
+- Checked with an automated contrast pass on 8 pages (no text under 4.5:1, large text 3:1) and the usual overflow and hydration checks.
+
 ## "Pracownia" pass (29 Nov 2026, evening)
 
 Asked for by Michał: the site of a web studio has to impress more; keep the colours and the logo, change the rest. Lives in `src/styles/atelier.css` (loaded last) and `src/components/HeroShowcase.jsx`.
