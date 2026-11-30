@@ -10,7 +10,7 @@
 
 ## Cookie banner and measurement (30 Nov 2026)
 
-- `components/CookieConsent.jsx`, styles in `styles/consent.css` (loaded last). A sticker like the cards: ink edge, hard shadow, bottom-left; on phones above the call bar. Not a modal.
+- `components/CookieConsent.jsx`, styles in `styles/consent.css` (loaded last). A dark bar across the whole bottom of the page with a 4px orange top line (asked for by Michał so that more visitors notice it and choose; before that it was a small card in the corner). On phones it sits above the call bar. Not a modal: the page stays usable behind it.
 - It exists only when `META_PIXEL_ID` or `GA_MEASUREMENT_ID` is set in `lib/site.js`. With both empty there is no banner, no footer link and the privacy policy says the site does not track.
 - Agree and refuse are one click each and the same size. Never restyle one to be weaker than the other.
 - Nothing is requested from Google or Meta before consent (`lib/tracking.js`). No form values go to either tool.

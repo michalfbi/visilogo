@@ -4,8 +4,8 @@ import { nb } from '../lib/typo';
 import { getConsent, HAS_ADS, HAS_ANALYTICS, HAS_TRACKING, isPrerender, onOpenConsentSettings, setConsent } from '../lib/consent';
 
 /*
- * Cookie banner. Shown only when a measurement ID is set in lib/site.js and the visitor
- * has not chosen yet; "Ustawienia cookies" in the footer brings it back.
+ * Cookie banner: a dark bar across the whole bottom of the page. Shown only when a measurement ID
+ * is set in lib/site.js and the visitor has not chosen yet; "Ustawienia cookies" in the footer brings it back.
  * Agreeing and refusing are one click each and look the same weight. It is not a modal:
  * the page stays usable behind it, and nothing is measured until a choice is made.
  */
@@ -53,65 +53,67 @@ const CookieConsent = () => {
     setCustom(false);
   };
 
+  const refuse = (
+    <button type="button" className="btn btn--on-ink" onClick={() => decide({ analytics: false, ads: false })}>
+      Nie zgadzam się
+    </button>
+  );
+
   return (
     <section className="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" tabIndex={-1} ref={panelRef}>
-      <h2 id="cookie-title" className="cookie__title">Pliki cookies</h2>
-      <p className="cookie__text">
-        {nb(`${INTRO} Włączymy je tylko za Twoją zgodą. `)}
-        <Link className="link" to="/polityka-prywatnosci">
-          Szczegóły
-        </Link>
-      </p>
+      <div className="cookie__inner">
+        <div className="cookie__copy">
+          <h2 id="cookie-title" className="cookie__title">Pliki cookies</h2>
+          <p className="cookie__text">
+            {nb(`${INTRO} Włączymy je tylko za Twoją zgodą. `)}
+            <Link className="link" to="/polityka-prywatnosci">
+              Szczegóły
+            </Link>
+          </p>
 
-      {custom && (
-        <div className="cookie__choices">
-          {HAS_ANALYTICS && (
-            <label className="check">
-              <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
-              <span>
-                <strong>Statystyka odwiedzin</strong>
-                {nb(' (Google Analytics): ile osób odwiedza stronę i skąd przychodzi.')}
-              </span>
-            </label>
+          {custom && (
+            <div className="cookie__choices">
+              {HAS_ANALYTICS && (
+                <label className="check">
+                  <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
+                  <span>
+                    <strong>Statystyka odwiedzin</strong>
+                    {nb(' (Google Analytics): ile osób odwiedza stronę i skąd przychodzi.')}
+                  </span>
+                </label>
+              )}
+              {HAS_ADS && (
+                <label className="check">
+                  <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} />
+                  <span>
+                    <strong>Skuteczność reklam</strong>
+                    {nb(' (piksel Meta): która reklama na Facebooku lub Instagramie przyniosła zapytanie.')}
+                  </span>
+                </label>
+              )}
+            </div>
           )}
-          {HAS_ADS && (
-            <label className="check">
-              <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} />
-              <span>
-                <strong>Skuteczność reklam</strong>
-                {nb(' (piksel Meta): która reklama na Facebooku lub Instagramie przyniosła zapytanie.')}
-              </span>
-            </label>
-          )}
-        </div>
-      )}
 
-      {custom ? (
-        <div className="cookie__actions">
-          <button type="button" className="btn btn--sm" onClick={() => decide({ analytics: false, ads: false })}>
-            Nie zgadzam się
-          </button>
-          <button type="button" className="btn btn--sm btn--primary" onClick={() => decide({ analytics, ads })}>
-            Zapisz wybór
-          </button>
-        </div>
-      ) : (
-        <>
-          <div className="cookie__actions">
-            <button type="button" className="btn btn--sm" onClick={() => decide({ analytics: false, ads: false })}>
-              Nie zgadzam się
-            </button>
-            <button type="button" className="btn btn--sm btn--primary" onClick={() => decide({ analytics: true, ads: true })}>
-              Zgadzam się
-            </button>
-          </div>
-          {HAS_ANALYTICS && HAS_ADS && (
+          {!custom && HAS_ANALYTICS && HAS_ADS && (
             <button type="button" className="link cookie__more" onClick={() => setCustom(true)}>
               Wybierz, na co się zgadzasz
             </button>
           )}
-        </>
-      )}
+        </div>
+
+        <div className="cookie__actions">
+          {refuse}
+          {custom ? (
+            <button type="button" className="btn btn--primary" onClick={() => decide({ analytics, ads })}>
+              Zapisz wybór
+            </button>
+          ) : (
+            <button type="button" className="btn btn--primary" onClick={() => decide({ analytics: true, ads: true })}>
+              Zgadzam się
+            </button>
+          )}
+        </div>
+      </div>
     </section>
   );
 };
