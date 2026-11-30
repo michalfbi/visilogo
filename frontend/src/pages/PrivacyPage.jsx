@@ -119,7 +119,7 @@ const PrivacyPage = () => (
               <button type="button" className="link legal__button" onClick={openConsentSettings}>
                 otwórz ustawienia cookies
               </button>
-              {'. Sam wybór zapamiętujemy w pamięci przeglądarki, żeby nie pytać przy każdej wizycie. Po zgodzie na statystykę zapisujemy tam też źródło wizyty do zamknięcia karty.'}
+              {'. Sam wybór zapamiętujemy w pamięci przeglądarki, żeby nie pytać przy każdej wizycie. Po Twojej zgodzie zapisujemy tam też źródło wizyty, do zamknięcia karty.'}
             </p>
           </>
         ) : (

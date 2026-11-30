@@ -3,7 +3,7 @@ import { getConsent, isPrerender, onConsentChange } from './consent';
 /*
  * Where the visit came from, so every inquiry says which ad or post brought it.
  * Read once from the landing address (UTM labels, ad-click markers) and the referrer.
- * Kept in memory for the visit; written to sessionStorage only after analytics consent,
+ * Kept in memory for the visit; written to sessionStorage only after the visitor agrees to measurement,
  * so it then also survives a full page reload. The click identifiers themselves
  * (fbclid, gclid) are never stored or sent: only the fact that one was present.
  */
@@ -54,7 +54,8 @@ const readStored = () => {
 
 const persist = () => {
   try {
-    if (getConsent().analytics) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(visit));
+    const consent = getConsent();
+    if (consent.analytics || consent.ads) window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(visit));
     else window.sessionStorage.removeItem(STORAGE_KEY);
   } catch (error) {
     // No storage: the source still holds for as long as the page is not reloaded.
