@@ -3,7 +3,7 @@ import { Loader2 } from 'lucide-react';
 import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
 import Seo from './Seo';
-import { WEBHOOK_URL } from '../lib/site';
+import { sendToolLead } from '../lib/leads';
 
 
 const Duel = () => {
@@ -72,16 +72,12 @@ const Duel = () => {
     setResults(null);
 
     // CICHY ZAPIS LEADA - wysyłamy adresy na Twój Webhook w tle
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        form_type: "Lead z Narzędzia: Pojedynek Stron",
-        twoja_strona: yourUrl,
-        strona_konkurencji: competitorUrl,
-        message: `Test szybkości: ${yourUrl} kontra ${competitorUrl}.`
-      })
-    }).catch(e => console.error("Nie udało się wysłać leada", e));
+    sendToolLead('Test szybkości strony', {
+      form_type: "Lead z Narzędzia: Pojedynek Stron",
+      twoja_strona: yourUrl,
+      strona_konkurencji: competitorUrl,
+      message: `Test szybkości: ${yourUrl} kontra ${competitorUrl}.`
+    }, { leftContact: false });
 
     try {
       const yourDataPromise = fetchScore(yourUrl).catch(e => { throw new Error(`Błąd Twojej strony (${yourUrl}): ${e.message}`) });

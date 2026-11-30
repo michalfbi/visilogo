@@ -5,7 +5,7 @@ import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
 import Seo from './Seo';
 import PrivacyNote from './PrivacyNote';
-import { WEBHOOK_URL } from '../lib/site';
+import { sendToolLead } from '../lib/leads';
 
 
 const SCAN_STEPS = [
@@ -69,17 +69,13 @@ const AdsSpy = () => {
     setSpyLink(link);
 
     // CICHY ZAPIS LEADA
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        form_type: "Lead z Narzędzia: Szpieg Reklam",
-        email_klienta: email.trim(),
-        marketing_consent: marketingConsent,
-        szpiegowana_firma: competitor.trim(),
-        message: `Szpieg reklam, sprawdzana firma: ${competitor.trim()}.`
-      })
-    }).catch(e => console.error("Webhook error", e));
+    sendToolLead('Szpieg reklam', {
+      form_type: "Lead z Narzędzia: Szpieg Reklam",
+      email_klienta: email.trim(),
+      marketing_consent: marketingConsent,
+      szpiegowana_firma: competitor.trim(),
+      message: `Szpieg reklam, sprawdzana firma: ${competitor.trim()}.`
+    });
   };
 
   const scanning = status === 'scanning';

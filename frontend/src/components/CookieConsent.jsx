@@ -1,0 +1,119 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { nb } from '../lib/typo';
+import { getConsent, HAS_ADS, HAS_ANALYTICS, HAS_TRACKING, isPrerender, onOpenConsentSettings, setConsent } from '../lib/consent';
+
+/*
+ * Cookie banner. Shown only when a measurement ID is set in lib/site.js and the visitor
+ * has not chosen yet; "Ustawienia cookies" in the footer brings it back.
+ * Agreeing and refusing are one click each and look the same weight. It is not a modal:
+ * the page stays usable behind it, and nothing is measured until a choice is made.
+ */
+const INTRO = [
+  HAS_ANALYTICS && HAS_ADS && 'Chcemy wiedzieć, ile osób odwiedza stronę i które reklamy działają. Służą do tego Google Analytics i piksel Meta, które zapisują pliki cookies.',
+  HAS_ANALYTICS && !HAS_ADS && 'Chcemy wiedzieć, ile osób odwiedza stronę i co na niej czyta. Służy do tego Google Analytics, który zapisuje pliki cookies.',
+  !HAS_ANALYTICS && HAS_ADS && 'Chcemy wiedzieć, które reklamy na Facebooku i Instagramie działają. Służy do tego piksel Meta, który zapisuje pliki cookies.',
+].find(Boolean);
+
+const CookieConsent = () => {
+  const [open, setOpen] = useState(false);
+  const [custom, setCustom] = useState(false);
+  const [analytics, setAnalytics] = useState(false);
+  const [ads, setAds] = useState(false);
+  const panelRef = useRef(null);
+  const reopened = useRef(false);
+
+  // Decided after mount, so the prerendered HTML never contains the banner.
+  useEffect(() => {
+    if (!HAS_TRACKING || isPrerender()) return undefined;
+    if (!getConsent().decided) setOpen(true);
+    return onOpenConsentSettings(() => {
+      const saved = getConsent();
+      setAnalytics(saved.analytics);
+      setAds(saved.ads);
+      setCustom(true);
+      reopened.current = true;
+      setOpen(true);
+    });
+  }, []);
+
+  // Opened from the footer link: move focus to the panel. On a first visit focus stays where it was.
+  useEffect(() => {
+    if (open && reopened.current) {
+      reopened.current = false;
+      panelRef.current?.focus();
+    }
+  }, [open]);
+
+  if (!open) return null;
+
+  const decide = (choice) => {
+    setConsent(choice);
+    setOpen(false);
+    setCustom(false);
+  };
+
+  return (
+    <section className="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" tabIndex={-1} ref={panelRef}>
+      <h2 id="cookie-title" className="cookie__title">Pliki cookies</h2>
+      <p className="cookie__text">
+        {nb(`${INTRO} Włączymy je tylko za Twoją zgodą. `)}
+        <Link className="link" to="/polityka-prywatnosci">
+          Szczegóły
+        </Link>
+      </p>
+
+      {custom && (
+        <div className="cookie__choices">
+          {HAS_ANALYTICS && (
+            <label className="check">
+              <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
+              <span>
+                <strong>Statystyka odwiedzin</strong>
+                {nb(' (Google Analytics): ile osób odwiedza stronę i skąd przychodzi.')}
+              </span>
+            </label>
+          )}
+          {HAS_ADS && (
+            <label className="check">
+              <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} />
+              <span>
+                <strong>Skuteczność reklam</strong>
+                {nb(' (piksel Meta): która reklama na Facebooku lub Instagramie przyniosła zapytanie.')}
+              </span>
+            </label>
+          )}
+        </div>
+      )}
+
+      {custom ? (
+        <div className="cookie__actions">
+          <button type="button" className="btn btn--sm" onClick={() => decide({ analytics: false, ads: false })}>
+            Nie zgadzam się
+          </button>
+          <button type="button" className="btn btn--sm btn--primary" onClick={() => decide({ analytics, ads })}>
+            Zapisz wybór
+          </button>
+        </div>
+      ) : (
+        <>
+          <div className="cookie__actions">
+            <button type="button" className="btn btn--sm" onClick={() => decide({ analytics: false, ads: false })}>
+              Nie zgadzam się
+            </button>
+            <button type="button" className="btn btn--sm btn--primary" onClick={() => decide({ analytics: true, ads: true })}>
+              Zgadzam się
+            </button>
+          </div>
+          {HAS_ANALYTICS && HAS_ADS && (
+            <button type="button" className="link cookie__more" onClick={() => setCustom(true)}>
+              Wybierz, na co się zgadzasz
+            </button>
+          )}
+        </>
+      )}
+    </section>
+  );
+};
+
+export default CookieConsent;

@@ -5,7 +5,7 @@ import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
 import Seo from './Seo';
 import PrivacyNote from './PrivacyNote';
-import { WEBHOOK_URL } from '../lib/site';
+import { sendToolLead } from '../lib/leads';
 
 
 const QrGenerator = () => {
@@ -39,17 +39,13 @@ const QrGenerator = () => {
     const targetData = formatUrl(inputValue);
 
     // CICHY ZAPIS LEADA
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        form_type: "Lead z Narzędzia: Generator QR",
-        email_klienta: email.trim(),
-        marketing_consent: marketingConsent,
-        wpisane_dane: targetData,
-        message: `Generator QR, adres: ${targetData}.`
-      })
-    }).catch(e => console.error("Webhook error", e));
+    sendToolLead('Generator QR', {
+      form_type: "Lead z Narzędzia: Generator QR",
+      email_klienta: email.trim(),
+      marketing_consent: marketingConsent,
+      wpisane_dane: targetData,
+      message: `Generator QR, adres: ${targetData}.`
+    });
 
     // Symulacja ładowania
     setTimeout(() => {

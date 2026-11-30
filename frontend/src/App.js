@@ -1,9 +1,11 @@
 import React, { useEffect } from 'react';
 import { armPage } from './lib/motion';
+import { trackPageView } from './lib/tracking';
 import { AnimatePresence, motion } from 'framer-motion';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
 import Layout from './components/Layout';
+import CookieConsent from './components/CookieConsent';
 import Home from './pages/Home';
 import SitesPage from './pages/SitesPage';
 import RepairPage from './pages/RepairPage';
@@ -47,6 +49,17 @@ const ScrollManager = () => {
     window.scrollTo({ top: 0, behavior: 'instant' });
     return undefined;
   }, [pathname, hash]);
+
+  return null;
+};
+
+/* Tells the Meta Pixel about page changes (a no-op until the visitor agrees to it). */
+const RouteTracker = () => {
+  const { pathname, search } = useLocation();
+
+  useEffect(() => {
+    trackPageView();
+  }, [pathname, search]);
 
   return null;
 };
@@ -111,10 +124,12 @@ function App() {
     <HelmetProvider>
       <BrowserRouter>
         <ScrollManager />
+        <RouteTracker />
         <Layout>
           {/* No Suspense or lazy routes here: the prerendered HTML has no Suspense markers, so they would break hydration. */}
           <AnimatedRoutes />
         </Layout>
+        <CookieConsent />
       </BrowserRouter>
     </HelmetProvider>
   );

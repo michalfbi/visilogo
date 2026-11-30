@@ -5,7 +5,7 @@ import { CtaBand, PageHead } from './studio/ui';
 import ToolsStrip from './studio/ToolsStrip';
 import Seo from './Seo';
 import PrivacyNote from './PrivacyNote';
-import { WEBHOOK_URL } from '../lib/site';
+import { sendToolLead } from '../lib/leads';
 
 
 const SocialScanner = () => {
@@ -62,17 +62,13 @@ const SocialScanner = () => {
 
     const targetUrl = formatUrl(url);
 
-    fetch(WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        form_type: 'Lead z Narzędzia: Skaner Wizerunku',
-        skanowana_strona: targetUrl,
-        email_klienta: email.trim(),
-        marketing_consent: marketingConsent,
-        message: `Klient sprawdza, jak jego strona (${targetUrl}) wygląda w social mediach i wiadomościach.`,
-      }),
-    }).catch((leadError) => console.error('Nie udało się wysłać leada', leadError));
+    sendToolLead('Skaner linków', {
+      form_type: 'Lead z Narzędzia: Skaner Wizerunku',
+      skanowana_strona: targetUrl,
+      email_klienta: email.trim(),
+      marketing_consent: marketingConsent,
+      message: `Klient sprawdza, jak jego strona (${targetUrl}) wygląda w social mediach i wiadomościach.`,
+    });
 
     try {
       const response = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(targetUrl)}`);

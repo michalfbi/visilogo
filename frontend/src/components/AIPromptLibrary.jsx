@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Seo from './Seo';
 import PrivacyNote from './PrivacyNote';
-import { WEBHOOK_URL } from '../lib/site';
+import { sendToolLead } from '../lib/leads';
 import { ArrowUpRight, Check, ChevronDown, Copy, Lock, Search, X } from 'lucide-react';
 import ConsentCheckbox from './ConsentCheckbox';
 import { PageHead } from './studio/ui';
@@ -282,20 +282,15 @@ const AIPromptLibrary = () => {
     }
     setUnlockError('');
     if (!isBot(e.target)) {
-      fetch(WEBHOOK_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          form_type: 'Lead z Narzędzia: Baza promptów AI',
-          form_location: 'Baza promptów, odblokowanie kategorii',
-          page_url: window.location.href,
-          email_klienta: email.trim(),
-          marketing_consent: consent,
-          branza: fields.usluga,
-          miasto: fields.miasto,
-          message: `Odblokowanie bazy promptów (${gatedTotal} dodatkowych). Branża: ${fields.usluga || 'nie podano'}, miasto: ${fields.miasto || 'nie podano'}.`,
-        }),
-      }).catch(() => {});
+      sendToolLead('Baza promptów AI', {
+        form_type: 'Lead z Narzędzia: Baza promptów AI',
+        form_location: 'Baza promptów, odblokowanie kategorii',
+        email_klienta: email.trim(),
+        marketing_consent: consent,
+        branza: fields.usluga,
+        miasto: fields.miasto,
+        message: `Odblokowanie bazy promptów (${gatedTotal} dodatkowych). Branża: ${fields.usluga || 'nie podano'}, miasto: ${fields.miasto || 'nie podano'}.`,
+      });
     }
     setUnlocked(true);
   };
