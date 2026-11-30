@@ -14,6 +14,12 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/in/micha%C5%82-paku%C5%82a
 
 export const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 
+// Measurement. A tool stays off, and the cookie banner stays hidden, until its ID is filled in.
+// Meta Pixel: the 15-16 digit "ID zbioru danych" from Events Manager. GA4: the "G-…" measurement ID.
+// Both IDs are public (they are visible in the page source), so they can live here.
+export const META_PIXEL_ID = process.env.REACT_APP_META_PIXEL_ID || '';
+export const GA_MEASUREMENT_ID = process.env.REACT_APP_GA_MEASUREMENT_ID || '';
+
 // Google rating as read from the public profile. Update both values together.
 export const GOOGLE_RATING = { value: '5,0', count: 16, asOf: '27.11.2026' };
 

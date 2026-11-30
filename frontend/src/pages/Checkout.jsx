@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { Check, Loader2, Phone } from 'lucide-react';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
 import { sendLead } from '../lib/leads';
+import { trackViewPlan } from '../lib/tracking';
 import { allPlans } from '../data/offer';
 import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import Seo from '../components/Seo';
@@ -22,6 +23,11 @@ const Checkout = () => {
 
   const [status, setStatus] = useState('idle');
   const { isBot } = useSpamGuard();
+  const planName = plan?.name;
+
+  useEffect(() => {
+    if (planName) trackViewPlan(planName);
+  }, [planName]);
 
   if (!plan) {
     return <Navigate to="/cennik" replace />;

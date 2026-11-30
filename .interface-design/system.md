@@ -1,5 +1,14 @@
 # VisiLogo design system (Bold)
 
+## Cookie banner and measurement (30 Nov 2026)
+
+- `components/CookieConsent.jsx`, styles in `styles/consent.css` (loaded last). A sticker like the cards: ink edge, hard shadow, bottom-left; on phones above the call bar. Not a modal.
+- It exists only when `META_PIXEL_ID` or `GA_MEASUREMENT_ID` is set in `lib/site.js`. With both empty there is no banner, no footer link and the privacy policy says the site does not track.
+- Agree and refuse are one click each and the same size. Never restyle one to be weaker than the other.
+- Nothing is requested from Google or Meta before consent (`lib/tracking.js`). No form values go to either tool.
+- The banner must not be in the prerendered HTML: it opens in an effect and skips ReactSnap.
+- In prerendered pages never put plain text next to a `{expression}` inside one element: build the whole sentence as one string (hydration breaks otherwise; see `pages/PrivacyPage.jsx`).
+
 ## "Rysunek" pass (29 Nov 2026, evening) — CURRENT
 
 Asked for: another typeface, more graphics, less orange. File: `frontend/src/styles/rysunek.css`, loaded last, on top of the sticker system in `stoper.css`.

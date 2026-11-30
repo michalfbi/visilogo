@@ -3,6 +3,7 @@ import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrC
 import { Link, useLocation } from 'react-router-dom';
 import { nb } from '../lib/typo';
 import { SERVED_TOWNS } from '../lib/region';
+import { HAS_TRACKING, openConsentSettings } from '../lib/consent';
 import { FACEBOOK_URL, GOOGLE_PROFILE_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const NAV_LINKS = [
@@ -256,7 +257,14 @@ const Layout = ({ children }) => {
 
           <div className="footer__legal label">
             <span>© 2026 VisiLogo, Kielce. Wszystkie prawa zastrzeżone.</span>
-            <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
+            <span className="footer__legal-links">
+              {HAS_TRACKING && (
+                <button type="button" className="footer__cookie" onClick={openConsentSettings}>
+                  Ustawienia cookies
+                </button>
+              )}
+              <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
+            </span>
           </div>
         </div>
       </footer>

@@ -13,7 +13,14 @@ import './styles/signature.css';
 import './styles/atelier.css';
 import './styles/stoper.css';
 import './styles/rysunek.css';
+import './styles/consent.css';
 import App from './App';
+import { initAttribution } from './lib/attribution';
+import { initTracking } from './lib/tracking';
+
+// Before the first render, so the landing address is read before any route change.
+initAttribution();
+initTracking();
 
 const container = document.getElementById('root');
 
