@@ -10,6 +10,7 @@ import RepairPage from './pages/RepairPage';
 import CarePage from './pages/CarePage';
 import PricingPage from './pages/PricingPage';
 import ProcessPage from './pages/ProcessPage';
+import WorksPage from './pages/WorksPage';
 import PrivacyPage from './pages/PrivacyPage';
 import NotFound from './pages/NotFound';
 import Duel from './components/Duel';
@@ -68,6 +69,7 @@ const ROUTES = [
   ['/opieka-nad-strona', CarePage],
   ['/cennik', PricingPage],
   ['/proces', ProcessPage],
+  ['/realizacje', WorksPage],
   ['/blog', Blog],
   ['/blog/:slug', BlogPost],
   ['/zamowienie/:planId', Checkout],

@@ -9,6 +9,7 @@ const NAV_LINKS = [
   { name: 'Strony WWW', to: '/strony-internetowe-kielce' },
   { name: 'Naprawa stron', to: '/naprawa-stron-internetowych' },
   { name: 'Opieka', to: '/opieka-nad-strona' },
+  { name: 'Realizacje', to: '/realizacje' },
   { name: 'Cennik', to: '/cennik' },
   { name: 'Proces', to: '/proces' },
 ];

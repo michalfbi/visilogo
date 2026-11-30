@@ -1,5 +1,13 @@
 # VisiLogo design system (Bold)
 
+## Realizacje (30 Nov 2026)
+
+- Page `/realizacje` (`pages/WorksPage.jsx`) and the "Ostatnie realizacje" strip on the home page (`components/RecentWorks.jsx`, after Services). Data and copy: `src/data/works.js`. Styles: `src/styles/realizacje.css`, loaded last.
+- Three real sites: autotest-ap.com, odzew.tech (marked "Projekt własny"), cleanride-oswiecim.pl. Copy describes only what a visitor can see on the live site: no results, no client quotes, no numbers we cannot point to.
+- Screenshots live in `src/assets/realizacje/` as WebP: `*-desktop` 1374×800 (1440 px viewport), `*-thumb` 760×443, `*-phone` 480×922 (375 px viewport), two details per site at 1100×600. Retake them after a bigger change on a client's site and update `WORKS_AS_OF`.
+- Frames are drawn in CSS (`components/WorkFrames.jsx`): browser window with one orange dot, phone with an orange shadow. Same pen as the rest: 2px ink edge, hard shadow.
+- The nav has six links now, so the burger takes over at 72rem instead of 64rem (rule at the top of `realizacje.css`).
+
 ## "Rysunek" pass (29 Nov 2026, evening) — CURRENT
 
 Asked for: another typeface, more graphics, less orange. File: `frontend/src/styles/rysunek.css`, loaded last, on top of the sticker system in `stoper.css`.

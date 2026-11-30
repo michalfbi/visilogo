@@ -2,6 +2,7 @@ import React from 'react';
 import Seo from '../components/Seo';
 import Hero from '../components/Hero';
 import Services from '../components/Services';
+import RecentWorks from '../components/RecentWorks';
 import Reviews from '../components/Reviews';
 import LocalIndustries from '../components/LocalIndustries';
 import Process from '../components/Process';
@@ -24,6 +25,7 @@ const Home = () => (
     />
     <Hero />
     <Services />
+    <RecentWorks />
     <Reviews />
     <LocalIndustries />
     <Process />
