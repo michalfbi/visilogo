@@ -69,7 +69,14 @@ const loadPixel = () => {
     if (!window._fbq) window._fbq = fbq;
   }
   // Page views are sent by hand on every route change, so the pixel's own history listener is off.
+  // Without allowDuplicatePageViews the library drops every PageView after the first one.
   window.fbq.disablePushState = true;
+  window.fbq.allowDuplicatePageViews = true;
+  // Only the events listed above are sent. With automatic setup left on, the pixel also reports
+  // button clicks and page metadata on its own and, on a form submit, sends hashed name, e-mail and
+  // phone taken from the form fields (checked on the live site, 30 Nov 2026). The privacy policy
+  // promises that form values never reach Meta, so this line must stay.
+  window.fbq('set', 'autoConfig', false, META_PIXEL_ID);
   window.fbq('consent', 'grant');
   window.fbq('init', META_PIXEL_ID);
   window.fbq('track', 'PageView');
