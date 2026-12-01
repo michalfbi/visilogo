@@ -284,6 +284,104 @@ export const carePlans = [
   },
 ];
 
+// Monthly care for a company's Facebook and Instagram. Added 1.12.2026.
+// Priced a little under the published market ranges (napoleoncat.com: 500–1000 / 1000–1600 / 1700–2000+ zł
+// a month for 4–6, 8–10 and 10+ posts) and still above 120 zł for an hour of work at about 35 minutes a post.
+export const socialPlans = [
+  {
+    id: 'social-start',
+    name: 'Social Start',
+    price: '490',
+    fixed: true,
+    unit: 'zł / mies.',
+    desc: 'Dla firm, które chcą, żeby profil nie stał pusty i wyglądał porządnie.',
+    meta: [
+      ['Start', 'w 5 dni roboczych'],
+      ['Umowa', 'od 3 miesięcy'],
+    ],
+    features: [
+      '4 posty miesięcznie, jeden w tygodniu',
+      'Facebook i Instagram: ten sam post na obu profilach',
+      'Grafika i tekst do każdego posta',
+      'Plan postów na cały miesiąc do akceptacji',
+      'Publikacja w ustalone dni',
+      'Uporządkowanie profili na start: zdjęcia, opis, dane kontaktowe',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Firma, klienci, styl' },
+      { title: 'Plan miesiąca', desc: 'Posty do akceptacji' },
+      { title: 'Publikacja', desc: 'Jeden post w tygodniu' },
+    ],
+  },
+  {
+    id: 'social-standard',
+    name: 'Social Standard',
+    price: '1 090',
+    fixed: true,
+    highlight: true,
+    unit: 'zł / mies.',
+    desc: 'Dla firm, które chcą regularnie pokazywać swoją pracę i odpowiadać klientom.',
+    meta: [
+      ['Start', 'w 5 dni roboczych'],
+      ['Umowa', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Wszystko z pakietu Social Start',
+      '8 postów miesięcznie, dwa w tygodniu',
+      '2 rolki (krótkie filmy) miesięcznie, zmontowane z Twoich nagrań',
+      'Odpowiedzi na komentarze i wiadomości w dni robocze',
+      'Raport miesięczny: zasięg, reakcje i wiadomości',
+      'Osobne wersje posta na Facebooka i Instagram',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Firma, klienci, styl' },
+      { title: 'Plan miesiąca', desc: 'Posty i rolki do akceptacji' },
+      { title: 'Co miesiąc', desc: 'Publikacje, odpowiedzi, raport' },
+    ],
+  },
+  {
+    id: 'social-pro',
+    name: 'Social Pro',
+    price: '1 690',
+    fixed: true,
+    unit: 'zł / mies.',
+    desc: 'Dla firm, do których większość zapytań przychodzi z Facebooka i Instagrama.',
+    meta: [
+      ['Start', 'w 5 dni roboczych'],
+      ['Umowa', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Wszystko z pakietu Social Standard',
+      '12 postów miesięcznie, trzy w tygodniu',
+      '4 rolki (krótkie filmy) miesięcznie, zmontowane z Twoich nagrań',
+      'Odpowiedzi na komentarze i wiadomości tego samego dnia roboczego',
+      'Rozmowa raz w miesiącu: wyniki i plan na kolejny miesiąc',
+      'Grafiki na okładkę profilu przy zmianie oferty lub sezonu',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Firma, klienci, styl' },
+      { title: 'Plan miesiąca', desc: 'Posty i rolki do akceptacji' },
+      { title: 'Co miesiąc', desc: 'Publikacje, odpowiedzi, rozmowa' },
+    ],
+  },
+];
+
+// Shown in its own section on the home page and on /cennik, not in the home page switcher.
+export const socialSet = {
+  id: 'social-media',
+  tab: 'Social media',
+  title: 'Opieka nad social mediami',
+  description:
+    'Prowadzimy Facebooka i Instagram Twojej firmy za stałą miesięczną kwotę. Ty akceptujesz plan postów, my robimy grafiki, piszemy teksty i publikujemy.',
+  plans: socialPlans,
+  terms: [
+    'Ceny netto, doliczamy 23% VAT',
+    'Umowa od 3 miesięcy, potem miesięczne wypowiedzenie',
+    'Każdy post akceptujesz przed publikacją',
+    'Zdjęcia i nagrania dostarczasz Ty, budżet na płatne reklamy jest osobno',
+  ],
+};
+
 export const planSets = [
   {
     id: 'strony',
@@ -329,7 +427,7 @@ export const planSets = [
   },
 ];
 
-export const allPlans = [...sitePlans, ...repairPlans, ...carePlans];
+export const allPlans = [...sitePlans, ...repairPlans, ...carePlans, ...socialPlans];
 
 // Single jobs that do not need a package.
 export const singleJobs = [

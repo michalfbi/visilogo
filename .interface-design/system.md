@@ -1,9 +1,15 @@
 # VisiLogo design system (Bold)
 
+## Social media care (1 Dec 2026)
+
+- Asked for by Michał: a section with social media care and prices a little under the market. Home page section `components/SocialCare.jsx` (id `social-media`, grey band, right after Pricing), the same three plan stickers as every other set. Also a fourth set on `/cennik` and a footer link. Not in the nav (six links is the limit) and not in the home pricing switcher.
+- Data: `socialPlans` and `socialSet` in `src/data/offer.js` (490 / 1 090 / 1 690 zł net a month). Plans are in `allPlans`, so `/zamowienie/social-*` works.
+- Paid ads are not part of any plan. Photos and video come from the client.
+
 ## Realizacje (30 Nov 2026)
 
 - Page `/realizacje` (`pages/WorksPage.jsx`) and the "Ostatnie realizacje" strip on the home page (`components/RecentWorks.jsx`, after Services). Data and copy: `src/data/works.js`. Styles: `src/styles/realizacje.css`, loaded last.
-- Three real sites: autotest-ap.com, odzew.tech (marked "Projekt własny"), cleanride-oswiecim.pl. Copy describes only what a visitor can see on the live site: no results, no client quotes, no numbers we cannot point to.
+- Two real sites since 1 Dec 2026: autotest-ap.com and odzew.tech (marked "Projekt własny"); cleanride-oswiecim.pl was removed at Michał's request. The home strip is two columns and its lead reads "Ostatnie realizacje wykonane przez VisiLogo" (his wording). Copy describes only what a visitor can see on the live site: no results, no client quotes, no numbers we cannot point to.
 - Screenshots live in `src/assets/realizacje/` as WebP: `*-desktop` 1374×800 (1440 px viewport), `*-thumb` 760×443, `*-phone` 480×922 (375 px viewport), two details per site at 1100×600. Retake them after a bigger change on a client's site and update `WORKS_AS_OF`.
 - Frames are drawn in CSS (`components/WorkFrames.jsx`): browser window with one orange dot, phone with an orange shadow. Same pen as the rest: 2px ink edge, hard shadow.
 - The nav has six links now, so the burger takes over at 72rem instead of 64rem (rule at the top of `realizacje.css`).

@@ -15,11 +15,6 @@ import odzewThumb from '../assets/realizacje/odzew-thumb.webp';
 import odzewPhone from '../assets/realizacje/odzew-phone.webp';
 import odzewKalkulator from '../assets/realizacje/odzew-kalkulator.webp';
 import odzewCennik from '../assets/realizacje/odzew-cennik.webp';
-import cleanrideDesktop from '../assets/realizacje/cleanride-desktop.webp';
-import cleanrideThumb from '../assets/realizacje/cleanride-thumb.webp';
-import cleanridePhone from '../assets/realizacje/cleanride-phone.webp';
-import cleanrideGaleria from '../assets/realizacje/cleanride-galeria.webp';
-import cleanrideUslugi from '../assets/realizacje/cleanride-uslugi.webp';
 
 export const WORKS_AS_OF = '30.11.2026';
 
@@ -96,40 +91,6 @@ export const works = [
     details: [
       { src: odzewKalkulator, width: 1100, height: 600, alt: 'Kalkulator strat na stronie Odzew: pięć suwaków i szacowana strata w roku', caption: 'Kalkulator, który liczy na żywo w przeglądarce' },
       { src: odzewCennik, width: 1100, height: 600, alt: 'Cennik na stronie Odzew: trzy pakiety, środkowy oznaczony jako polecany', caption: 'Trzy pakiety z cenami i polecanym wariantem' },
-    ],
-  },
-  {
-    id: 'cleanride',
-    name: 'CleanRide',
-    domain: 'cleanride-oswiecim.pl',
-    url: 'https://cleanride-oswiecim.pl/',
-    tag: 'Usługi lokalne, Oświęcim',
-    summary: 'Autokosmetyka i pranie tapicerki z dojazdem do klienta. Firma działa w Oświęcimiu, Zaborzu i okolicach.',
-    facts: [
-      ['Branża', 'Autokosmetyka i pranie tapicerki'],
-      ['Zasięg', 'Oświęcim, Zaborze i okolice'],
-      ['Rodzaj strony', 'Strona firmowa z podstronami usług, galerią i formularzem'],
-    ],
-    desktop: { src: cleanrideDesktop, ...DESKTOP, alt: 'Strona CleanRide na komputerze: ciemny pierwszy ekran z przyciskiem „Zadzwoń teraz” i opinią z Google' },
-    thumb: { src: cleanrideThumb, ...THUMB },
-    phone: { src: cleanridePhone, ...PHONE, alt: 'Strona CleanRide na telefonie: nagłówek, przycisk „Zadzwoń teraz” i ocena z Google' },
-    points: [
-      {
-        title: 'Telefon zawsze pod ręką',
-        text: 'Numer jest w nagłówku, a przycisk „Zadzwoń teraz” na pierwszym ekranie. Firma, która dojeżdża do klienta, żyje z telefonów, więc do rozmowy prowadzi jedno kliknięcie.',
-      },
-      {
-        title: 'Osiem usług, każda z własną podstroną',
-        text: 'Pranie tapicerki, ozonowanie czy czyszczenie skóry mają osobne adresy. Dzięki temu Google może pokazać konkretną usługę osobie, która właśnie jej szuka.',
-      },
-      {
-        title: 'Dowody zamiast obietnic',
-        text: 'Galeria zdjęć z wykonanych zleceń, opinie z Google i sześć certyfikatów, które można otworzyć jako PDF.',
-      },
-    ],
-    details: [
-      { src: cleanrideUslugi, width: 1100, height: 600, alt: 'Siatka ośmiu usług na stronie CleanRide, każda z linkiem do szczegółów', caption: 'Osiem usług z linkami do podstron' },
-      { src: cleanrideGaleria, width: 1100, height: 600, alt: 'Galeria sześciu zdjęć samochodów po czyszczeniu na stronie CleanRide', caption: 'Galeria efektów pracy' },
     ],
   },
 ];

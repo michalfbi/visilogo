@@ -80,7 +80,7 @@ const WorksPage = () => (
   <>
     <Seo
       title="Realizacje: strony internetowe zbudowane przez VisiLogo | Kielce"
-      description="Trzy ostatnie strony, które zbudowaliśmy: Autotest, Odzew i CleanRide. Zobacz zrzuty z komputera i telefonu, najlepsze elementy każdej strony i linki do wersji na żywo."
+      description="Dwie ostatnie strony, które zbudowaliśmy: Autotest i Odzew. Zobacz zrzuty z komputera i telefonu, najlepsze elementy każdej strony i linki do wersji na żywo."
       path={PATH}
       jsonLd={[crumbSchema([{ name: 'Realizacje', path: PATH }]), listSchema]}
     />
@@ -88,7 +88,7 @@ const WorksPage = () => (
     <PageHead
       crumbs={[{ label: 'Realizacje' }]}
       art="launch"
-      title="Realizacje: trzy ostatnie strony, które zbudowaliśmy"
+      title="Realizacje: dwie ostatnie strony, które zbudowaliśmy"
       lead="Każdą możesz otworzyć i sprawdzić sam, na telefonie i na komputerze. Przy każdej pokazujemy, co naszym zdaniem działa na niej najlepiej."
       wide
     >

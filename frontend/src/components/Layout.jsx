@@ -220,6 +220,7 @@ const Layout = ({ children }) => {
                   {link.name}
                 </Link>
               ))}
+              <Link to="/#social-media">Social media</Link>
             </nav>
             <nav className="footer__col" aria-labelledby="f-tools">
               <h2 id="f-tools">Darmowe narzędzia</h2>
