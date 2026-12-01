@@ -4,13 +4,13 @@ import { Link } from 'react-router-dom';
 import { works } from '../data/works';
 import { nb } from '../lib/typo';
 
-/* Home page strip: three finished sites, each card leads to its section on /realizacje. */
+/* Home page strip: the finished sites from data/works.js, each card leads to its section on /realizacje. */
 const RecentWorks = () => (
   <section id="realizacje" className="section section--band recent" aria-labelledby="recent-title">
     <div className="container">
       <div className="head">
         <h2 id="recent-title">Ostatnie realizacje</h2>
-        <p className="lead">{nb('Trzy strony, które możesz otworzyć i sprawdzić sam. Przy każdej pokazujemy, co działa na niej najlepiej.')}</p>
+        <p className="lead">{nb('Ostatnie realizacje wykonane przez VisiLogo')}</p>
       </div>
 
       <ul className="recent__grid">

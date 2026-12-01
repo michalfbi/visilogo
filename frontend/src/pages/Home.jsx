@@ -10,10 +10,19 @@ import SpeedProof from '../components/SpeedProof';
 import Founder from '../components/Founder';
 import FacebookFeed from '../components/FacebookFeed';
 import Pricing from '../components/Pricing';
+import SocialCare from '../components/SocialCare';
 import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
 import { homeFaqs } from '../data/faq';
-import { businessSchema, faqSchema } from '../lib/schema';
+import { socialPlans, socialSet } from '../data/offer';
+import { businessSchema, faqSchema, serviceSchema } from '../lib/schema';
+
+const socialSchema = serviceSchema({
+  name: socialSet.title,
+  description: socialSet.description,
+  path: '/#social-media',
+  plans: socialPlans,
+});
 
 const Home = () => (
   <>
@@ -21,7 +30,7 @@ const Home = () => (
       title="Strony internetowe Kielce i naprawa stron | VisiLogo"
       description="Strony internetowe dla firm z Kielc i świętokrzyskiego od 1 900 zł netto. Naprawa stron od 290 zł, diagnoza bezpłatna. Stała cena, termin na piśmie, opieka po starcie."
       path="/"
-      jsonLd={[businessSchema, faqSchema(homeFaqs)]}
+      jsonLd={[businessSchema, faqSchema(homeFaqs), socialSchema]}
     />
     <Hero />
     <Services />
@@ -30,6 +39,7 @@ const Home = () => (
     <LocalIndustries />
     <Process />
     <Pricing />
+    <SocialCare />
     <SpeedProof />
     <Founder />
     <FacebookFeed />

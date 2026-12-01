@@ -2,7 +2,9 @@ import React from 'react';
 import Seo from '../components/Seo';
 import { JobLists, PlanSet } from '../components/Pricing';
 import { CtaBand, Head, PageHead } from '../components/studio/ui';
-import { planSets } from '../data/offer';
+import { planSets, socialSet } from '../data/offer';
+
+const sets = [...planSets, socialSet];
 import { crumbSchema } from '../lib/schema';
 import { nb } from '../lib/typo';
 
@@ -12,7 +14,7 @@ const PricingPage = () => (
   <>
     <Seo
       title="Cennik: strony internetowe, naprawa stron i opieka | VisiLogo Kielce"
-      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 900 zł, naprawa strony od 290 zł, opieka od 149 zł miesięcznie. Kielce i świętokrzyskie."
+      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 900 zł, naprawa strony od 290 zł, opieka od 149 zł, social media od 490 zł miesięcznie. Kielce i świętokrzyskie."
       path={PATH}
       jsonLd={crumbSchema([{ name: 'Cennik', path: PATH }])}
     />
@@ -25,7 +27,7 @@ const PricingPage = () => (
       wide
     />
 
-    {planSets.map((set) => (
+    {sets.map((set) => (
       <section key={set.id} id={set.id} className="section section--s" aria-labelledby={`set-${set.id}`}>
         <div className="container">
           <Head id={`set-${set.id}`} title={set.title} lead={set.description} />
