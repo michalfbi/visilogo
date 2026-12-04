@@ -235,6 +235,7 @@ const Layout = ({ children }) => {
               <Link to="/blog">Poradnik</Link>
               <Link to="/#faq">Pytania i odpowiedzi</Link>
               <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
+              <Link to="/regulamin">Regulamin</Link>
             </nav>
             <div className="footer__col">
               <h2>Kontakt</h2>
@@ -266,6 +267,7 @@ const Layout = ({ children }) => {
                 </button>
               )}
               <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
+              <Link to="/regulamin">Regulamin</Link>
             </span>
           </div>
         </div>

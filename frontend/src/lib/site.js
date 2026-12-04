@@ -7,6 +7,12 @@ export const PHONE_DISPLAY = '727 705 664';
 export const PHONE_E164 = '+48727705664';
 export const PHONE_HREF = `tel:${PHONE_E164}`;
 
+// Legal identity: who runs VisiLogo. Shown in the privacy policy, the terms and the e-mail footer.
+export const OWNER_NAME = 'Michał Pakuła';
+export const POSTAL_ADDRESS = 'Kozów 33, 26-212 Smyków';
+export const CONTACT_EMAIL = 'kontakt@visilogo.com';
+export const CONTACT_EMAIL_HREF = `mailto:${CONTACT_EMAIL}`;
+
 export const GOOGLE_PROFILE_URL =
   'https://www.google.com/maps/place/Visilogo/@51.953761,19.1343692,6z/data=!4m6!3m5!1s0x4719d3297fbdd97d:0xac90ba0d53d04fed!8m2!3d51.953761!4d19.1343692!16s%2Fg%2F11xv_g46sn';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597058670627';

@@ -14,6 +14,7 @@ import PricingPage from './pages/PricingPage';
 import ProcessPage from './pages/ProcessPage';
 import WorksPage from './pages/WorksPage';
 import PrivacyPage from './pages/PrivacyPage';
+import TermsPage from './pages/TermsPage';
 import NotFound from './pages/NotFound';
 import Duel from './components/Duel';
 import SocialScanner from './components/SocialScanner';
@@ -92,6 +93,7 @@ const ROUTES = [
   ['/generator-qr', QrGenerator],
   ['/baza-promptow', AIPromptLibrary],
   ['/polityka-prywatnosci', PrivacyPage],
+  ['/regulamin', TermsPage],
   ['*', NotFound],
 ];
 
