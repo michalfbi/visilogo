@@ -10,7 +10,7 @@
 
 ## Audyt strony w 60 sekund (4 Dec 2026)
 
-- Pages: `/audyt-strony` (`pages/AuditPage.jsx`) and three ad pages `/audyt-strony/gabinety-stomatologiczne|warsztaty-samochodowe|uslugi-lokalne` (same layout, copy in `src/data/audit.js`). `/audyt` redirects there. Report: `/raport-audytu?id=…` (`pages/AuditReportPage.jsx`), prerendered as a loading shell, noindex, out of the sitemap; `?pdf=1` opens print. Terms: `/regulamin` (`pages/TermsPage.jsx`, wording owned by the legal stream).
+- Pages: `/audyt-strony` (`pages/AuditPage.jsx`) and three ad pages `/audyt-strony/gabinety-stomatologiczne|warsztaty-samochodowe|uslugi-lokalne` (same layout, copy in `src/data/audit.js`). `/audyt` redirects there. Report: `/raport-audytu?id=…` (`pages/AuditReportPage.jsx`), prerendered as a loading shell, noindex, out of the sitemap; `?pdf=1` opens print. Terms: `/regulamin` comes from the legal stream's branch.
 - Form: `components/AuditForm.jsx` (can be dropped into any page). Consent texts are versioned and must match `netlify/audit/consent.mjs` word for word; the marketing box is always unticked by default. On phones the page-head bullets hide so the form follows the headline.
 - Backend: Netlify Functions in `frontend/netlify/functions` (`/api/audyt` POST, `/api/audyt/:id` GET, background run, daily clean-up), logic in `frontend/netlify/audit`. Problems, hours and the plan come from measured facts in `findings.mjs`; the AI (Claude) only answers yes/no questions about the phone screenshot. Plan prices mirror `offer.js` (a test checks this).
 - Styles: `src/styles/audyt.css`, loaded last. Score rings use `--v`; the plan card is `plan--lead`; print hides nav, footer and actions.
