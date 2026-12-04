@@ -3,6 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const TOOLS = [
+  { href: '/audyt-strony', title: 'Audyt strony w 60 sekund', desc: '3 największe problemy Twojej strony, godziny i cena poprawek.' },
   { href: '/pojedynek', title: 'Test szybkości strony', desc: 'Szybkość Twojej strony na tle konkurenta, dane z Google.' },
   { href: '/szpieg-reklam', title: 'Szpieg reklam', desc: 'Reklamy, które konkurencja puszcza na Facebooku i w Google.' },
   { href: '/skaner', title: 'Skaner linków', desc: 'Jak wygląda Twój link po wklejeniu na LinkedIn czy w komunikatorze.' },

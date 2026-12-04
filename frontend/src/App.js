@@ -24,6 +24,9 @@ import AIPromptLibrary from './components/AIPromptLibrary';
 import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import Checkout from './pages/Checkout';
+import AuditPage, { AuditAutoPage, AuditDentalPage, AuditLocalPage } from './pages/AuditPage';
+import AuditReportPage from './pages/AuditReportPage';
+import TermsPage from './pages/TermsPage';
 
 
 const pageTransition = {
@@ -87,6 +90,12 @@ const ROUTES = [
   ['/blog', Blog],
   ['/blog/:slug', BlogPost],
   ['/zamowienie/:planId', Checkout],
+  ['/audyt-strony', AuditPage],
+  ['/audyt-strony/gabinety-stomatologiczne', AuditDentalPage],
+  ['/audyt-strony/warsztaty-samochodowe', AuditAutoPage],
+  ['/audyt-strony/uslugi-lokalne', AuditLocalPage],
+  ['/raport-audytu', AuditReportPage],
+  ['/regulamin', TermsPage],
   ['/pojedynek', Duel],
   ['/skaner', SocialScanner],
   ['/szpieg-reklam', AdsSpy],
