@@ -22,4 +22,7 @@
 /zamowienie/lokalny-wzrost            /cennik                            301
 /zamowienie/lokalna-dominacja         /cennik                            301
 
+# Short address for comments, messages and print
+/audyt                                /audyt-strony                      301
+
 # Every page is prerendered, so there is no catch-all: unknown addresses get 404.html with a real 404 status.

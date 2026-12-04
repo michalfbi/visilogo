@@ -8,6 +8,14 @@
 - Media in `public/media/filmy/` (540×960 30 fps copies of the tip series and posters). `SHOW_CLIENT` (off, waiting for the client's consent) shows the ŁadujRower.pl block; its images are not in the repo yet.
 - Linked from the footer and under the social media care plans on the home page.
 
+## Audyt strony w 60 sekund (4 Dec 2026)
+
+- Pages: `/audyt-strony` (`pages/AuditPage.jsx`) and three ad pages `/audyt-strony/gabinety-stomatologiczne|warsztaty-samochodowe|uslugi-lokalne` (same layout, copy in `src/data/audit.js`). `/audyt` redirects there. Report: `/raport-audytu?id=…` (`pages/AuditReportPage.jsx`), prerendered as a loading shell, noindex, out of the sitemap; `?pdf=1` opens print. Terms: `/regulamin` (`pages/TermsPage.jsx`, wording owned by the legal stream).
+- Form: `components/AuditForm.jsx` (can be dropped into any page). Consent texts are versioned and must match `netlify/audit/consent.mjs` word for word; the marketing box is always unticked by default. On phones the page-head bullets hide so the form follows the headline.
+- Backend: Netlify Functions in `frontend/netlify/functions` (`/api/audyt` POST, `/api/audyt/:id` GET, background run, daily clean-up), logic in `frontend/netlify/audit`. Problems, hours and the plan come from measured facts in `findings.mjs`; the AI (Claude) only answers yes/no questions about the phone screenshot. Plan prices mirror `offer.js` (a test checks this).
+- Styles: `src/styles/audyt.css`, loaded last. Score rings use `--v`; the plan card is `plan--lead`; print hides nav, footer and actions.
+- Tests: `yarn test:audit`. Local run on real sites: `yarn audit:local <adres>` (needs PageSpeed key or local Lighthouse).
+
 ## Social media care (1 Dec 2026)
 
 - Asked for by Michał: a section with social media care and prices a little under the market. Home page section `components/SocialCare.jsx` (id `social-media`, grey band, right after Pricing), the same three plan stickers as every other set. Also a fourth set on `/cennik` and a footer link. Not in the nav (six links is the limit) and not in the home pricing switcher.
