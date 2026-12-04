@@ -9,7 +9,7 @@ import { INFO_TEXT, INFO_VERSION, MARKETING_TEXT, MARKETING_VERSION } from './co
  * The report e-mail itself goes out from W1's queue, not from here.
  */
 export const CONTRACT_VERSION = '1.1';
-export const PRIVACY_VERSION = process.env.PRIVACY_VERSION || 'polityka-2026-11-30';
+export const PRIVACY_VERSION = process.env.PRIVACY_VERSION || 'polityka-v2';
 export const WEBHOOK_URL = process.env.AUDIT_WEBHOOK_URL || 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 export const SITE_URL = process.env.URL || 'https://visilogo.com';
 
