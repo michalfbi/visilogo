@@ -258,3 +258,14 @@ test('consent texts on the page match the ones recorded in the database', async 
   assert.ok(form.includes(INFO_TEXT.replace('Szczegóły: regulamin audytu i polityka prywatności.', 'Szczegóły: ')), 'form info text differs');
   assert.ok(/useState\(false\)/.test(form) && form.includes('checked={marketing}'), 'marketing box must start unticked');
 });
+
+test('test runs skip the per-visitor limit and are marked as test leads', async () => {
+  const limits = memoryStore();
+  const body = { url: 'firma.pl', email: 'a@firma.pl', elapsed_ms: 9000 };
+  for (let i = 0; i < 5; i += 1) {
+    const rec = await prepareAudit(body, { ip: '9.9.9.9', limits, now: NOW, test: true });
+    assert.equal(leadCreated(rec, { now: NOW }).source, 'test');
+  }
+  const real = await prepareAudit(body, { ip: '9.9.9.9', limits, now: NOW });
+  assert.equal(leadCreated(real, { now: NOW }).source, 'site_audit');
+});

@@ -8,7 +8,7 @@
 
 # Serverless functions for the website audit (netlify/functions, paths relative to the base directory).
 # Secrets are set in Netlify, never in the repo: PAGESPEED_API_KEY, ANTHROPIC_API_KEY, AUDIT_IP_SALT.
-# Optional: AUDIT_WEBHOOK_URL, AUDIT_DAILY_LIMIT, AUDIT_PER_IP_DAILY, AI_DAILY_LIMIT, AUDIT_AI_MODEL.
+# Optional: AUDIT_TEST_TOKEN (batch tests, scripts/audit-batch.mjs), AUDIT_WEBHOOK_URL, AUDIT_DAILY_LIMIT, AUDIT_PER_IP_DAILY, AI_DAILY_LIMIT, AUDIT_AI_MODEL.
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
