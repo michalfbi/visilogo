@@ -11,7 +11,8 @@ import { INFO_TEXT, INFO_VERSION, MARKETING_TEXT, MARKETING_VERSION } from './co
 export const CONTRACT_VERSION = '1.1';
 export const PRIVACY_VERSION = process.env.PRIVACY_VERSION || 'polityka-v2';
 export const WEBHOOK_URL = process.env.AUDIT_WEBHOOK_URL || 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
-export const SITE_URL = process.env.URL || 'https://visilogo.com';
+// Report links point at the site that made them: production, or the deploy preview while testing.
+export const SITE_URL = (process.env.CONTEXT && process.env.CONTEXT !== 'production' ? process.env.DEPLOY_PRIME_URL : process.env.URL) || 'https://visilogo.com';
 
 const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 const warsawIso = (date) => {
@@ -27,13 +28,13 @@ const warsawIso = (date) => {
 
 export const reportUrl = (id) => `${SITE_URL}/raport-audytu?id=${id}`;
 
-const envelope = ({ type, lead, leadId = null, consent = null, attribution = {}, data = {}, now = new Date() }) => ({
+const envelope = ({ isTest = false, type, lead, leadId = null, consent = null, attribution = {}, data = {}, now = new Date() }) => ({
   contract_version: CONTRACT_VERSION,
   event_type: type,
   event_id: randomUUID(),
   occurred_at: warsawIso(now),
   producer: 'W2',
-  source: 'site_audit',
+  source: isTest ? 'test' : 'site_audit',
   lead_id: leadId,
   lead,
   consent,
@@ -46,6 +47,7 @@ export const leadCreated = (record, { now = new Date() } = {}) => {
   const marketing = record.consent_marketing === true;
   const shownText = marketing ? MARKETING_TEXT : INFO_TEXT;
   return envelope({
+    isTest: record.test === true,
     type: 'lead.created',
     now,
     lead: {
@@ -99,6 +101,7 @@ export const issueFlags = (report) => {
 /* audit.ready: what W4 needs to write the report e-mail and the sequence. */
 export const auditReady = (record, report, { leadId = null, now = new Date() } = {}) =>
   envelope({
+    isTest: record.test === true,
     type: 'audit.ready',
     now,
     leadId,

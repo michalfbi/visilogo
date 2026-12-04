@@ -21,9 +21,9 @@ export class FormError extends Error {
   }
 }
 
-export const prepareAudit = async (body, { ip = '', userAgent = '', limits, now = new Date() } = {}) => {
+export const prepareAudit = async (body, { ip = '', userAgent = '', limits, now = new Date(), test = false } = {}) => {
   // Bots: the hidden field is filled, or the form went out faster than a person can type.
-  if (clip(body.company_site) || (Number(body.elapsed_ms) && Number(body.elapsed_ms) < MIN_FILL_MS)) {
+  if (!test && (clip(body.company_site) || (Number(body.elapsed_ms) && Number(body.elapsed_ms) < MIN_FILL_MS))) {
     throw new FormError('Nie udało się wysłać formularza. Spróbuj jeszcze raz za chwilę.', 400, 'bot');
   }
   let url;
@@ -44,7 +44,8 @@ export const prepareAudit = async (body, { ip = '', userAgent = '', limits, now 
     }
   }
 
-  const blocked = limits ? await takeAuditSlot(limits, ip, { now }) : null;
+  // Test runs (batch checks before launch) skip the per-visitor limit but still count toward the daily cap.
+  const blocked = limits ? await takeAuditSlot(limits, test ? `test-${newAuditId()}` : ip, { now }) : null;
   if (blocked === 'per_ip') throw new FormError('Z tego połączenia zamówiono dziś już 3 audyty. Kolejny możesz zamówić jutro albo napisać do nas przez formularz kontaktowy.', 429, 'per_ip');
   if (blocked === 'daily') throw new FormError('Dzisiejsza pula darmowych audytów się wyczerpała. Zostaw kontakt w formularzu na stronie głównej, a zrobimy audyt ręcznie.', 429, 'daily');
 
@@ -67,6 +68,7 @@ export const prepareAudit = async (body, { ip = '', userAgent = '', limits, now 
     ip,
     user_agent: clip(userAgent, 300),
     attribution,
+    test,
     lead_id: null,
     delivered: { lead_created: false, audit_ready: false },
   };

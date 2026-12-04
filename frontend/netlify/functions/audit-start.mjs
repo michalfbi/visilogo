@@ -17,7 +17,10 @@ export default async (req, context) => {
   const stores = openStores();
   let record;
   try {
-    record = await prepareAudit(body, { ip: context.ip, userAgent: req.headers.get('user-agent') || '', limits: stores.limits });
+    // A batch test before launch sends the secret AUDIT_TEST_TOKEN; its leads are marked source "test".
+    const token = process.env.AUDIT_TEST_TOKEN;
+    const test = Boolean(token && req.headers.get('x-audit-test') === token);
+    record = await prepareAudit(body, { ip: context.ip, userAgent: req.headers.get('user-agent') || '', limits: stores.limits, test });
   } catch (error) {
     if (error instanceof FormError) return json({ error: error.message, code: error.code }, error.status);
     console.error('audit-start', error);
