@@ -1,7 +1,7 @@
 import React from 'react';
 import Seo from '../components/Seo';
 import { PageHead } from '../components/studio/ui';
-import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { CONTACT_EMAIL, CONTACT_EMAIL_HREF, OWNER_NAME, PHONE_DISPLAY, PHONE_HREF, POSTAL_ADDRESS } from '../lib/site';
 import { HAS_ADS, HAS_ANALYTICS, HAS_TRACKING, openConsentSettings } from '../lib/consent';
 
 const PATH = '/polityka-prywatnosci';
@@ -19,11 +19,11 @@ const TRANSFERS = `Część dostawców może przetwarzać dane poza Europejskim 
     ? 'Nie sprzedajemy danych. Narzędzia pomiarowe i reklamowe dostają informacje o wizycie wyłącznie za Twoją zgodą (punkt 7), nigdy treść formularza.'
     : 'Nie sprzedajemy danych i nie udostępniamy ich w celach reklamowych.'
 }`;
-const VOLUNTARY = `Podanie danych jest dobrowolne, ale bez numeru telefonu nie będziemy mogli oddzwonić w sprawie zapytania. ${
+const VOLUNTARY = `Podanie danych jest dobrowolne, ale bez numeru telefonu albo adresu e-mail nie odpowiemy na zapytanie, a bez adresu e-mail nie wyślemy raportu z audytu. Nie podejmujemy wobec nikogo decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywołują skutki prawne lub podobnie istotnie wpływają na sytuację osoby (art. 22 RODO). Ocena zgłoszenia opisana w punkcie 3 jest profilowaniem, ale nie ma takich skutków: każdy dostaje zamówiony raport i może umówić rozmowę. ${
   HAS_ADS
-    ? 'Nie podejmujemy decyzji w sposób zautomatyzowany. Jeśli zgodzisz się na piksel Meta, Meta może dopasowywać wyświetlane Ci reklamy do tego, że odwiedziłeś tę stronę.'
-    : 'Nie podejmujemy decyzji w sposób zautomatyzowany i nie profilujemy.'
-}`;
+    ? 'Jeśli zgodzisz się na piksel Meta, Meta może dopasowywać wyświetlane Ci reklamy do tego, że odwiedziłeś tę stronę.'
+    : ''
+}`.trim();
 
 const PrivacyPage = () => (
   <>
@@ -44,15 +44,21 @@ const PrivacyPage = () => (
       <div className="container legal">
         <h2>1. Administrator danych</h2>
         <p>
-          {'Administratorem danych osobowych jest Michał Pakuła, działający pod marką VisiLogo, Kielce, województwo świętokrzyskie. W sprawach dotyczących danych możesz zadzwonić pod numer '}
+          {`Administratorem danych osobowych jest ${OWNER_NAME}, prowadzący działalność pod nazwą VisiLogo, adres do korespondencji: ${POSTAL_ADDRESS}. W sprawach dotyczących danych napisz na `}
+          <a className="link" href={CONTACT_EMAIL_HREF}>{CONTACT_EMAIL}</a>
+          {', zadzwoń pod numer '}
           <a className="link" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
-          {' albo napisać przez '}
-          <a className="link" href="/#contact">formularz kontaktowy</a>.
+          {' albo wyślij list na adres powyżej.'}
         </p>
 
         <h2>2. Jakie dane zbieramy</h2>
         <ul>
           <li>Formularz kontaktowy i zapytanie o pakiet: imię lub nazwa firmy, numer telefonu, opcjonalnie adres e-mail, adres obecnej strony i treść wiadomości.</li>
+          <li>Bezpłatny audyt strony: adres strony, adres e-mail, a jeśli je podasz, także imię, nazwę firmy, telefon, branżę i miasto. Do tego wynik audytu, zrzut ekranu sprawdzanej strony i informacja, czy zgodziłeś się na wiadomości marketingowe.</li>
+          <li>Formularze w reklamach na Facebooku i Instagramie: dane, które w nich wpiszesz (zwykle imię, e-mail, telefon, adres strony), i Twój wybór w polu zgody.</li>
+          <li>Wiadomości i komentarze na Facebooku i Instagramie, które sam do nas wyślesz: nazwa profilu i treść wiadomości.</li>
+          <li>Rezerwacja konsultacji: imię, e-mail, termin i odpowiedzi z formularza rezerwacji.</li>
+          <li>Korespondencja: treść wiadomości e-mail, które wymieniamy, w tym odpowiedzi asystenta AI, oraz informacja, które wiadomości wysłaliśmy i czy je otwarto lub kliknięto link.</li>
           <li>Darmowe narzędzia (generator QR, skaner linków, szpieg reklam, baza promptów): adres e-mail oraz dane wpisane w narzędzie, na przykład adres strony.</li>
           <li>Test szybkości strony: wpisane adresy stron trafiają do usługi Google PageSpeed Insights, która zwraca wynik pomiaru, oraz do nas, bez żadnych danych kontaktowych.</li>
           <li>Źródło wizyty: do wysłanego formularza dołączamy informację, skąd trafiłeś na stronę, czyli oznaczenie kampanii z adresu (parametry UTM), nazwę serwisu, z którego przyszedłeś, i pierwszą otwartą podstronę. Nie zapisujemy identyfikatorów kliknięcia reklamy.</li>
@@ -65,7 +71,11 @@ const PrivacyPage = () => (
         <ul>
           <li>Odpowiedź na zapytanie, wycena i przygotowanie umowy: art. 6 ust. 1 lit. b RODO (działania przed zawarciem umowy na żądanie osoby, której dane dotyczą).</li>
           <li>Realizacja umowy i rozliczenia: art. 6 ust. 1 lit. b i c RODO.</li>
-          <li>Informacje o ofercie: art. 6 ust. 1 lit. a RODO, wyłącznie gdy zaznaczysz dobrowolną zgodę. Zgodę możesz cofnąć w każdej chwili, bez wpływu na obsługę zapytania.</li>
+          <li>Wysłanie zamówionego raportu z audytu, odpowiedzi na Twoje pytania i przypomnień o zarezerwowanej konsultacji: art. 6 ust. 1 lit. b RODO.</li>
+          <li>Wiadomości e-mail z informacjami o naszych usługach i zaproszeniem na konsultację: art. 6 ust. 1 lit. a RODO i art. 398 Prawa komunikacji elektronicznej, wyłącznie gdy zaznaczysz osobne, dobrowolne pole zgody. Zgodę możesz cofnąć w każdej chwili linkiem w każdej wiadomości albo pisząc do nas, bez wpływu na obsługę zapytania.</li>
+          <li>Ocena zgłoszenia: na podstawie wyniku audytu i danych z formularza automat przypisuje zgłoszeniu wynik od 0 do 100 i dopasowuje usługę z cennika, żeby ustalić kolejność obsługi i treść wiadomości. To profilowanie na podstawie art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes: sprawna obsługa zgłoszeń). Możesz wnieść sprzeciw.</li>
+          <li>Odpowiedzi asystenta AI: na pytania przesłane e-mailem lub w wiadomości odpowiada asystent oparty na sztucznej inteligencji, który zawsze przedstawia się jako AI. Sprawy wymagające decyzji, w tym ceny, płatności i reklamacje, przejmuje Michał Pakuła. Podstawa: art. 6 ust. 1 lit. b i f RODO.</li>
+          <li>Rejestr zgód i wypisów, żeby wykazać, że wiadomości wysyłamy zgodnie z prawem, i nie pisać do osób, które się wypisały: art. 6 ust. 1 lit. c i f RODO.</li>
           <li>Wczytanie postów z Facebooka: art. 6 ust. 1 lit. a RODO, czyli Twoja zgoda wyrażona kliknięciem przycisku „Pokaż najnowsze posty”.</li>
           {HAS_TRACKING && <li>{`Statystyka odwiedzin i pomiar skuteczności reklam (${TOOLS}): art. 6 ust. 1 lit. a RODO, czyli Twoja zgoda wyrażona w oknie „Pliki cookies”. Możesz ją cofnąć w każdej chwili.`}</li>}
           <li>Ustalenie, które działania przynoszą zapytania (źródło wizyty dołączone do formularza): art. 6 ust. 1 lit. f RODO (prawnie uzasadniony interes administratora).</li>
@@ -77,6 +87,11 @@ const PrivacyPage = () => (
         <ul>
           <li>dostawca hostingu strony (Netlify),</li>
           <li>narzędzie do automatyzacji, które przekazuje nam treść formularzy (Make, serwery w Unii Europejskiej),</li>
+          <li>Google (arkusze, w których prowadzimy listę zgłoszeń, kalendarz i rozmowy Google Meet),</li>
+          <li>dostawca poczty e-mail dla adresu w domenie visilogo.com oraz dostawca wysyłki wiadomości (Brevo, Unia Europejska),</li>
+          <li>narzędzie do rezerwacji konsultacji (Calendly),</li>
+          <li>dostawca modelu sztucznej inteligencji, który przygotowuje raport z audytu i odpowiedzi asystenta (Anthropic), bez prawa do wykorzystania danych do trenowania modeli,</li>
+          <li>dostawca systemu do wystawiania faktur, wyłącznie w przypadku zamówienia usługi,</li>
           <li>{HAS_ADS ? 'Meta Platforms Ireland Ltd. (Facebook, Instagram), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku albo zgodzisz się na piksel Meta,' : 'Meta Platforms Ireland Ltd. (Facebook), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku,'}</li>
           {HAS_ANALYTICS && <li>Google Ireland Ltd. (Google Analytics), wyłącznie gdy zgodzisz się na statystykę odwiedzin,</li>}
           <li>Google (pomiar szybkości w teście strony) oraz serwis generujący kody QR, tylko w zakresie danych wpisanych w dane narzędzie.</li>
@@ -91,7 +106,10 @@ const PrivacyPage = () => (
 
         <h2>5. Jak długo przechowujemy dane</h2>
         <ul>
-          <li>Zapytania, które nie zakończyły się współpracą: do 12 miesięcy od ostatniego kontaktu.</li>
+          <li>Zapytania i audyty, które nie zakończyły się współpracą: do 12 miesięcy od ostatniego kontaktu.</li>
+          <li>Rozmowy z asystentem AI: do 12 miesięcy. Zrzuty ekranu stron z audytu: do 30 dni.</li>
+          <li>Adres e-mail osoby, która się wypisała: tak długo, jak to potrzebne, żeby nie wysłać do niej ponownie wiadomości marketingowej.</li>
+          <li>Zapis zgody i jej cofnięcia: do 3 lat od jej wygaśnięcia, na wypadek kontroli lub sporu.</li>
           <li>Dane klientów: przez czas trwania umowy, a potem tak długo, jak wymagają tego przepisy podatkowe i rachunkowe.</li>
           <li>Dane przetwarzane na podstawie zgody: do jej cofnięcia.</li>
           {HAS_ANALYTICS && <li>Statystyka w Google Analytics: do 14 miesięcy.</li>}
@@ -99,8 +117,9 @@ const PrivacyPage = () => (
 
         <h2>6. Twoje prawa</h2>
         <p>
-          Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przeniesienia oraz wniesienia sprzeciwu.
-          Zgodę marketingową możesz cofnąć w każdej chwili. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2,
+          Masz prawo dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przeniesienia. Masz prawo w każdej chwili
+          wnieść sprzeciw wobec przetwarzania na podstawie prawnie uzasadnionego interesu, w tym wobec oceny zgłoszenia (profilowania).
+          Zgodę marketingową możesz cofnąć w każdej chwili. Wystarczy napisać na adres e-mail z punktu 1. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2,
           00-193 Warszawa).
         </p>
 
@@ -139,7 +158,7 @@ const PrivacyPage = () => (
         <h2>8. Dobrowolność</h2>
         <p>{VOLUNTARY}</p>
 
-        <p className="note">Ostatnia aktualizacja: 30 listopada 2026 r.</p>
+        <p className="note">Wersja polityka-v2. Ostatnia aktualizacja: 4 grudnia 2026 r.</p>
       </div>
     </section>
   </>

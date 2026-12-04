@@ -128,7 +128,8 @@
       "/szpieg-reklam",
       "/generator-qr",
       "/baza-promptow",
-      "/polityka-prywatnosci"
+      "/polityka-prywatnosci",
+      "/regulamin"
     ],
     "puppeteerArgs": [
       "--no-sandbox",
