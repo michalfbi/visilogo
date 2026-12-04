@@ -54,7 +54,7 @@ const PrivacyPage = () => (
         <h2>2. Jakie dane zbieramy</h2>
         <ul>
           <li>Formularz kontaktowy i zapytanie o pakiet: imię lub nazwa firmy, numer telefonu, opcjonalnie adres e-mail, adres obecnej strony i treść wiadomości.</li>
-          <li>Bezpłatny audyt strony: adres strony, adres e-mail, a jeśli je podasz, także imię, nazwę firmy, telefon, branżę i miasto. Do tego wynik audytu, zrzut ekranu sprawdzanej strony i informacja, czy zgodziłeś się na wiadomości marketingowe.</li>
+          <li>Bezpłatny audyt strony: adres strony, adres e-mail, a jeśli je podasz, także imię, nazwę firmy, telefon, branżę i miasto. Do tego wynik audytu, zrzut ekranu sprawdzanej strony i informacja, czy zgodziłeś się na wiadomości marketingowe. Przy zapisie zgody zapisujemy też adres IP; do ochrony przed nadużyciami (limit audytów) używamy tylko jego skrótu (hash), z którego nie da się odczytać adresu.</li>
           <li>Formularze w reklamach na Facebooku i Instagramie: dane, które w nich wpiszesz (zwykle imię, e-mail, telefon, adres strony), i Twój wybór w polu zgody.</li>
           <li>Wiadomości i komentarze na Facebooku i Instagramie, które sam do nas wyślesz: nazwa profilu i treść wiadomości.</li>
           <li>Rezerwacja konsultacji: imię, e-mail, termin i odpowiedzi z formularza rezerwacji.</li>
@@ -85,12 +85,13 @@ const PrivacyPage = () => (
         <h2>4. Komu przekazujemy dane</h2>
         <p>Dane trafiają wyłącznie do dostawców, bez których strona i obsługa zapytań nie działają:</p>
         <ul>
-          <li>dostawca hostingu strony (Netlify),</li>
+          <li>dostawca hostingu strony, który przechowuje też dane i raporty z audytu (Netlify),</li>
           <li>narzędzie do automatyzacji, które przekazuje nam treść formularzy (Make, serwery w Unii Europejskiej),</li>
           <li>Google (arkusze, w których prowadzimy listę zgłoszeń, kalendarz i rozmowy Google Meet),</li>
           <li>dostawca poczty e-mail dla adresu w domenie visilogo.com oraz dostawca wysyłki wiadomości (Brevo, Unia Europejska),</li>
           <li>narzędzie do rezerwacji konsultacji (Calendly),</li>
-          <li>dostawca modelu sztucznej inteligencji, który przygotowuje raport z audytu i odpowiedzi asystenta (Anthropic), bez prawa do wykorzystania danych do trenowania modeli,</li>
+          <li>dostawca modelu sztucznej inteligencji, który przygotowuje raport z audytu i odpowiedzi asystenta (Anthropic): przy audycie trafia do niego zrzut pierwszego ekranu i fragment tekstu sprawdzanej strony, bez Twoich danych kontaktowych; dostawca nie może wykorzystać tych danych do trenowania modeli,</li>
+          <li>Google (pomiar szybkości strony w audycie, PageSpeed Insights), tylko adres sprawdzanej strony,</li>
           <li>dostawca systemu do wystawiania faktur, wyłącznie w przypadku zamówienia usługi,</li>
           <li>{HAS_ADS ? 'Meta Platforms Ireland Ltd. (Facebook, Instagram), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku albo zgodzisz się na piksel Meta,' : 'Meta Platforms Ireland Ltd. (Facebook), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku,'}</li>
           {HAS_ANALYTICS && <li>Google Ireland Ltd. (Google Analytics), wyłącznie gdy zgodzisz się na statystykę odwiedzin,</li>}
@@ -107,7 +108,8 @@ const PrivacyPage = () => (
         <h2>5. Jak długo przechowujemy dane</h2>
         <ul>
           <li>Zapytania i audyty, które nie zakończyły się współpracą: do 12 miesięcy od ostatniego kontaktu.</li>
-          <li>Rozmowy z asystentem AI: do 12 miesięcy. Zrzuty ekranu stron z audytu: do 30 dni.</li>
+          <li>Dane kontaktowe zapisane przy audycie na serwerze strony: do 30 dni (potem są już tylko w naszej liście zgłoszeń, na zasadach z poprzedniego punktu). Raport z audytu pod jego linkiem: 12 miesięcy. Zrzuty ekranu stron: do 30 dni.</li>
+          <li>Rozmowy z asystentem AI: do 12 miesięcy.</li>
           <li>Adres e-mail osoby, która się wypisała: tak długo, jak to potrzebne, żeby nie wysłać do niej ponownie wiadomości marketingowej.</li>
           <li>Zapis zgody i jej cofnięcia: do 3 lat od jej wygaśnięcia, na wypadek kontroli lub sporu.</li>
           <li>Dane klientów: przez czas trwania umowy, a potem tak długo, jak wymagają tego przepisy podatkowe i rachunkowe.</li>
