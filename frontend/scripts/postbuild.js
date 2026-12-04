@@ -10,7 +10,7 @@ const path = require('path');
 
 const BUILD = path.join(__dirname, '..', 'build');
 const SITE = 'https://visilogo.com';
-const SKIP_IN_SITEMAP = [/^\/zamowienie\//, /^\/404$/, /^\/200$/];
+const SKIP_IN_SITEMAP = [/^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/];
 
 const pages = [];
 

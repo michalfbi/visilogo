@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, ScanSearch, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { nb } from '../lib/typo';
 import { SERVED_TOWNS } from '../lib/region';
@@ -16,6 +16,7 @@ const NAV_LINKS = [
 ];
 
 const TOOL_LINKS = [
+  { to: '/audyt-strony', title: 'Audyt strony w 60 sekund', subtitle: '3 największe problemy, godziny i cena poprawek', icon: ScanSearch },
   { to: '/pojedynek', title: 'Test szybkości strony', subtitle: 'Twoja strona na tle konkurenta, dane z Google', icon: Gauge },
   { to: '/baza-promptow', title: 'Baza promptów AI', subtitle: 'Prompty do wizytówki Google, strony i postów', icon: Bot },
   { to: '/generator-qr', title: 'Generator QR', subtitle: 'Darmowe kody do druku', icon: QrCode },
@@ -235,6 +236,7 @@ const Layout = ({ children }) => {
               <Link to="/blog">Poradnik</Link>
               <Link to="/#faq">Pytania i odpowiedzi</Link>
               <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
+              <Link to="/regulamin">Regulamin audytu i narzędzi</Link>
             </nav>
             <div className="footer__col">
               <h2>Kontakt</h2>

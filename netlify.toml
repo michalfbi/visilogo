@@ -6,6 +6,13 @@
 # Redirects live in frontend/public/_redirects. Every page is prerendered at build time,
 # so there is no catch-all rule: unknown addresses get 404.html with a real 404 status.
 
+# Serverless functions for the website audit (netlify/functions, paths relative to the base directory).
+# Secrets are set in Netlify, never in the repo: PAGESPEED_API_KEY, ANTHROPIC_API_KEY, AUDIT_IP_SALT.
+# Optional: AUDIT_WEBHOOK_URL, AUDIT_DAILY_LIMIT, AUDIT_PER_IP_DAILY, AI_DAILY_LIMIT, AUDIT_AI_MODEL.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/static/*"
   [headers.values]

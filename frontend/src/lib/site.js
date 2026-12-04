@@ -12,6 +12,9 @@ export const GOOGLE_PROFILE_URL =
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597058670627';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/micha%C5%82-paku%C5%82a-0b5b382b7';
 
+// Booking page for the free video consultation (Calendly, set up by the lead pipeline). Empty = the report links to the contact form.
+export const BOOKING_URL = '';
+
 export const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7ig4pjs';
 
 // Measurement. A tool stays off, and the cookie banner stays hidden, until its ID is filled in.
