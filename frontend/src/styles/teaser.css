@@ -1,0 +1,93 @@
+/*
+ * Floating invitation to /filmy-na-social-media (components/VideoTeaser.jsx).
+ * A dark card with a tilted mini phone playing one of our videos, floating gently.
+ * Desktop: bottom-right corner, shown only after the first screen. Phone: a slim strip above the call bar. Loaded last.
+ */
+.teaser {
+  position: fixed;
+  right: clamp(12px, 2vw, 28px);
+  bottom: clamp(12px, 2vw, 28px);
+  z-index: calc(var(--z-sticky) + 5);
+  width: min(380px, calc(100vw - 24px));
+  color: #f3f2ee;
+  animation: teaser-in .7s cubic-bezier(.2, .9, .25, 1.2) both, teaser-float 5s ease-in-out .7s infinite;
+}
+.teaser.is-leaving { animation: teaser-out .28s ease-in both; }
+.teaser__link {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 14px 44px 14px 14px;
+  border: 2px solid #16181b;
+  border-radius: 22px;
+  background:
+    radial-gradient(120% 90% at 0% 100%, rgba(255, 122, 26, .35), transparent 60%),
+    radial-gradient(80% 80% at 100% 0%, rgba(60, 80, 140, .45), transparent 65%),
+    #0b0c10;
+  box-shadow: 6px 6px 0 var(--color-accent, #ff7a1a);
+  color: inherit;
+  text-decoration: none;
+  transition: transform .25s, box-shadow .25s;
+}
+.teaser__link:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--color-accent, #ff7a1a); }
+.teaser__link:focus-visible { outline: 3px solid #ffb27a; outline-offset: 3px; }
+
+.teaser__phone {
+  position: relative;
+  display: block;
+  width: 92px;
+  aspect-ratio: 9 / 17;
+  padding: 4px;
+  border: 1.5px solid #2c3038;
+  border-radius: 18px;
+  background: #050507;
+  transform: rotate(-7deg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, .5);
+  animation: teaser-tilt 5s ease-in-out infinite;
+}
+.teaser__phone video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 14px; background: #111; }
+.teaser__phone::after { content: ""; position: absolute; top: 8px; left: 50%; width: 30%; height: 7px; transform: translateX(-50%); border-radius: 6px; background: #000; }
+.teaser__rec {
+  position: absolute; left: -10px; bottom: 12px; display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 8px; border: 1.5px solid #16181b; border-radius: 999px; background: #fff; color: #16181b;
+  font: 700 10px/1.2 var(--font-body, sans-serif); letter-spacing: .06em; transform: rotate(4deg);
+}
+.teaser__rec i { width: 7px; height: 7px; border-radius: 50%; background: #ff3b30; animation: teaser-blink 1.2s steps(2) infinite; }
+
+.teaser__copy { display: grid; gap: 4px; min-width: 0; }
+.teaser__kicker { font-size: 12px; font-weight: 500; color: #ffb27a; }
+.teaser__title { font-family: var(--font-display); font-size: 21px; font-weight: 800; line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.teaser__text { font-size: 14px; line-height: 1.45; color: #c3c6cd; }
+.teaser__go { display: inline-flex; gap: 6px; align-items: center; margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--color-accent, #ff7a1a); }
+.teaser__link:hover .teaser__go span { transform: translateX(3px); }
+.teaser__go span { transition: transform .2s; }
+
+.teaser__close {
+  position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 36px; height: 36px;
+  border: 0; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #f3f2ee; font-size: 22px; line-height: 1; cursor: pointer;
+}
+.teaser__close:hover { background: rgba(255, 255, 255, .18); }
+.teaser__close:focus-visible { outline: 3px solid #ffb27a; outline-offset: 2px; }
+
+@keyframes teaser-in { from { opacity: 0; transform: translateY(40px) scale(.9) rotate(-3deg); } to { opacity: 1; transform: none; } }
+@keyframes teaser-out { to { opacity: 0; transform: translateY(30px) scale(.94); } }
+@keyframes teaser-float { 50% { transform: translateY(-6px); } }
+@keyframes teaser-tilt { 50% { transform: rotate(-3deg) translateY(-3px); } }
+@keyframes teaser-blink { 50% { opacity: .15; } }
+
+/* phones: a slim strip that sits above the call bar */
+@media (max-width: 40rem) {
+  .teaser { left: 8px; right: 12px; width: auto; bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .teaser__link { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 8px 46px 8px 10px; border-radius: 16px; box-shadow: 3px 3px 0 var(--color-accent, #ff7a1a); }
+  .teaser__phone { width: 46px; padding: 2px; border-radius: 10px; }
+  .teaser__phone video { border-radius: 8px; }
+  .teaser__phone::after, .teaser__rec, .teaser__text, .teaser__go { display: none; }
+  .teaser__kicker { font-size: 11px; }
+  .teaser__title { font-size: 16px; }
+  .teaser__title::after { content: " Zrobimy rolki za Ciebie →"; display: block; margin-top: 2px; font-family: var(--font-body); font-size: 13px; font-weight: 500; letter-spacing: 0; color: var(--color-accent, #ff7a1a); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teaser, .teaser__phone, .teaser__rec i { animation: none; }
+}

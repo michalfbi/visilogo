@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import VideoTeaser from './VideoTeaser';
 import { nb } from '../lib/typo';
 import { SERVED_TOWNS } from '../lib/region';
 import { HAS_TRACKING, openConsentSettings } from '../lib/consent';
@@ -282,6 +283,8 @@ const Layout = ({ children }) => {
           </div>
         </div>
       </footer>
+
+      <VideoTeaser />
 
       <div className="callbar" role="navigation" aria-label="Szybki kontakt">
         <a href={PHONE_HREF} className="btn">
