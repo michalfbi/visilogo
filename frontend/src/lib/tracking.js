@@ -12,7 +12,11 @@ import { getConsent, isPrerender, onConsentChange } from './consent';
  *   plan page        ViewContent              view_plan
  *   contact / plan   Lead                     generate_lead
  *   free tool        ToolLead / ToolUse       tool_lead / tool_use
- *   phone link       Contact                  phone_click
+ *   phone link       Contact                  phone_click (content_name / form_type "filmy" on the video page)
+ *   video page       ViewContent (filmy)      view_item
+ *   video plan click PakietKlik (custom)      select_item
+ *   video sound on   FilmPlay (custom)        video_start
+ *   video form       Lead (form_type filmy)   generate_lead
  */
 let gaLoaded = false;
 let pixelLoaded = false;
@@ -112,8 +116,9 @@ export const initTracking = () => {
     (event) => {
       const link = event.target.closest?.('a[href^="tel:"]');
       if (!link) return;
-      if (pixelOn()) window.fbq('track', 'Contact', { content_name: 'Telefon' });
-      if (gaOn()) gtag('event', 'phone_click', { page_path: window.location.pathname });
+      const onVideoPage = window.location.pathname.replace(/\/$/, '') === '/filmy-na-social-media';
+      if (pixelOn()) window.fbq('track', 'Contact', { content_name: onVideoPage ? 'filmy' : 'Telefon', ...(onVideoPage && { form_type: 'filmy' }) });
+      if (gaOn()) gtag('event', 'phone_click', { page_path: window.location.pathname, ...(onVideoPage && { form_type: 'filmy' }) });
     },
     { capture: true },
   );
@@ -132,9 +137,25 @@ export const trackViewPlan = (planName) => {
 };
 
 /* A real inquiry: the contact form or a question about a plan. This is the event ads should optimise for. */
-export const trackLead = (formType, eventId) => {
-  if (pixelOn()) window.fbq('track', 'Lead', { content_name: formType }, { eventID: eventId });
-  if (gaOn()) gtag('event', 'generate_lead', { form_type: formType });
+export const trackLead = (formType, eventId, extra = {}) => {
+  if (pixelOn()) window.fbq('track', 'Lead', { content_name: formType, form_type: formType, ...extra }, { eventID: eventId });
+  if (gaOn()) gtag('event', 'generate_lead', { form_type: formType, ...extra });
+};
+
+/* /filmy-na-social-media: the visit, a click on a plan, and sound switched on in an example. */
+export const trackVideoPage = () => {
+  if (pixelOn()) window.fbq('track', 'ViewContent', { content_name: 'filmy', content_category: 'Filmy na social media' });
+  if (gaOn()) gtag('event', 'view_item', { item_list_name: 'filmy', items: [{ item_name: 'Filmy na social media' }] });
+};
+
+export const trackPlanClick = (plan, value) => {
+  if (pixelOn()) window.fbq('trackCustom', 'PakietKlik', { pakiet: plan, value, currency: 'PLN' });
+  if (gaOn()) gtag('event', 'select_item', { item_list_name: 'filmy', pakiet: plan, value, currency: 'PLN', items: [{ item_name: plan, price: value }] });
+};
+
+export const trackFilmPlay = (title) => {
+  if (pixelOn()) window.fbq('trackCustom', 'FilmPlay', { content_name: title });
+  if (gaOn()) gtag('event', 'video_start', { video_title: title });
 };
 
 /* A free tool: a softer signal, kept apart from Lead so ads are not tuned to tool users. */

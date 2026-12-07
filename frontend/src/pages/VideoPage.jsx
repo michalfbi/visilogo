@@ -1,8 +1,13 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import { crumbSchema } from '../lib/schema';
 import { PHONE_DISPLAY, PHONE_HREF, SITE_URL } from '../lib/site';
+import { trackFilmPlay, trackPlanClick, trackVideoPage } from '../lib/tracking';
+import { sendLead } from '../lib/leads';
+import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
+import ConsentCheckbox from '../components/ConsentCheckbox';
+import PrivacyNote from '../components/PrivacyNote';
 import '../styles/filmy.css';
 
 /*
@@ -55,10 +60,10 @@ const INSIDE = [
 // Net monthly prices decided by Michał on 7.12.2026 ("what clients will really pay"),
 // from the pricing analysis: Polish agencies ask 600–2000 zł for 4 reels and 1100–3000 zł for 8.
 const PLANS = [
-  { name: 'Próba', films: 2, price: '390', items: ['2 filmy pionowe z napisami i muzyką', 'Publikacja na TikToku i Instagramie', 'Opis i hashtagi do każdego filmu'] },
-  { name: 'Start', films: 4, price: '690', items: ['4 filmy, jeden w tygodniu', 'Lektor w każdym filmie', 'Publikacja w czterech serwisach', 'Plan miesiąca do akceptacji'] },
-  { name: 'Regularnie', films: 8, price: '1 290', lead: true, items: ['8 filmów, dwa w tygodniu', 'Wszystko z pakietu Start', 'Montaż z Twoich nagrań, jeśli je masz', 'Raport miesięczny: wyświetlenia i obserwujący'] },
-  { name: 'Codziennie', films: 12, price: '1 790', items: ['12 filmów, trzy w tygodniu', 'Wszystko z pakietu Regularnie', 'Rozmowa o wynikach co miesiąc', 'Plan tematów na trzy miesiące do przodu'] },
+  { name: 'Próba', films: 2, price: '390', value: 390, items: ['2 filmy pionowe z napisami i muzyką', 'Publikacja na TikToku i Instagramie', 'Opis i hashtagi do każdego filmu'] },
+  { name: 'Start', films: 4, price: '690', value: 690, items: ['4 filmy, jeden w tygodniu', 'Lektor w każdym filmie', 'Publikacja w czterech serwisach', 'Plan miesiąca do akceptacji'] },
+  { name: 'Regularnie', films: 8, price: '1 290', value: 1290, lead: true, items: ['8 filmów, dwa w tygodniu', 'Wszystko z pakietu Start', 'Montaż z Twoich nagrań, jeśli je masz', 'Raport miesięczny: wyświetlenia i obserwujący'] },
+  { name: 'Codziennie', films: 12, price: '1 790', value: 1790, items: ['12 filmów, trzy w tygodniu', 'Wszystko z pakietu Regularnie', 'Rozmowa o wynikach co miesiąc', 'Plan tematów na trzy miesiące do przodu'] },
 ];
 
 const FAQS = [
@@ -107,10 +112,113 @@ const Phone = ({ id, className = '', autoPlay = false }) => (
   </div>
 );
 
+const UNSURE = 'Jeszcze nie wiem';
+const planLabel = (p) => `${p.name}: ${p.films} ${p.films < 5 ? 'filmy' : 'filmów'}, ${p.price} zł netto / mies.`;
+
+/*
+ * Short inquiry form for this page (measurement spec, 7.12.2026): name, line of business,
+ * phone or e-mail, the plan (filled from the clicked button), optional marketing consent.
+ * Goes to the same Make webhook as every form, with form_type "filmy" and usluga "filmy";
+ * sendLead fires Lead with the same event_id, only after cookie consent for ads.
+ */
+const VideoLeadForm = ({ plan, setPlan }) => {
+  const [status, setStatus] = useState('idle');
+  const [marketingConsent, setMarketingConsent] = useState(false);
+  const { isBot } = useSpamGuard();
+  const busy = status === 'loading';
+
+  const submit = async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    if (isBot(form)) {
+      setStatus('success');
+      return;
+    }
+    const name = form.name.value.trim();
+    const business = form.business.value.trim();
+    const contact = form.contact.value.trim();
+    if (!name || !business || !contact) {
+      setStatus('invalid');
+      return;
+    }
+    const isEmail = contact.includes('@');
+    const chosen = PLANS.find((p) => p.name === plan);
+    const pakiet = chosen ? planLabel(chosen) : UNSURE;
+    setStatus('loading');
+    try {
+      await sendLead({
+        form_type: 'filmy',
+        form_location: 'Podstrona filmy na social media',
+        usluga: 'filmy',
+        need: 'Filmy na social media',
+        name,
+        phone: isEmail ? '' : contact,
+        email: isEmail ? contact : '',
+        branza: business,
+        pakiet,
+        message: [`Usługa: filmy na social media`, `Pakiet: ${pakiet}`, `Branża: ${business}`].join('\n'),
+        marketing_consent: marketingConsent,
+        track_extra: { pakiet: chosen ? chosen.name : UNSURE, ...(chosen && { value: chosen.value, currency: 'PLN' }) },
+      });
+      setStatus('success');
+    } catch (err) {
+      console.error(err);
+      setStatus('error');
+    }
+  };
+
+  if (status === 'success') {
+    return (
+      <div className="fsm-form fsm-form--done" role="status">
+        <h3>Zgłoszenie wysłane</h3>
+        <p>Dziękujemy. W ciągu jednego dnia roboczego odezwiemy się z trzema pierwszymi tematami filmów dla Twojej firmy.</p>
+        <a className="fsm-btn" href={PHONE_HREF}>{`Pilne? Zadzwoń: ${PHONE_DISPLAY}`}</a>
+      </div>
+    );
+  }
+
+  return (
+    <form className="fsm-form" onSubmit={submit} noValidate>
+      {status === 'invalid' && <p className="fsm-form__alert" role="alert">Podaj imię, czym zajmuje się firma i telefon albo e-mail.</p>}
+      {status === 'error' && <p className="fsm-form__alert" role="alert">{`Nie udało się wysłać. Spróbuj ponownie albo zadzwoń: ${PHONE_DISPLAY}.`}</p>}
+      <div className="fsm-form__row">
+        <label className="fsm-field">
+          <span>Imię *</span>
+          <input name="name" type="text" autoComplete="name" required placeholder="np. Anna" disabled={busy} />
+        </label>
+        <label className="fsm-field">
+          <span>Telefon lub e-mail *</span>
+          <input name="contact" type="text" autoComplete="tel" required placeholder="np. 500 600 700" disabled={busy} />
+        </label>
+      </div>
+      <label className="fsm-field">
+        <span>Czym zajmuje się Twoja firma? *</span>
+        <input name="business" type="text" required placeholder="np. salon fryzjerski w Kielcach" disabled={busy} />
+      </label>
+      <label className="fsm-field">
+        <span>Pakiet</span>
+        <select name="plan" value={plan} onChange={(e) => setPlan(e.target.value)} disabled={busy}>
+          {PLANS.map((p) => <option key={p.name} value={p.name}>{planLabel(p)}</option>)}
+          <option value={UNSURE}>{UNSURE}</option>
+        </select>
+      </label>
+      <input className="visually-hidden" type="text" name={HONEYPOT_NAME} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <div className="fsm-form__consent">
+        <ConsentCheckbox marketingConsent={marketingConsent} setMarketingConsent={setMarketingConsent} disabled={busy} />
+      </div>
+      <button className="fsm-btn fsm-btn--or fsm-form__submit" type="submit" disabled={busy}>
+        {busy ? 'Wysyłanie…' : 'Wyślij zgłoszenie'}
+      </button>
+      <div className="fsm-form__note"><PrivacyNote /></div>
+    </form>
+  );
+};
+
 const VideoPage = () => {
   const root = useRef(null);
   const feed = useRef(null);
   const timecode = useRef(null);
+  const [plan, setPlan] = useState('Regularnie');
 
   useEffect(() => {
     const el = root.current;
@@ -124,6 +232,7 @@ const VideoPage = () => {
       if (v.autoplay && !reduce) v.play().catch(() => {});
     });
 
+    trackVideoPage();
     el.classList.add('fsm--js');
     requestAnimationFrame(() => el.classList.add('fsm--in'));
 
@@ -176,6 +285,8 @@ const VideoPage = () => {
     });
     video.muted = !turnOn;
     if (turnOn) {
+      const film = FILMS.find((f) => video.src.includes(`${f.id}.mp4`));
+      trackFilmPlay(film ? film.title : 'film');
       video.currentTime = 0;
       video.play().catch(() => {});
     }
@@ -421,7 +532,16 @@ const VideoPage = () => {
                   <ul>
                     {p.items.map((it) => <li key={it}>{it}</li>)}
                   </ul>
-                  <a className={`fsm-btn${p.lead ? ' fsm-btn--or' : ''}`} href="#kontakt">Zamów pakiet</a>
+                  <a
+                    className={`fsm-btn${p.lead ? ' fsm-btn--or' : ''}`}
+                    href="#kontakt"
+                    onClick={() => {
+                      setPlan(p.name);
+                      trackPlanClick(p.name, p.value);
+                    }}
+                  >
+                    Zamów pakiet
+                  </a>
                 </div>
               ))}
             </div>
@@ -443,15 +563,17 @@ const VideoPage = () => {
         </section>
 
         <section className="fsm-band fsm-end" id="kontakt">
-          <div className="fsm-wrap">
-            <h2 className="fsm-rv">Pierwszy film zrobimy w tym tygodniu</h2>
-            <p className="fsm-lead fsm-rv">
-              Napisz, czym zajmuje się Twoja firma. Zaproponujemy trzy pierwsze tematy i dobierzemy pakiet.
-            </p>
-            <div className="fsm-cta">
-              <Link className="fsm-btn fsm-btn--or" to="/#contact">Napisz do nas</Link>
-              <a className="fsm-btn" href={PHONE_HREF}>{`Zadzwoń: ${PHONE_DISPLAY}`}</a>
+          <div className="fsm-wrap fsm-end__grid">
+            <div className="fsm-end__copy">
+              <h2 className="fsm-rv">Pierwszy film zrobimy w tym tygodniu</h2>
+              <p className="fsm-lead fsm-rv">
+                Napisz, czym zajmuje się Twoja firma. W ciągu jednego dnia roboczego zaproponujemy trzy pierwsze tematy i potwierdzimy pakiet.
+              </p>
+              <div className="fsm-cta fsm-cta--start">
+                <a className="fsm-btn" href={PHONE_HREF}>{`Wolisz zadzwonić? ${PHONE_DISPLAY}`}</a>
+              </div>
             </div>
+            <VideoLeadForm plan={plan} setPlan={setPlan} />
           </div>
         </section>
       </main>

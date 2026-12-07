@@ -27,9 +27,10 @@ const post = (payload) => {
 export const sendLead = async (payload) => {
   // The same id goes to the webhook and to the pixel, so a server-side copy of the event can be matched later.
   const eventId = newEventId();
-  const response = await post({ ...payload, event_id: eventId });
+  const { track_extra: trackExtra, ...fields } = payload;
+  const response = await post({ ...fields, event_id: eventId });
   if (!response.ok) throw new Error(`Lead webhook returned ${response.status}`);
-  trackLead(payload.form_type, eventId);
+  trackLead(payload.form_type, eventId, trackExtra);
 };
 
 /* Free tools: sent in the background, the tool works whether or not the webhook answers. */
