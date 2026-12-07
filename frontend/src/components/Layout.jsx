@@ -23,6 +23,9 @@ const TOOL_LINKS = [
   { to: '/szpieg-reklam', title: 'Szpieg reklam', subtitle: 'Reklamy, które puszcza konkurencja', icon: Crosshair },
 ];
 
+// Pages that bring their own header and footer and look like a separate site (each links back home).
+const STANDALONE_PATHS = ['/filmy-na-social-media'];
+
 const Layout = ({ children }) => {
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -79,6 +82,14 @@ const Layout = ({ children }) => {
   }, []);
 
   const isCurrent = (to) => location.pathname.replace(/\/$/, '') === to;
+
+  if (STANDALONE_PATHS.includes(location.pathname.replace(/\/$/, ''))) {
+    return (
+      <div className="site site--standalone">
+        <main id="main">{children}</main>
+      </div>
+    );
+  }
 
   return (
     <div className="site">
@@ -221,6 +232,7 @@ const Layout = ({ children }) => {
                 </Link>
               ))}
               <Link to="/#social-media">Social media</Link>
+              <Link to="/filmy-na-social-media">Filmy na social media</Link>
             </nav>
             <nav className="footer__col" aria-labelledby="f-tools">
               <h2 id="f-tools">Darmowe narzędzia</h2>

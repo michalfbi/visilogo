@@ -5,6 +5,7 @@ import '@fontsource/schibsted-grotesk/700.css';
 import '@fontsource/schibsted-grotesk/800.css';
 import '@fontsource/geist/400.css';
 import '@fontsource/geist/500.css';
+import '@fontsource/geist/600.css';
 import './index.css';
 import './styles/studio.css';
 import './styles/bold.css';
