@@ -5,7 +5,7 @@
 - `/filmy-na-social-media` (`pages/VideoPage.jsx`, styles `styles/filmy.css`, all scoped under `.fsm`). Michał asked for a subpage that feels like a separate site: dark, animated, VisiLogo orange and the V mark, headings in Geist 600 (he asked for a more minimal face). It is the only page outside the site look; do not copy it elsewhere.
 - `Layout.jsx` renders paths in `STANDALONE_PATHS` without the site nav, footer and call bar. The page has its own header with "Strona główna" and a footer link back home.
 - Prices (net a month): 2 films 390, 4 films 690, 8 films 1 290, 12 films 1 790 zł, decided by Michał on 7 Dec 2026. Plans live in the page, not in `offer.js`; buttons go to the page's contact band.
-- Media in `public/media/filmy/` (540×960 30 fps copies of the tip series, posters, ŁadujRower.pl graphics). `SHOW_CLIENT` switches the client block off.
+- Media in `public/media/filmy/` (540×960 30 fps copies of the tip series and posters). `SHOW_CLIENT` (off, waiting for the client's consent) shows the ŁadujRower.pl block; its images are not in the repo yet.
 - Linked from the footer and under the social media care plans on the home page.
 
 ## Social media care (1 Dec 2026)

@@ -16,8 +16,9 @@ import '../styles/filmy.css';
 export const VIDEO_PATH = '/filmy-na-social-media';
 const M = '/media/filmy';
 
-// The client block shows ŁadujRower.pl materials. Switch off if the client withdraws consent.
-const SHOW_CLIENT = true;
+// The client block shows ŁadujRower.pl materials. Off until the client agrees (Michał, 7.12.2026).
+// To switch it on, put the lr-*.webp files back in public/media/filmy/ (copies: project files filmy-usluga/podglad/media).
+const SHOW_CLIENT = false;
 
 const FILMS = [
   { id: 'f-site', title: 'Co Google wie o Twojej stronie', desc: 'Wpisz site: i nazwę strony.' },
