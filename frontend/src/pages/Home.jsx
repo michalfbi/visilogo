@@ -11,6 +11,7 @@ import Founder from '../components/Founder';
 import FacebookFeed from '../components/FacebookFeed';
 import Pricing from '../components/Pricing';
 import SocialCare from '../components/SocialCare';
+import VideoPromo from '../components/VideoPromo';
 import FAQ from '../components/FAQ';
 import Contact from '../components/Contact';
 import { homeFaqs } from '../data/faq';
@@ -40,6 +41,7 @@ const Home = () => (
     <Process />
     <Pricing />
     <SocialCare />
+    <VideoPromo />
     <SpeedProof />
     <Founder />
     <FacebookFeed />
