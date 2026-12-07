@@ -45,6 +45,12 @@ const VideoTeaser = () => {
     let timer = 0;
     const tryShow = () => {
       if (!ready || document.querySelector('.cookie')) return;
+      // Not while the home page video band is on screen: it already says the same thing.
+      const band = document.querySelector('.vpromo');
+      if (band) {
+        const r = band.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) return;
+      }
       setShow(true);
       window.removeEventListener('scroll', onScroll);
       clearInterval(timer);

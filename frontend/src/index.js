@@ -17,6 +17,7 @@ import './styles/rysunek.css';
 import './styles/realizacje.css';
 import './styles/consent.css';
 import './styles/teaser.css';
+import './styles/vpromo.css';
 import App from './App';
 import { initAttribution } from './lib/attribution';
 import { initTracking } from './lib/tracking';
