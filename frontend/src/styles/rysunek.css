@@ -158,3 +158,4 @@ html.motion .reviews li[data-rv=""]::after { transform: rotate(45deg); }
   .service:hover > .art, .local-card:hover .local-card__icon, .local-card:nth-child(even):hover .local-card__icon { transform: none; }
 }
 @media print { .art, .burst, .squiggle { display: none; } }
+.social-care__more { display: flex; justify-content: center; margin: var(--space-xl, 2.5rem) 0 0; }

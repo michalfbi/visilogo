@@ -23,6 +23,7 @@ import AIPromptLibrary from './components/AIPromptLibrary';
 import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import Checkout from './pages/Checkout';
+import VideoPage, { VIDEO_PATH } from './pages/VideoPage';
 
 
 const pageTransition = {
@@ -83,6 +84,7 @@ const ROUTES = [
   ['/cennik', PricingPage],
   ['/proces', ProcessPage],
   ['/realizacje', WorksPage],
+  [VIDEO_PATH, VideoPage],
   ['/blog', Blog],
   ['/blog/:slug', BlogPost],
   ['/zamowienie/:planId', Checkout],
