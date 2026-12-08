@@ -2,9 +2,10 @@ import React from 'react';
 import { ArrowRight, Phone } from 'lucide-react';
 import Seo from '../components/Seo';
 import FAQ from '../components/FAQ';
+import Contact from '../components/Contact';
 import SpeedProof from '../components/SpeedProof';
 import { JobLists, PlanSet } from '../components/Pricing';
-import { CtaBand, Head, PageHead } from '../components/studio/ui';
+import { Head, PageHead } from '../components/studio/ui';
 import { Ledger, StepsBand } from '../components/studio/blocks';
 import { planSets, repairPlans } from '../data/offer';
 import { repairFaqs } from '../data/faq';
@@ -74,7 +75,7 @@ const RepairPage = () => (
       }
     >
       <div className="actions">
-        <a href="/#contact" className="btn btn--primary">
+        <a href="#contact" className="btn btn--primary">
           Zamów bezpłatną diagnozę
           <ArrowRight size={18} aria-hidden="true" />
         </a>
@@ -137,10 +138,12 @@ const RepairPage = () => (
 
     <FAQ faqs={repairFaqs} title="Pytania o naprawę strony" intro="Diagnoza, dostęp do strony, gwarancja i to, kiedy naprawa się nie opłaca." />
 
-    <CtaBand
-      title="Podaj adres strony, sprawdzimy ją bezpłatnie"
-      text="Zwykle w ciągu jednego dnia roboczego wiesz, co jest przyczyną i ile kosztuje naprawa. Jeśli sprawa jest pilna, zadzwoń."
-      primary={{ href: '/#contact', label: 'Zamów bezpłatną diagnozę' }}
+    <Contact
+      title="Zamów bezpłatną diagnozę strony"
+      lead="Podaj adres strony i opisz, co nie działa. W ciągu jednego dnia roboczego dostaniesz przyczynę problemu i cenę naprawy na piśmie. Płacisz dopiero za naprawę, którą zaakceptujesz."
+      defaultNeed="Naprawa strony"
+      formType="Diagnoza naprawy strony"
+      formLocation="Podstrona naprawy"
     />
   </>
 );

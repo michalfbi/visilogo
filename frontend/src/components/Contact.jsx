@@ -10,7 +10,14 @@ import Art from './Art';
 
 const NEEDS = ['Nowa strona', 'Naprawa strony', 'Odświeżenie strony', 'Opieka nad stroną', 'Jeszcze nie wiem'];
 
-const Contact = () => {
+/* Home page by default. A service page passes its own heading and the need to preselect. */
+const Contact = ({
+  title = 'Zadzwoń albo zostaw kontakt',
+  lead = 'Oddzwonimy w ciągu jednego dnia roboczego i powiemy wprost, co warto zrobić i ile to kosztuje. Wolisz rozmowę twarzą w twarz? Przyjedziemy do Twojej firmy w dowolnym miejscu w świętokrzyskim.',
+  defaultNeed = NEEDS[0],
+  formType = 'Główny Formularz Kontaktowy',
+  formLocation = 'Sekcja kontakt',
+} = {}) => {
   const [status, setStatus] = useState('idle');
   const { isBot } = useSpamGuard();
   const [marketingConsent, setMarketingConsent] = useState(false);
@@ -31,7 +38,8 @@ const Contact = () => {
     const website = form.website.value.trim();
     const note = form.message.value.trim();
 
-    if (!name || !phone) {
+    // A phone number or an e-mail is enough: a required phone field loses people who prefer to write.
+    if (!name || (!phone && !email)) {
       setStatus('invalid');
       return;
     }
@@ -43,8 +51,8 @@ const Contact = () => {
 
     try {
       await sendLead({
-        form_type: 'Główny Formularz Kontaktowy',
-        form_location: 'Sekcja kontakt',
+        form_type: formType,
+        form_location: formLocation,
         name,
         phone,
         email,
@@ -66,8 +74,8 @@ const Contact = () => {
     <section id="contact" className="section section--l" aria-labelledby="contact-title">
       <div className="container contact">
         <div className="contact__text">
-          <h2 id="contact-title">{nb('Zadzwoń albo zostaw kontakt')}</h2>
-          <p className="lead">{nb('Oddzwonimy w ciągu jednego dnia roboczego i powiemy wprost, co warto zrobić i ile to kosztuje. Wolisz rozmowę twarzą w twarz? Przyjedziemy do Twojej firmy w dowolnym miejscu w świętokrzyskim.')}</p>
+          <h2 id="contact-title">{nb(title)}</h2>
+          <p className="lead">{nb(lead)}</p>
           <a href={PHONE_HREF} className="contact__phone">
             <Phone size={22} aria-hidden="true" />
             <span>
@@ -96,7 +104,7 @@ const Contact = () => {
           {status === 'success' ? (
             <div className="contact__done" role="status">
               <h3>Wiadomość wysłana</h3>
-              <p className="ink-2">{nb('Dziękujemy. Oddzwonimy w ciągu jednego dnia roboczego. Jeśli sprawa jest pilna, zadzwoń od razu.')}</p>
+              <p className="ink-2">{nb('Dziękujemy. Odezwiemy się w ciągu jednego dnia roboczego. Jeśli sprawa jest pilna, zadzwoń od razu.')}</p>
               <a href={PHONE_HREF} className="btn btn--primary">
                 <Phone size={18} aria-hidden="true" />
                 {PHONE_DISPLAY}
@@ -106,7 +114,7 @@ const Contact = () => {
             <form onSubmit={handleSubmit} style={{ display: 'grid', gap: 'var(--space-lg)' }}>
               {status === 'invalid' && (
                 <p className="alert" role="alert">
-                  Podaj imię i numer telefonu, żebyśmy mogli oddzwonić.
+                  Podaj imię oraz telefon albo e-mail, żebyśmy mogli się odezwać.
                 </p>
               )}
               {status === 'error' && (
@@ -121,22 +129,22 @@ const Contact = () => {
                   <input id="contact-name" className="input" type="text" name="name" autoComplete="name" required placeholder="np. Jan" disabled={busy} />
                 </div>
                 <div className="field">
-                  <label htmlFor="contact-phone">Telefon *</label>
-                  <input id="contact-phone" className="input" type="tel" name="phone" autoComplete="tel" inputMode="tel" required placeholder="np. 500 600 700" disabled={busy} />
+                  <label htmlFor="contact-phone">Telefon</label>
+                  <input id="contact-phone" className="input" type="tel" name="phone" autoComplete="tel" inputMode="tel" placeholder="np. 500 600 700" disabled={busy} />
                 </div>
               </div>
 
               <div className="contact__pair">
                 <div className="field">
                   <label htmlFor="contact-need">Czego potrzebujesz?</label>
-                  <select id="contact-need" className="input" name="need" defaultValue={NEEDS[0]} disabled={busy}>
+                  <select id="contact-need" className="input" name="need" defaultValue={NEEDS.includes(defaultNeed) ? defaultNeed : NEEDS[0]} disabled={busy}>
                     {NEEDS.map((need) => (
                       <option key={need}>{need}</option>
                     ))}
                   </select>
                 </div>
                 <div className="field">
-                  <label htmlFor="contact-email">E-mail (opcjonalnie)</label>
+                  <label htmlFor="contact-email">E-mail</label>
                   <input id="contact-email" className="input" type="email" name="email" autoComplete="email" inputMode="email" placeholder="kontakt@twojafirma.pl" disabled={busy} />
                 </div>
               </div>
