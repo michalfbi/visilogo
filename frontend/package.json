@@ -69,7 +69,7 @@
     "start": "craco start",
     "build": "craco build",
     "test": "craco test",
-    "test:audit": "node --test tests/",
+    "test:audit": "node --test tests/*.test.mjs",
     "audit:local": "node scripts/audit-local.mjs",
     "postbuild": "react-snap && node scripts/postbuild.js"
   },
