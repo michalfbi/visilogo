@@ -67,7 +67,7 @@ const Contact = () => {
       <div className="container contact">
         <div className="contact__text">
           <h2 id="contact-title">{nb('Zadzwoń albo zostaw kontakt')}</h2>
-          <p className="lead">{nb('Oddzwonimy w ciągu jednego dnia roboczego i powiemy wprost, co warto zrobić i ile to kosztuje. Wolisz rozmowę twarzą w twarz? Przyjedziemy do Twojej firmy w dowolnym miejscu w świętokrzyskim.')}</p>
+          <p className="lead">{nb('Oddzwonimy w ciągu jednego dnia roboczego i powiemy wprost, co warto zrobić i ile to kosztuje. Pracujemy zdalnie z firmami z całej Polski: telefon, wideorozmowa i e-mail wystarczą od wyceny do startu strony.')}</p>
           <a href={PHONE_HREF} className="contact__phone">
             <Phone size={22} aria-hidden="true" />
             <span>
@@ -85,8 +85,8 @@ const Contact = () => {
               <dd>sprawdzamy stronę, zanim podamy cenę naprawy</dd>
             </div>
             <div>
-              <dt>Na żywo</dt>
-              <dd>w Kielcach albo u Ciebie, pierwsze spotkanie bezpłatne</dd>
+              <dt>Zdalnie</dt>
+              <dd>z każdego miejsca w Polsce, w świętokrzyskim także na żywo</dd>
             </div>
           </dl>
           <Art name="send" />
@@ -153,7 +153,7 @@ const Contact = () => {
                   className="input"
                   name="message"
                   rows={4}
-                  placeholder="np. Prowadzę gabinet w Kielcach, potrzebuję strony z cennikiem i zapisami. Albo: strona nie wysyła formularzy."
+                  placeholder="np. Prowadzę gabinet w Poznaniu, potrzebuję strony z cennikiem i zapisami. Albo: strona nie wysyła formularzy."
                   disabled={busy}
                 />
               </div>

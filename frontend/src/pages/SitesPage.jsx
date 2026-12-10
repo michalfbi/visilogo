@@ -11,9 +11,30 @@ import { siteFaqs } from '../data/faq';
 import { crumbSchema, faqSchema, serviceSchema } from '../lib/schema';
 import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
-const PATH = '/strony-internetowe-kielce';
-const DESCRIPTION =
-  'Tworzenie stron internetowych w Kielcach i świętokrzyskim. Wizytówka 1 900 zł, strona firmowa 3 900 zł netto. Stała cena, termin na piśmie, spotkanie u Ciebie w firmie.';
+// One page, two addresses: /strony-internetowe speaks to firms from all of Poland (we work remotely),
+// /strony-internetowe-kielce stays as the local page for Kielce and świętokrzyskie (local search).
+const VARIANTS = {
+  polska: {
+    path: '/strony-internetowe',
+    seoTitle: 'Strony internetowe dla firm z całej Polski – od 1 900 zł netto | VisiLogo',
+    description:
+      'Tworzenie stron internetowych dla firm z całej Polski, zdalnie. Wizytówka 1 900 zł, strona firmowa 3 900 zł netto. Stała cena, termin na piśmie, jedna osoba do kontaktu.',
+    crumb: 'Strony internetowe',
+    title: 'Strony internetowe dla firm z całej Polski',
+    lead: 'Budujemy strony, które klient rozumie w kilka sekund: co robisz, ile to kosztuje i jak się z Tobą skontaktować. Pracujemy zdalnie, więc nie ma znaczenia, w jakim mieście działasz. Stała cena i termin na piśmie przed startem.',
+    area: { '@type': 'Country', name: 'Polska' },
+  },
+  kielce: {
+    path: '/strony-internetowe-kielce',
+    seoTitle: 'Strony internetowe Kielce – od 1 900 zł netto | VisiLogo',
+    description:
+      'Tworzenie stron internetowych w Kielcach i świętokrzyskim. Wizytówka 1 900 zł, strona firmowa 3 900 zł netto. Stała cena, termin na piśmie, spotkanie u Ciebie w firmie.',
+    crumb: 'Strony internetowe Kielce',
+    title: 'Strony internetowe dla firm z Kielc i świętokrzyskiego',
+    lead: 'Budujemy strony, które lokalny klient rozumie w kilka sekund: co robisz, ile to kosztuje i jak się z Tobą skontaktować. Stała cena i termin na piśmie przed startem.',
+    area: { '@type': 'AdministrativeArea', name: 'województwo świętokrzyskie' },
+  },
+};
 
 const included = [
   {
@@ -24,7 +45,7 @@ const included = [
   {
     icon: Smartphone,
     title: 'Najpierw telefon',
-    text: 'Klient lokalnej firmy najczęściej szuka jej na telefonie. Dlatego stronę projektujemy na mały ekran, a dopiero potem na komputer.',
+    text: 'Klient małej firmy najczęściej szuka jej na telefonie. Dlatego stronę projektujemy na mały ekran, a dopiero potem na komputer.',
   },
   {
     icon: Gauge,
@@ -48,24 +69,28 @@ const included = [
   },
 ];
 
-const SitesPage = () => (
+const SitesPage = ({ variant = 'polska' }) => {
+  const v = VARIANTS[variant];
+  const PATH = v.path;
+  const DESCRIPTION = v.description;
+  return (
   <>
     <Seo
-      title="Strony internetowe Kielce – od 1 900 zł netto | VisiLogo"
+      title={v.seoTitle}
       description={DESCRIPTION}
       path={PATH}
       jsonLd={[
-        serviceSchema({ name: 'Tworzenie stron internetowych', description: DESCRIPTION, path: PATH, plans: sitePlans }),
+        serviceSchema({ name: 'Tworzenie stron internetowych', description: DESCRIPTION, path: PATH, plans: sitePlans, area: v.area }),
         faqSchema(siteFaqs),
-        crumbSchema([{ name: 'Strony internetowe Kielce', path: PATH }]),
+        crumbSchema([{ name: v.crumb, path: PATH }]),
       ]}
     />
 
     <PageHead
-      crumbs={[{ label: 'Strony internetowe' }]}
+      crumbs={[{ label: v.crumb }]}
       art="new"
-      title="Strony internetowe dla firm z Kielc i świętokrzyskiego"
-      lead="Budujemy strony, które lokalny klient rozumie w kilka sekund: co robisz, ile to kosztuje i jak się z Tobą skontaktować. Stała cena i termin na piśmie przed startem."
+      title={v.title}
+      lead={v.lead}
       wide
       aside={
         <div className="price-tag">
@@ -120,8 +145,22 @@ const SitesPage = () => (
 
     <section className="section section--s" aria-labelledby="area-title">
       <div className="container">
-        <Head id="area-title" title="Kielce i całe województwo" lead="Pierwsze spotkanie w Twojej firmie jest bezpłatne. Resztę da się załatwić przez telefon." stack />
-        <Towns lead="Robimy strony internetowe dla firm z" />
+        {variant === 'kielce' ? (
+          <>
+            <Head id="area-title" title="Kielce i całe województwo" lead="Pierwsze spotkanie w Twojej firmie jest bezpłatne. Resztę da się załatwić przez telefon." stack />
+            <Towns lead="Robimy strony internetowe dla firm z" />
+            <p className="towns ink-2">
+              Pracujemy też zdalnie z firmami z całej Polski: <a href="/strony-internetowe" className="link">strony internetowe dla całej Polski</a>.
+            </p>
+          </>
+        ) : (
+          <>
+            <Head id="area-title" title="Cała Polska, bez dojazdów" lead="Wycena, projekt, poprawki i odbiór odbywają się przez telefon, wideorozmowę i e-mail. Na każdym etapie widzisz postęp na roboczym adresie strony." stack />
+            <p className="towns ink-2">
+              Robimy strony dla firm z dużych miast i małych miejscowości w każdym województwie. Jeśli działasz w świętokrzyskim, możemy też spotkać się na miejscu: <a href="/strony-internetowe-kielce" className="link">strony internetowe Kielce</a>.
+            </p>
+          </>
+        )}
       </div>
     </section>
 
@@ -134,6 +173,7 @@ const SitesPage = () => (
 
     <CtaBand title="Powiedz, czym zajmuje się Twoja firma" text="W ciągu jednego dnia roboczego dostaniesz propozycję zakresu, cenę i termin. Bez zobowiązań." />
   </>
-);
+  );
+};
 
 export default SitesPage;

@@ -34,7 +34,7 @@ export const homeFaqs = [
   {
     question: 'Czy możemy spotkać się na żywo?',
     answer:
-      'Tak. Przyjedziemy do Twojej firmy albo umówimy się w Kielcach. Pierwsze spotkanie na terenie województwa świętokrzyskiego jest bezpłatne. Jeśli wolisz, wszystko da się załatwić przez telefon i wideorozmowę.',
+      'Pracujemy zdalnie z firmami z całej Polski, więc zwykle wystarczą telefon i wideorozmowa, od wyceny do startu strony. Jeśli działasz w województwie świętokrzyskim, przyjedziemy do Twojej firmy albo umówimy się w Kielcach, a pierwsze spotkanie jest bezpłatne.',
   },
   {
     question: 'Co z domeną, hostingiem i pocztą?',

@@ -4,8 +4,8 @@ import { nb } from '../lib/typo';
 import { LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const highlights = [
-  ['Z Kielc', 'baza w Kielcach, klienci z całego świętokrzyskiego'],
-  ['Na żywo', 'pierwsze spotkanie u Ciebie w firmie jest bezpłatne, w całym województwie'],
+  ['Cała Polska', 'pracujemy zdalnie z firmami z każdego województwa, baza w Kielcach'],
+  ['Online lub na żywo', 'wideorozmowa z każdego miejsca w Polsce, w świętokrzyskim także spotkanie u Ciebie'],
   ['Na piśmie', 'zakres, termin i cena ustalone przed startem prac'],
 ];
 
@@ -24,8 +24,8 @@ const Founder = () => (
 
       <div className="founder__text">
         <h2 id="founder-title">{nb('Jedna osoba do kontaktu, od wyceny do startu')}</h2>
-        <p>{nb('VisiLogo prowadzi Michał Pakuła. Pracujemy z Kielc dla firm z całego województwa świętokrzyskiego i rozmawiamy tak, jak rozmawia się z kimś z sąsiedztwa: konkretnie, bez żargonu i bez znikania po wystawieniu faktury.')}</p>
-        <p>{nb('Wiemy, że pensjonat pod Łysicą żyje z weekendów i ferii, gabinet w Ostrowcu z Map Google, a firma budowlana z Jędrzejowa z poleceń, które trzeba przenieść do internetu. Dlatego stronę układamy pod Twoje miasto i Twoich klientów, a nie pod całą Polskę.')}</p>
+        <p>{nb('VisiLogo prowadzi Michał Pakuła. Pracujemy zdalnie dla firm z całej Polski, z bazą w Kielcach, i rozmawiamy tak, jak rozmawia się z kimś z sąsiedztwa: konkretnie, bez żargonu i bez znikania po oddaniu strony.')}</p>
+        <p>{nb('Wiemy, że pensjonat w górach żyje z weekendów i ferii, gabinet z Map Google, a firma budowlana z poleceń, które trzeba przenieść do internetu. Dlatego stronę układamy pod Twoje miasto i Twoich klientów, niezależnie od tego, czy działasz w Gdańsku, Poznaniu, Krakowie czy w Kielcach.')}</p>
         <blockquote className="founder__quote">{nb('Marka ma wyglądać premium, ale przede wszystkim pomagać sprzedawać.')}</blockquote>
         <dl className="facts">
           {highlights.map(([title, description]) => (

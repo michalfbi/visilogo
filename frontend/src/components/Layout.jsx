@@ -3,12 +3,11 @@ import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrC
 import { Link, useLocation } from 'react-router-dom';
 import VideoTeaser from './VideoTeaser';
 import { nb } from '../lib/typo';
-import { SERVED_TOWNS } from '../lib/region';
 import { HAS_TRACKING, openConsentSettings } from '../lib/consent';
 import { FACEBOOK_URL, GOOGLE_PROFILE_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const NAV_LINKS = [
-  { name: 'Strony WWW', to: '/strony-internetowe-kielce' },
+  { name: 'Strony WWW', to: '/strony-internetowe' },
   { name: 'Naprawa stron', to: '/naprawa-stron-internetowych' },
   { name: 'Opieka', to: '/opieka-nad-strona' },
   { name: 'Realizacje', to: '/realizacje' },
@@ -267,7 +266,8 @@ const Layout = ({ children }) => {
           </div>
 
           <p className="footer__area">
-            {nb(`Budujemy i naprawiamy strony dla firm z ${SERVED_TOWNS.map(([, gen]) => gen).join(', ')} oraz mniejszych miejscowości województwa świętokrzyskiego. Naprawy wykonujemy zdalnie w całej Polsce.`)}
+            {nb('Budujemy i naprawiamy strony zdalnie dla firm z całej Polski. W województwie świętokrzyskim możemy też spotkać się na miejscu: ')}
+            <Link to="/strony-internetowe-kielce">strony internetowe Kielce</Link>.
           </p>
 
           <div className="footer__legal label">

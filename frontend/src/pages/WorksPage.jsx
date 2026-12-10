@@ -79,7 +79,7 @@ const Work = ({ work, index }) => (
 const WorksPage = () => (
   <>
     <Seo
-      title="Realizacje: strony internetowe zbudowane przez VisiLogo | Kielce"
+      title="Realizacje: strony internetowe zbudowane przez VisiLogo"
       description="Dwie ostatnie strony, które zbudowaliśmy: Autotest i Odzew. Zobacz zrzuty z komputera i telefonu, najlepsze elementy każdej strony i linki do wersji na żywo."
       path={PATH}
       jsonLd={[crumbSchema([{ name: 'Realizacje', path: PATH }]), listSchema]}

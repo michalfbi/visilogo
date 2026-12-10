@@ -28,8 +28,8 @@ const socialSchema = serviceSchema({
 const Home = () => (
   <>
     <Seo
-      title="Strony internetowe Kielce i naprawa stron | VisiLogo"
-      description="Strony internetowe dla firm z Kielc i świętokrzyskiego od 1 900 zł netto. Naprawa stron od 290 zł, diagnoza bezpłatna. Stała cena, termin na piśmie, opieka po starcie."
+      title="Strony internetowe i naprawa stron dla firm z całej Polski | VisiLogo"
+      description="Strony internetowe dla firm z całej Polski od 1 900 zł netto, robione zdalnie. Naprawa stron od 290 zł, diagnoza bezpłatna. Stała cena, termin na piśmie, opieka po starcie."
       path="/"
       jsonLd={[businessSchema, faqSchema(homeFaqs), socialSchema]}
     />

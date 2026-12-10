@@ -9,7 +9,7 @@ export const services = [
       'Strona wizytówka albo serwis z podstronami. Projekt pod Twoją branżę, treści ułożone pod klienta, wersja na telefon i podstawy widoczności w Google.',
     gain: 'Dostajesz stronę gotową do działania: z domeną, certyfikatem SSL, formularzem i statystykami.',
     price: 'od 1 900 zł netto',
-    href: '/strony-internetowe-kielce',
+    href: '/strony-internetowe',
     cta: 'Pakiety stron',
   },
   {
@@ -395,7 +395,7 @@ export const planSets = [
       'Umowa i faktura VAT',
       '12 miesięcy gwarancji na działanie strony',
     ],
-    more: { href: '/strony-internetowe-kielce', label: 'Co wchodzi w skład strony' },
+    more: { href: '/strony-internetowe', label: 'Co wchodzi w skład strony' },
   },
   {
     id: 'naprawa',
@@ -458,7 +458,7 @@ export const singleJobs = [
 export const homeProcess = [
   {
     title: 'Rozmowa i wycena',
-    desc: 'Dzwonisz albo zostawiasz kontakt. Rozmawiamy w Kielcach, u Ciebie w firmie albo online. W ciągu jednego dnia roboczego dostajesz cenę i termin na piśmie.',
+    desc: 'Dzwonisz albo zostawiasz kontakt. Rozmawiamy przez telefon albo online, a w świętokrzyskim także na żywo. W ciągu jednego dnia roboczego dostajesz cenę i termin na piśmie.',
   },
   {
     title: 'Projekt',

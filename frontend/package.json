@@ -99,6 +99,7 @@
   "reactSnap": {
     "include": [
       "/",
+      "/strony-internetowe",
       "/strony-internetowe-kielce",
       "/naprawa-stron-internetowych",
       "/opieka-nad-strona",
