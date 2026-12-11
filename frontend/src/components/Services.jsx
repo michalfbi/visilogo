@@ -12,7 +12,7 @@ const Services = () => (
     <div className="container services">
       <div className="services__head">
         <h2 id="services-title">{nb('Robimy strony. Nowe i te do naprawy.')}</h2>
-        <p className="lead">{nb('Nie zajmujemy się wszystkim naraz. Budujemy strony internetowe dla lokalnych firm, naprawiamy te, które zawodzą, i pilnujemy ich po starcie.')}</p>
+        <p className="lead">{nb('Nie zajmujemy się wszystkim naraz. Budujemy strony internetowe dla małych i średnich firm z całej Polski, naprawiamy te, które zawodzą, i pilnujemy ich po starcie.')}</p>
         <Link to="/cennik" className="link">
           Pełny cennik
         </Link>

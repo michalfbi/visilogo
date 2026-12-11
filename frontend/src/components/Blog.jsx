@@ -34,7 +34,7 @@ const Blog = () => {
   return (
     <>
       <Seo
-        title="Poradnik: strony internetowe bez żargonu | VisiLogo Kielce"
+        title="Poradnik: strony internetowe bez żargonu | VisiLogo"
         description="Ile kosztuje strona internetowa, po czym poznać, że wymaga naprawy, i kiedy lepiej zbudować nową. Krótkie poradniki dla właścicieli lokalnych firm."
         path="/blog"
       />

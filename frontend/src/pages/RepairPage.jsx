@@ -14,7 +14,7 @@ import { nb } from '../lib/typo';
 
 const PATH = '/naprawa-stron-internetowych';
 const DESCRIPTION =
-  'Naprawa stron internetowych: błędy, wolne ładowanie, wirusy, problemy na telefonie. Diagnoza bezpłatna, naprawa od 290 zł netto, 30 dni gwarancji. Kielce i zdalnie w całej Polsce.';
+  'Naprawa stron internetowych: błędy, wolne ładowanie, wirusy, problemy na telefonie. Diagnoza bezpłatna, naprawa od 290 zł netto, 30 dni gwarancji. Zdalnie w całej Polsce.';
 
 const problems = [
   'Strona ładuje się na telefonie dłużej niż kilka sekund.',
@@ -46,7 +46,7 @@ const steps = [
 const RepairPage = () => (
   <>
     <Seo
-      title="Naprawa stron internetowych – diagnoza bezpłatna | VisiLogo Kielce"
+      title="Naprawa stron internetowych – diagnoza bezpłatna | VisiLogo"
       description={DESCRIPTION}
       path={PATH}
       jsonLd={[
@@ -60,7 +60,7 @@ const RepairPage = () => (
       crumbs={[{ label: 'Naprawa stron' }]}
       art="repair"
       title="Naprawa stron internetowych: błędy, wolne ładowanie, wirusy"
-      lead="Strona nie działa, wyświetla błąd albo odstrasza klientów na telefonie? Bezpłatnie sprawdzamy przyczynę, podajemy cenę i naprawiamy. Zdalnie w całej Polsce, na miejscu w świętokrzyskim."
+      lead="Strona nie działa, wyświetla błąd albo odstrasza klientów na telefonie? Bezpłatnie sprawdzamy przyczynę, podajemy cenę i naprawiamy. Zdalnie w całej Polsce."
       wide
       aside={
         <div className="price-tag">

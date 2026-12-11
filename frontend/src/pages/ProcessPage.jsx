@@ -14,7 +14,7 @@ const phases = [
     duration: 'Dni 1–2',
     yourPart: 'Opowiadasz o firmie, pokazujesz strony, które Ci się podobają.',
     yourTime: 'Około 45 minut',
-    desc: 'Zaczynamy od rozmowy: w Kielcach, u Ciebie w firmie albo online. Pytamy, co sprzedajesz, kto kupuje i z jakich miejscowości. Na tej podstawie proponujemy zakres.',
+    desc: 'Zaczynamy od rozmowy: przez telefon albo online, a w świętokrzyskim także na żywo. Pytamy, co sprzedajesz, kto kupuje i z jakich miejscowości. Na tej podstawie proponujemy zakres.',
     tasks: [
       'Rozmowa o ofercie, klientach i konkurencji.',
       'Przegląd obecnej strony, jeśli ją masz.',
@@ -171,7 +171,7 @@ const Phase = ({ step, index }) => (
 const ProcessPage = () => (
   <>
     <Seo
-      title="Jak powstaje strona internetowa: 6 etapów | VisiLogo Kielce"
+      title="Jak powstaje strona internetowa: 6 etapów | VisiLogo"
       description="Od rozmowy do działającej strony w około 15 dni roboczych. Zobacz, co robimy na każdym etapie, czego potrzebujemy od Ciebie i ile zajmie Ci to czasu."
       path={PATH}
       jsonLd={crumbSchema([{ name: 'Proces', path: PATH }])}

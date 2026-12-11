@@ -360,7 +360,7 @@ const AIPromptLibrary = () => {
             <div className="note-card pl__cta">
               <h2 className="checkout__h">Wolisz, żeby zrobił to ktoś za Ciebie?</h2>
               <p className="ink-2">
-                {nb('Napiszemy teksty, ustawimy wizytówkę Google i poprowadzimy reklamy dla Twojej firmy w Kielcach i całym świętokrzyskim.')}
+                {nb('Napiszemy teksty, ustawimy wizytówkę Google i poprowadzimy reklamy dla Twojej firmy, niezależnie od miasta.')}
               </p>
               <a href="/#contact" className="link">
                 Porozmawiajmy

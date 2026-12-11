@@ -28,6 +28,8 @@ import VideoPage, { VIDEO_PATH } from './pages/VideoPage';
 import AuditPage, { AuditAutoPage, AuditDentalPage, AuditLocalPage } from './pages/AuditPage';
 import AuditReportPage from './pages/AuditReportPage';
 
+const SitesKielce = () => <SitesPage variant="kielce" />;
+
 
 const pageTransition = {
   initial: { opacity: 0 },
@@ -81,7 +83,8 @@ const RoutedPage = ({ children, routeKey }) => {
 
 const ROUTES = [
   ['/', Home],
-  ['/strony-internetowe-kielce', SitesPage],
+  ['/strony-internetowe', SitesPage],
+  ['/strony-internetowe-kielce', SitesKielce],
   ['/naprawa-stron-internetowych', RepairPage],
   ['/opieka-nad-strona', CarePage],
   ['/cennik', PricingPage],

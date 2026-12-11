@@ -13,8 +13,8 @@ const PATH = '/cennik';
 const PricingPage = () => (
   <>
     <Seo
-      title="Cennik: strony internetowe, naprawa stron i opieka | VisiLogo Kielce"
-      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 900 zł, naprawa strony od 290 zł, opieka od 149 zł, social media od 490 zł miesięcznie. Kielce i świętokrzyskie."
+      title="Cennik: strony internetowe, naprawa stron i opieka | VisiLogo"
+      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 900 zł, naprawa strony od 290 zł, opieka od 149 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
       path={PATH}
       jsonLd={crumbSchema([{ name: 'Cennik', path: PATH }])}
     />
