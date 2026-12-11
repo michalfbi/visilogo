@@ -17,6 +17,8 @@ export const GOOGLE_PROFILE_URL =
   'https://www.google.com/maps/place/Visilogo/@51.953761,19.1343692,6z/data=!4m6!3m5!1s0x4719d3297fbdd97d:0xac90ba0d53d04fed!8m2!3d51.953761!4d19.1343692!16s%2Fg%2F11xv_g46sn';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597058670627';
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/micha%C5%82-paku%C5%82a-0b5b382b7';
+export const INSTAGRAM_URL = 'https://www.instagram.com/visilogo_pl/';
+export const YOUTUBE_URL = 'https://www.youtube.com/channel/UC4sTo874coDXv_MDTV-aohw';
 
 // Booking page for the free video consultation (Calendly, set up by the lead pipeline). Empty = the report links to the contact form.
 export const BOOKING_URL = '';

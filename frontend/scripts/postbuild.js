@@ -10,7 +10,9 @@ const path = require('path');
 
 const BUILD = path.join(__dirname, '..', 'build');
 const SITE = 'https://visilogo.com';
-const SKIP_IN_SITEMAP = [/^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/];
+// Search Console ownership files (google<token>.html) are not pages: no title check, not in the sitemap.
+const VERIFICATION = /^\/google[0-9a-f]+$/;
+const SKIP_IN_SITEMAP = [VERIFICATION, /^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/];
 
 const pages = [];
 
@@ -44,7 +46,7 @@ collect(BUILD);
 
 let failed = false;
 for (const { route, file } of pages) {
-  if (route === '/200') continue;
+  if (route === '/200' || VERIFICATION.test(route)) continue;
   const html = fs.readFileSync(file, 'utf8');
   const titles = (html.match(/<title[\s>]/g) || []).length;
   const canonicals = (html.match(/rel="canonical"/g) || []).length;
@@ -55,18 +57,16 @@ for (const { route, file } of pages) {
 }
 if (failed) process.exit(1);
 
-const today = new Date().toISOString().slice(0, 10);
-const priority = (route) => (route === '/' ? '1.0' : /^\/(strony-internetowe|strony-internetowe-kielce|strony-dla-detailingu-i-warsztatow|naprawa-stron-internetowych|cennik)$/.test(route) ? '0.9' : route.startsWith('/blog/') ? '0.6' : '0.7');
+// Only <loc>: Google ignores <priority>, and a <lastmod> that is always the build date teaches it to ignore lastmod for this site.
+const order = (route) => (route === '/' ? 0 : /^\/(strony-internetowe|strony-internetowe-kielce|strony-dla-detailingu-i-warsztatow|naprawa-stron-internetowych|cennik)$/.test(route) ? 1 : route.startsWith('/blog/') ? 3 : 2);
 const urls = pages
   .map((p) => p.route)
   .filter((route) => !SKIP_IN_SITEMAP.some((rule) => rule.test(route)))
-  .sort((a, b) => Number(priority(b)) - Number(priority(a)) || a.localeCompare(b));
+  .sort((a, b) => order(a) - order(b) || a.localeCompare(b));
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map((route) => `  <url>\n    <loc>${SITE}${route}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${priority(route)}</priority>\n  </url>`)
-  .join('\n')}
+${urls.map((route) => `  <url><loc>${SITE}${route}</loc></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(BUILD, 'sitemap.xml'), sitemap);

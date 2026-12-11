@@ -1,4 +1,4 @@
-import { FACEBOOK_URL, GOOGLE_PROFILE_URL, LINKEDIN_URL, OG_IMAGE, PHONE_E164, SITE_URL } from './site';
+import { FACEBOOK_URL, GOOGLE_PROFILE_URL, INSTAGRAM_URL, LINKEDIN_URL, YOUTUBE_URL, OG_IMAGE, PHONE_E164, SITE_URL } from './site';
 import { SERVED_TOWNS } from './region';
 
 const net = (price) => Number(String(price).replace(/\s/g, ''));
@@ -27,7 +27,7 @@ export const businessSchema = {
     { '@type': 'AdministrativeArea', name: 'województwo świętokrzyskie' },
     ...SERVED_TOWNS.map(([name]) => ({ '@type': 'City', name })),
   ],
-  sameAs: [GOOGLE_PROFILE_URL, FACEBOOK_URL, LINKEDIN_URL],
+  sameAs: [GOOGLE_PROFILE_URL, FACEBOOK_URL, INSTAGRAM_URL, YOUTUBE_URL, LINKEDIN_URL],
 };
 
 export const serviceSchema = ({ name, description, path, plans, area = { '@type': 'Country', name: 'Polska' } }) => ({
