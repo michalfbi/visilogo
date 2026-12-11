@@ -56,7 +56,7 @@ for (const { route, file } of pages) {
 if (failed) process.exit(1);
 
 const today = new Date().toISOString().slice(0, 10);
-const priority = (route) => (route === '/' ? '1.0' : /^\/(strony-internetowe|strony-internetowe-kielce|naprawa-stron-internetowych|cennik)$/.test(route) ? '0.9' : route.startsWith('/blog/') ? '0.6' : '0.7');
+const priority = (route) => (route === '/' ? '1.0' : /^\/(strony-internetowe|strony-internetowe-kielce|strony-dla-detailingu-i-warsztatow|naprawa-stron-internetowych|cennik)$/.test(route) ? '0.9' : route.startsWith('/blog/') ? '0.6' : '0.7');
 const urls = pages
   .map((p) => p.route)
   .filter((route) => !SKIP_IN_SITEMAP.some((rule) => rule.test(route)))

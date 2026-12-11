@@ -208,7 +208,7 @@ const Duel = () => {
           text={
             results.youWon
               ? 'Szybkość masz po swojej stronie. Warto jeszcze sprawdzić, czy strona dobrze wygląda na telefonie i czy formularze działają. Zrobimy to bezpłatnie.'
-              : 'Wolna strona traci część odwiedzających, zanim zobaczą ofertę. Sprawdzimy bezpłatnie, co ją spowalnia, i podamy cenę przyspieszenia. Zwykle to 690 zł netto.'
+              : 'Wolna strona traci część odwiedzających, zanim zobaczą ofertę. Sprawdzimy bezpłatnie, co ją spowalnia, i podamy cenę przyspieszenia. Zwykle od 490 zł netto.'
           }
           primary={{ href: '/#contact', label: 'Zamów bezpłatną diagnozę' }}
           secondary={{ href: '/naprawa-stron-internetowych', label: 'Zobacz ceny napraw' }}

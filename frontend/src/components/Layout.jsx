@@ -153,7 +153,7 @@ const Layout = ({ children }) => {
               <span>{PHONE_DISPLAY}</span>
             </a>
             <Link to="/#contact" className="btn btn--sm btn--primary nav__cta">
-              Bezpłatna wycena
+              Wycena w 24 h
             </Link>
             <button
               type="button"
@@ -196,7 +196,7 @@ const Layout = ({ children }) => {
                 {`Zadzwoń: ${PHONE_DISPLAY}`}
               </a>
               <Link to="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="btn btn--primary btn--block">
-                Bezpłatna wycena
+                Wycena w 24 h
               </Link>
             </div>
 
@@ -233,6 +233,7 @@ const Layout = ({ children }) => {
               ))}
               <Link to="/#social-media">Social media</Link>
               <Link to="/filmy-na-social-media">Filmy na social media</Link>
+              <Link to="/strony-dla-detailingu-i-warsztatow">Strony dla detailingu i warsztatów</Link>
             </nav>
             <nav className="footer__col" aria-labelledby="f-tools">
               <h2 id="f-tools">Darmowe narzędzia</h2>
@@ -253,7 +254,7 @@ const Layout = ({ children }) => {
               <h2>Kontakt</h2>
               <p className="footer__place">VisiLogo, Kielce, województwo świętokrzyskie</p>
               <a href={PHONE_HREF}>{`tel. ${PHONE_DISPLAY}`}</a>
-              <Link to="/#contact">Bezpłatna wycena</Link>
+              <Link to="/#contact">Wycena indywidualna w 24 h</Link>
               <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer">
                 Opinie w Google
               </a>
@@ -294,7 +295,7 @@ const Layout = ({ children }) => {
           Zadzwoń
         </a>
         <Link to="/#contact" className="btn btn--primary">
-          Bezpłatna wycena
+          Wycena w 24 h
         </Link>
       </div>
     </div>

@@ -1,10 +1,11 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import Seo from '../components/Seo';
 import { JobLists, PlanSet } from '../components/Pricing';
 import { CtaBand, Head, PageHead } from '../components/studio/ui';
-import { planSets, socialSet } from '../data/offer';
+import { bundleSet, planSets, socialSet } from '../data/offer';
 
-const sets = [...planSets, socialSet];
+const sets = [bundleSet, ...planSets, socialSet];
 import { crumbSchema } from '../lib/schema';
 import { nb } from '../lib/typo';
 
@@ -14,7 +15,7 @@ const PricingPage = () => (
   <>
     <Seo
       title="Cennik: strony internetowe, naprawa stron i opieka | VisiLogo"
-      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 900 zł, naprawa strony od 290 zł, opieka od 149 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
+      description="Ceny od: strona wizytówka od 1 900 zł, strona firmowa od 3 490 zł, opieka od 249 zł miesięcznie, naprawa strony od 290 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
       path={PATH}
       jsonLd={crumbSchema([{ name: 'Cennik', path: PATH }])}
     />
@@ -23,9 +24,16 @@ const PricingPage = () => (
       crumbs={[{ label: 'Cennik' }]}
       art="talk"
       title="Cennik stron internetowych, napraw i opieki"
-      lead="Wszystkie ceny są netto, doliczamy 23% VAT. Tam, gdzie zakres jest stały, podajemy stałą kwotę. Tam, gdzie zależy od strony, podajemy cenę „od” i dokładną kwotę przed startem prac."
+      lead="Przy każdej usłudze podajemy cenę „od”. Każdą stronę i naprawę wyceniamy indywidualnie: dokładną kwotę i termin dostajesz na piśmie w ciągu 24 godzin, zanim cokolwiek zaczniemy. Ceny netto, doliczamy 23% VAT."
       wide
-    />
+    >
+      <div className="actions">
+        <a href="/#contact" className="btn btn--primary">
+          Wycena indywidualna w 24 h
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      </div>
+    </PageHead>
 
     {sets.map((set) => (
       <section key={set.id} id={set.id} className="section section--s" aria-labelledby={`set-${set.id}`}>
@@ -44,7 +52,7 @@ const PricingPage = () => (
       </div>
     </section>
 
-    <CtaBand title="Nie wiesz, który pakiet wybrać?" text="Opisz w dwóch zdaniach, co masz i czego potrzebujesz. Dobierzemy zakres i podamy cenę w ciągu jednego dnia roboczego." />
+    <CtaBand title="Nie wiesz, który pakiet wybrać?" text="Opisz w dwóch zdaniach, co masz i czego potrzebujesz. Dobierzemy zakres i w ciągu 24 godzin podamy dokładną cenę." primary={{ href: '/#contact', label: 'Wycena indywidualna w 24 h' }} />
   </>
 );
 

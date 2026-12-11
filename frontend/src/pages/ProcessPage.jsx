@@ -84,7 +84,7 @@ const phases = [
     duration: 'Po starcie, dobrowolnie',
     yourPart: 'Wysyłasz zmiany, gdy coś się zmienia w firmie.',
     yourTime: 'Tyle, ile potrzebujesz',
-    desc: 'Przez 12 miesięcy poprawiamy błędy w działaniu strony w ramach gwarancji. Jeśli chcesz, żeby ktoś robił aktualizacje, kopie zapasowe i zmiany w treści, zostajesz w opiece od 149 zł netto miesięcznie.',
+    desc: 'Przez 12 miesięcy poprawiamy błędy w działaniu strony w ramach gwarancji. Jeśli chcesz, żeby ktoś robił aktualizacje, kopie zapasowe i zmiany w treści, zostajesz w opiece od 249 zł netto miesięcznie.',
     tasks: [
       'Gwarancja na działanie strony przez 12 miesięcy.',
       'Aktualizacje i kopie zapasowe.',
