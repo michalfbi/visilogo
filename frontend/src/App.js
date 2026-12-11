@@ -14,6 +14,7 @@ import PricingPage from './pages/PricingPage';
 import ProcessPage from './pages/ProcessPage';
 import WorksPage from './pages/WorksPage';
 import PrivacyPage from './pages/PrivacyPage';
+import TermsPage from './pages/TermsPage';
 import NotFound from './pages/NotFound';
 import Duel from './components/Duel';
 import SocialScanner from './components/SocialScanner';
@@ -24,6 +25,8 @@ import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import Checkout from './pages/Checkout';
 import VideoPage, { VIDEO_PATH } from './pages/VideoPage';
+import AuditPage, { AuditAutoPage, AuditDentalPage, AuditLocalPage } from './pages/AuditPage';
+import AuditReportPage from './pages/AuditReportPage';
 
 
 const pageTransition = {
@@ -88,12 +91,18 @@ const ROUTES = [
   ['/blog', Blog],
   ['/blog/:slug', BlogPost],
   ['/zamowienie/:planId', Checkout],
+  ['/audyt-strony', AuditPage],
+  ['/audyt-strony/gabinety-stomatologiczne', AuditDentalPage],
+  ['/audyt-strony/warsztaty-samochodowe', AuditAutoPage],
+  ['/audyt-strony/uslugi-lokalne', AuditLocalPage],
+  ['/raport-audytu', AuditReportPage],
   ['/pojedynek', Duel],
   ['/skaner', SocialScanner],
   ['/szpieg-reklam', AdsSpy],
   ['/generator-qr', QrGenerator],
   ['/baza-promptow', AIPromptLibrary],
   ['/polityka-prywatnosci', PrivacyPage],
+  ['/regulamin', TermsPage],
   ['*', NotFound],
 ];
 
