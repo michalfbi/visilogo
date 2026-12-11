@@ -21,7 +21,7 @@ export const PricingCard = ({ plan, headingLevel = 3 }) => {
 
       <div className="plan__price">
         <span className="figure">
-          {!plan.fixed && <small className="plan__from">od</small>}
+          <small className="plan__from">od</small>
           {plan.price}
           <small>{`${plan.unit || 'zł'} netto`}</small>
         </span>
@@ -59,10 +59,10 @@ export const PricingCard = ({ plan, headingLevel = 3 }) => {
           </button>
         )}
         <Link to={`/zamowienie/${plan.id}`} className={`btn btn--block${plan.highlight ? ' btn--primary' : ''}`}>
-          Zapytaj o ten pakiet
+          Wycena indywidualna w 24 h
           <ArrowRight size={18} aria-hidden="true" />
         </Link>
-        <span className="note plan__note">Bez zobowiązań, odpowiadamy w 1 dzień roboczy</span>
+        <span className="note plan__note">Bez zobowiązań. Dokładną cenę dostajesz przed startem.</span>
       </div>
     </article>
   );
@@ -106,7 +106,7 @@ export const JobLists = ({ only }) => (
                   {item.name}
                   <small>{item.desc}</small>
                 </dt>
-                <dd>{item.price}</dd>
+                <dd>{/^od\s/.test(item.price) ? item.price : `od ${item.price}`}</dd>
               </div>
             ))}
           </dl>
@@ -171,15 +171,15 @@ const Pricing = () => {
             <span className="alacarte__title">Pojedyncze naprawy i dodatki do strony</span>
             <span className="index__sign" aria-hidden="true" />
           </summary>
-          <p className="ink-2 alacarte__lead">{nb('Gdy nie potrzebujesz całego pakietu. Ceny netto, doliczamy 23% VAT.')}</p>
+          <p className="ink-2 alacarte__lead">{nb('Gdy nie potrzebujesz całego pakietu. Ceny „od”, netto, doliczamy 23% VAT. Dokładną kwotę podajemy w wycenie.')}</p>
           <JobLists />
         </details>
 
         <div className="close-row">
           <h3>Nie wiesz, który pakiet wybrać?</h3>
-          <p>{nb('Opisz w dwóch zdaniach, co masz i czego potrzebujesz. Dobierzemy zakres i podamy cenę.')}</p>
-          <a href="#contact" className="btn">
-            Zapytaj o wycenę
+          <p>{nb('Opisz w dwóch zdaniach, co masz i czego potrzebujesz. Dobierzemy zakres i w ciągu 24 godzin podamy dokładną cenę.')}</p>
+          <a href="#contact" className="btn btn--primary">
+            Wycena indywidualna w 24 h
           </a>
         </div>
       </div>

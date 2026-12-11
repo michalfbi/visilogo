@@ -42,8 +42,7 @@ export const serviceSchema = ({ name, description, path, plans, area = { '@type'
     '@type': 'Offer',
     name: plan.name,
     description: plan.desc,
-    priceCurrency: 'PLN',
-    price: net(plan.price),
+    priceSpecification: { '@type': 'PriceSpecification', minPrice: net(plan.price), priceCurrency: 'PLN' },
     url: `${SITE_URL}/zamowienie/${plan.id}`,
   })),
 });

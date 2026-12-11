@@ -78,7 +78,7 @@ export const sitePlans = [
     price: '3 490',
     fixed: true,
     highlight: true,
-    range: 'do 6 podstron, każda kolejna 250 zł',
+    range: 'do 6 podstron, każda kolejna od 250 zł',
     desc: 'Dla firm z kilkoma usługami, które chcą być znajdowane w Google.',
     meta: [
       ['Termin', '2–3 tygodnie'],
@@ -390,7 +390,7 @@ export const bundlePlans = [
     name: 'Wizytówka + opieka',
     price: '1 900',
     fixed: true,
-    unit: 'zł + 249 zł / mies.',
+    unit: 'zł + opieka od 249 zł / mies.',
     range: 'strona jednorazowo, opieka co miesiąc',
     desc: 'Prosta strona z ofertą i kontaktem, a potem ktoś, kto pilnuje, żeby działała.',
     meta: [
@@ -417,7 +417,7 @@ export const bundlePlans = [
     price: '3 490',
     fixed: true,
     highlight: true,
-    unit: 'zł + 249 zł / mies.',
+    unit: 'zł + opieka od 249 zł / mies.',
     range: 'strona jednorazowo, opieka co miesiąc',
     desc: 'Strona z podstronami usług pod Google i stała opieka po starcie.',
     meta: [
@@ -442,7 +442,7 @@ export const bundlePlans = [
     id: 'strona-rozbudowana-z-opieka',
     name: 'Rozbudowana + Opieka Plus',
     price: '6 900',
-    unit: 'zł + 390 zł / mies.',
+    unit: 'zł + opieka od 390 zł / mies.',
     range: 'zależnie od liczby podstron i integracji',
     desc: 'Dla firm z szeroką ofertą, które często zmieniają ceny, zdjęcia i aktualności.',
     meta: [
@@ -485,7 +485,7 @@ export const planSets = [
     id: 'strony',
     tab: 'Nowa strona',
     title: 'Pakiety stron internetowych',
-    description: 'Stała cena za jasno opisany zakres. Wybierz pakiet najbliższy Twojej sytuacji, szczegóły potwierdzimy w rozmowie.',
+    description: 'Przy każdym pakiecie podajemy cenę „od”. Dokładną kwotę za Twój zakres dostajesz w wycenie indywidualnej w ciągu 24 godzin.',
     plans: sitePlans,
     terms: [
       'Ceny netto, doliczamy 23% VAT',

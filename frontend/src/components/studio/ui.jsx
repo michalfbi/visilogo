@@ -44,7 +44,7 @@ export const PageHead = ({ crumbs, title, lead, aside, children, art, wide = fal
 export const CtaBand = ({
   title = 'Porozmawiajmy o Twojej stronie',
   text = 'Powiemy wprost, co warto zrobić i ile to kosztuje. Wycena i diagnoza są bezpłatne.',
-  primary = { href: '/#contact', label: 'Zamów bezpłatną wycenę' },
+  primary = { href: '/#contact', label: 'Wycena indywidualna w 24 h' },
   secondary = { href: PHONE_HREF, label: `Zadzwoń: ${PHONE_DISPLAY}` },
 }) => (
   <section className="section--ink cta-band" aria-labelledby="cta-title">

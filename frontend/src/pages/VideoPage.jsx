@@ -113,7 +113,7 @@ const Phone = ({ id, className = '', autoPlay = false }) => (
 );
 
 const UNSURE = 'Jeszcze nie wiem';
-const planLabel = (p) => `${p.name}: ${p.films} ${p.films < 5 ? 'filmy' : 'filmów'}, ${p.price} zł netto / mies.`;
+const planLabel = (p) => `${p.name}: ${p.films} ${p.films < 5 ? 'filmy' : 'filmów'}, od ${p.price} zł netto / mies.`;
 
 /*
  * Short inquiry form for this page (measurement spec, 7.12.2026): name, line of business,
@@ -527,7 +527,7 @@ const VideoPage = () => {
               {PLANS.map((p) => (
                 <div className={`fsm-plan fsm-rv${p.lead ? ' fsm-plan--lead' : ''}`} key={p.name}>
                   <h3>{p.name}</h3>
-                  <p className="fsm-price"><span>{p.price}</span><small>zł / mies. netto</small></p>
+                  <p className="fsm-price"><small>od</small> <span>{p.price}</span><small>zł / mies. netto</small></p>
                   <p className="fsm-plan__meta">{`${p.films} ${p.films < 5 ? 'filmy' : 'filmów'} w miesiącu`}</p>
                   <ul>
                     {p.items.map((it) => <li key={it}>{it}</li>)}

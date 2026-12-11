@@ -30,7 +30,7 @@ const Home = () => (
   <>
     <Seo
       title="Strony internetowe i naprawa stron dla firm z całej Polski | VisiLogo"
-      description="Strony internetowe dla firm z całej Polski od 1 900 zł netto, robione zdalnie. Naprawa stron od 290 zł, diagnoza bezpłatna. Stała cena, termin na piśmie, opieka po starcie."
+      description="Strony internetowe dla firm z całej Polski od 1 900 zł netto, robione zdalnie. Naprawa stron od 290 zł, diagnoza bezpłatna. Wycena indywidualna w 24 h, termin na piśmie, opieka po starcie."
       path="/"
       jsonLd={[businessSchema, faqSchema(homeFaqs), socialSchema]}
     />

@@ -14,7 +14,7 @@ import { nb } from '../lib/typo';
 // Niche landing page for car detailing studios and car workshops from all of Poland (plan "10 000 zł", 11.12.2026).
 export const DETAILING_PATH = '/strony-dla-detailingu-i-warsztatow';
 const DESCRIPTION =
-  'Strony internetowe dla studiów auto detailingu i warsztatów samochodowych z całej Polski: cennik usług, galeria przed i po, zapis na termin i opinie z Google. Strona z opieką od 1 900 zł + 249 zł miesięcznie.';
+  'Strony internetowe dla studiów auto detailingu i warsztatów samochodowych z całej Polski: cennik usług, galeria przed i po, zapis na termin i opinie z Google. Strona od 1 900 zł, opieka od 249 zł miesięcznie.';
 
 const included = [
   {
@@ -58,7 +58,7 @@ const detailingFaqs = [
   {
     question: 'Ile kosztuje strona dla studia detailingu albo warsztatu?',
     answer:
-      'Wizytówka z cennikiem, galerią i formularzem kosztuje 1 900 zł netto, strona z podstronami usług 3 490 zł netto. Opieka po starcie kosztuje 249 zł netto miesięcznie i obejmuje aktualizacje, kopie zapasowe, monitoring i 30 minut zmian w treści.',
+      'Wizytówka z cennikiem, galerią i formularzem kosztuje od 1 900 zł netto, strona z podstronami usług od 3 490 zł netto. Opieka po starcie kosztuje od 249 zł netto miesięcznie i obejmuje aktualizacje, kopie zapasowe, monitoring i 30 minut zmian w treści.',
   },
   {
     question: 'Nie mam dobrych zdjęć. Co wtedy?',
@@ -105,13 +105,13 @@ const DetailingPage = () => (
             1 900
             <small>zł netto</small>
           </span>
-          <span className="label">+ 249 zł netto miesięcznie za opiekę</span>
+          <span className="label">+ opieka od 249 zł netto miesięcznie</span>
         </div>
       }
     >
       <div className="actions">
         <a href="/#contact" className="btn btn--primary">
-          Zamów bezpłatną wycenę
+          Wycena indywidualna w 24 h
           <ArrowRight size={18} aria-hidden="true" />
         </a>
         <a href={PHONE_HREF} className="btn">

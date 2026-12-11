@@ -76,7 +76,7 @@ const Checkout = () => {
   };
 
   const busy = status === 'loading';
-  const priceLabel = `${plan.fixed ? '' : 'od '}${plan.price} ${plan.unit || 'zł'} netto`;
+  const priceLabel = `od ${plan.price} ${plan.unit || 'zł'} netto`;
 
   return (
     <>

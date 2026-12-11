@@ -46,7 +46,7 @@ const Hero = () => (
         </p>
         <div className="actions">
           <a href="#contact" className="btn btn--primary">
-            Zamów bezpłatną wycenę
+            Wycena indywidualna w 24 h
             <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <a href={PHONE_HREF} className="btn">

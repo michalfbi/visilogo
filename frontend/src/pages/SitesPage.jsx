@@ -18,7 +18,7 @@ const VARIANTS = {
     path: '/strony-internetowe',
     seoTitle: 'Strony internetowe dla firm z całej Polski – od 1 900 zł netto | VisiLogo',
     description:
-      'Tworzenie stron internetowych dla firm z całej Polski, zdalnie. Wizytówka 1 900 zł, strona firmowa 3 490 zł netto. Stała cena, termin na piśmie, jedna osoba do kontaktu.',
+      'Tworzenie stron internetowych dla firm z całej Polski, zdalnie. Wizytówka od 1 900 zł, strona firmowa od 3 490 zł netto. Wycena indywidualna w 24 h, termin na piśmie, jedna osoba do kontaktu.',
     crumb: 'Strony internetowe',
     title: 'Strony internetowe dla firm z całej Polski',
     lead: 'Budujemy strony, które klient rozumie w kilka sekund: co robisz, ile to kosztuje i jak się z Tobą skontaktować. Pracujemy zdalnie, więc nie ma znaczenia, w jakim mieście działasz. Stała cena i termin na piśmie przed startem.',
@@ -28,7 +28,7 @@ const VARIANTS = {
     path: '/strony-internetowe-kielce',
     seoTitle: 'Strony internetowe Kielce – od 1 900 zł netto | VisiLogo',
     description:
-      'Tworzenie stron internetowych w Kielcach i świętokrzyskim. Wizytówka 1 900 zł, strona firmowa 3 490 zł netto. Stała cena, termin na piśmie, spotkanie u Ciebie w firmie.',
+      'Tworzenie stron internetowych w Kielcach i świętokrzyskim. Wizytówka od 1 900 zł, strona firmowa od 3 490 zł netto. Wycena indywidualna w 24 h, termin na piśmie, spotkanie u Ciebie w firmie.',
     crumb: 'Strony internetowe Kielce',
     title: 'Strony internetowe dla firm z Kielc i świętokrzyskiego',
     lead: 'Budujemy strony, które lokalny klient rozumie w kilka sekund: co robisz, ile to kosztuje i jak się z Tobą skontaktować. Stała cena i termin na piśmie przed startem.',
@@ -105,7 +105,7 @@ const SitesPage = ({ variant = 'polska' }) => {
     >
       <div className="actions">
         <a href="/#contact" className="btn btn--primary">
-          Zamów bezpłatną wycenę
+          Wycena indywidualna w 24 h
           <ArrowRight size={18} aria-hidden="true" />
         </a>
         <a href={PHONE_HREF} className="btn">
