@@ -17,7 +17,7 @@ export const fallbackBlogPosts = [
 - Strona firmowa z kilkoma podstronami: zwykle 3 000–5 500 zł netto.
 - Rozbudowany serwis z rezerwacjami, blogiem albo sklepem: od około 6 000 zł netto w górę.
 
-W VisiLogo wizytówka kosztuje 1 900 zł netto, strona firmowa do 6 podstron 3 900 zł netto, a strona rozbudowana od 6 900 zł netto.
+W VisiLogo wizytówka kosztuje 1 900 zł netto, strona firmowa do 6 podstron 3 490 zł netto, a strona rozbudowana od 6 900 zł netto.
 
 ## Co jeszcze dochodzi do ceny
 
@@ -111,7 +111,7 @@ Pamięć podręczna sprawia, że serwer nie buduje strony od zera przy każdej w
 
 ## Ile kosztuje przyspieszenie
 
-W cennikach polskich firm przyspieszenie strony kosztuje najczęściej od około 400 do 700 zł netto. U nas przyspieszenie kosztuje 690 zł netto i obejmuje pomiar przed i po. Jeśli strona ma też inne usterki, taniej wychodzi pakiet Naprawa i przyspieszenie.`,
+W cennikach polskich firm przyspieszenie strony kosztuje najczęściej od około 400 do 700 zł netto. U nas przyspieszenie kosztuje 490 zł netto i obejmuje pomiar przed i po. Jeśli strona ma też inne usterki, taniej wychodzi pakiet Naprawa i przyspieszenie.`,
   },
   {
     _id: 'naprawa-czy-nowa-strona',

@@ -4,7 +4,7 @@ export const homeFaqs = [
   {
     question: 'Ile kosztuje strona internetowa dla małej firmy?',
     answer:
-      'Strona wizytówka kosztuje 1 900 zł netto, strona firmowa do 6 podstron 3 900 zł netto. Rozbudowane serwisy wyceniamy od 6 900 zł netto. Do tego dochodzą domena i hosting, zwykle 200–400 zł rocznie, które opłacasz bezpośrednio u dostawcy.',
+      'Strona wizytówka kosztuje 1 900 zł netto, strona firmowa do 6 podstron 3 490 zł netto. Rozbudowane serwisy wyceniamy od 6 900 zł netto. Do tego dochodzą domena i hosting, zwykle 200–400 zł rocznie, które opłacasz bezpośrednio u dostawcy.',
   },
   {
     question: 'Ile trwa zrobienie strony?',

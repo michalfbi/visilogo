@@ -25,6 +25,7 @@ import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import Checkout from './pages/Checkout';
 import VideoPage, { VIDEO_PATH } from './pages/VideoPage';
+import DetailingPage, { DETAILING_PATH } from './pages/DetailingPage';
 import AuditPage, { AuditAutoPage, AuditDentalPage, AuditLocalPage } from './pages/AuditPage';
 import AuditReportPage from './pages/AuditReportPage';
 
@@ -85,6 +86,7 @@ const ROUTES = [
   ['/', Home],
   ['/strony-internetowe', SitesPage],
   ['/strony-internetowe-kielce', SitesKielce],
+  [DETAILING_PATH, DetailingPage],
   ['/naprawa-stron-internetowych', RepairPage],
   ['/opieka-nad-strona', CarePage],
   ['/cennik', PricingPage],

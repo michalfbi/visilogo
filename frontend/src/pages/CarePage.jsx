@@ -12,7 +12,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 
 const PATH = '/opieka-nad-strona';
 const DESCRIPTION =
-  'Opieka nad stroną internetową od 149 zł netto miesięcznie: aktualizacje, kopie zapasowe, monitoring i zmiany w treści. Także dla stron, których nie robiliśmy.';
+  'Opieka nad stroną internetową od 249 zł netto miesięcznie: aktualizacje, kopie zapasowe, monitoring i zmiany w treści. Także dla stron, których nie robiliśmy.';
 
 const problems = [
   'Nieaktualny system i wtyczki ułatwiają włamanie na stronę.',
@@ -33,7 +33,7 @@ const solutions = [
 const CarePage = () => (
   <>
     <Seo
-      title="Opieka nad stroną internetową – od 149 zł miesięcznie | VisiLogo"
+      title="Opieka nad stroną internetową – od 249 zł miesięcznie | VisiLogo"
       description={DESCRIPTION}
       path={PATH}
       jsonLd={[
@@ -53,7 +53,7 @@ const CarePage = () => (
         <div className="price-tag">
           <span className="label">Abonament od</span>
           <span className="figure">
-            149
+            249
             <small>zł netto / mies.</small>
           </span>
           <span className="label">Także dla stron, których nie robiliśmy</span>

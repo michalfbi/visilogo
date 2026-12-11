@@ -38,7 +38,7 @@ export const services = [
     description:
       'Aktualizacje, kopie zapasowe, monitoring i drobne zmiany w treści. Ktoś pilnuje strony, żebyś o awarii nie dowiadywał się od klienta.',
     gain: 'Stała miesięczna kwota zamiast nagłego rachunku za awarię.',
-    price: 'od 149 zł netto miesięcznie',
+    price: 'od 249 zł netto miesięcznie',
     href: '/opieka-nad-strona',
     cta: 'Pakiety opieki',
   },
@@ -75,7 +75,7 @@ export const sitePlans = [
   {
     id: 'strona-firmowa',
     name: 'Strona firmowa',
-    price: '3 900',
+    price: '3 490',
     fixed: true,
     highlight: true,
     range: 'do 6 podstron, każda kolejna 250 zł',
@@ -156,7 +156,7 @@ export const repairPlans = [
   {
     id: 'naprawa-i-przyspieszenie',
     name: 'Naprawa i przyspieszenie',
-    price: '1 190',
+    price: '890',
     fixed: true,
     highlight: true,
     range: 'dla stron do 10 podstron',
@@ -211,7 +211,7 @@ export const carePlans = [
   {
     id: 'opieka',
     name: 'Opieka',
-    price: '149',
+    price: '249',
     fixed: true,
     unit: 'zł / mies.',
     desc: 'Strona jest aktualna, ma kopie zapasowe i ktoś reaguje, gdy przestanie działać.',
@@ -236,7 +236,7 @@ export const carePlans = [
   {
     id: 'opieka-plus',
     name: 'Opieka Plus',
-    price: '290',
+    price: '390',
     fixed: true,
     highlight: true,
     unit: 'zł / mies.',
@@ -382,6 +382,104 @@ export const socialSet = {
   ],
 };
 
+// Main offer from 11.12.2026: a new site together with monthly care (Michał approved "strona + opieka" from 249 zł).
+// Each bundle is the site plan's one-off price plus the care plan's monthly price, nothing hidden.
+export const bundlePlans = [
+  {
+    id: 'wizytowka-z-opieka',
+    name: 'Wizytówka + opieka',
+    price: '1 900',
+    fixed: true,
+    unit: 'zł + 249 zł / mies.',
+    range: 'strona jednorazowo, opieka co miesiąc',
+    desc: 'Prosta strona z ofertą i kontaktem, a potem ktoś, kto pilnuje, żeby działała.',
+    meta: [
+      ['Termin', '7–10 dni roboczych'],
+      ['Opieka', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Wszystko z pakietu Wizytówka',
+      'Aktualizacje i kopia zapasowa co tydzień',
+      'Monitoring działania strony',
+      '30 minut zmian w treści miesięcznie',
+      'Reakcja na awarię w 1 dzień roboczy',
+      'Pilnowanie certyfikatu SSL i domeny',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Zakres, cena i termin na piśmie' },
+      { title: 'Budowa', desc: 'Strona na adresie testowym' },
+      { title: 'Opieka', desc: 'Co miesiąc, bez Twojej głowy' },
+    ],
+  },
+  {
+    id: 'strona-firmowa-z-opieka',
+    name: 'Strona firmowa + opieka',
+    price: '3 490',
+    fixed: true,
+    highlight: true,
+    unit: 'zł + 249 zł / mies.',
+    range: 'strona jednorazowo, opieka co miesiąc',
+    desc: 'Strona z podstronami usług pod Google i stała opieka po starcie.',
+    meta: [
+      ['Termin', '2–3 tygodnie'],
+      ['Opieka', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Wszystko z pakietu Strona firmowa',
+      'Aktualizacje i kopia zapasowa co tydzień',
+      'Monitoring działania strony',
+      '30 minut zmian w treści miesięcznie',
+      'Reakcja na awarię w 1 dzień roboczy',
+      'Pilnowanie certyfikatu SSL i domeny',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Zakres, cena i termin na piśmie' },
+      { title: 'Budowa', desc: 'Projekt, strona i poprawki' },
+      { title: 'Opieka', desc: 'Co miesiąc, bez Twojej głowy' },
+    ],
+  },
+  {
+    id: 'strona-rozbudowana-z-opieka',
+    name: 'Rozbudowana + Opieka Plus',
+    price: '6 900',
+    unit: 'zł + 390 zł / mies.',
+    range: 'zależnie od liczby podstron i integracji',
+    desc: 'Dla firm z szeroką ofertą, które często zmieniają ceny, zdjęcia i aktualności.',
+    meta: [
+      ['Termin', '4–6 tygodni'],
+      ['Opieka', 'od 3 miesięcy'],
+    ],
+    features: [
+      'Wszystko z pakietu Strona rozbudowana',
+      '2 godziny zmian w treści miesięcznie',
+      'Kopia zapasowa codziennie',
+      'Raport miesięczny: odwiedziny i zapytania',
+      'Test szybkości co kwartał z poprawkami',
+      'Reakcja na awarię tego samego dnia roboczego',
+    ],
+    steps: [
+      { title: 'Rozmowa', desc: 'Zakres, cena i termin na piśmie' },
+      { title: 'Budowa', desc: 'Projekt, strona i poprawki' },
+      { title: 'Opieka Plus', desc: 'Zmiany, raport, aktualizacje' },
+    ],
+  },
+];
+
+export const bundleSet = {
+  id: 'strona-z-opieka',
+  tab: 'Strona + opieka',
+  title: 'Strona + opieka: najprostszy sposób na stronę, która działa',
+  description: 'Budujemy stronę, a po starcie dbamy o nią co miesiąc: aktualizacje, kopie zapasowe, monitoring i zmiany w treści. Jedna osoba do kontaktu od wyceny przez lata.',
+  plans: bundlePlans,
+  terms: [
+    'Ceny netto, doliczamy 23% VAT',
+    'Opieka od 3 miesięcy, potem miesięczne wypowiedzenie',
+    'Strona należy do Ciebie, także gdy zrezygnujesz z opieki',
+    '12 miesięcy gwarancji na działanie strony',
+  ],
+  more: { href: '/opieka-nad-strona', label: 'Co obejmuje opieka' },
+};
+
 export const planSets = [
   {
     id: 'strony',
@@ -427,15 +525,15 @@ export const planSets = [
   },
 ];
 
-export const allPlans = [...sitePlans, ...repairPlans, ...carePlans, ...socialPlans];
+export const allPlans = [...sitePlans, ...repairPlans, ...carePlans, ...socialPlans, ...bundlePlans];
 
 // Single jobs that do not need a package.
 export const singleJobs = [
   {
     category: 'Pojedyncze naprawy',
     items: [
-      { name: 'Usunięcie wirusa i zabezpieczenie strony', price: 'od 690 zł', desc: 'Czyszczenie plików i bazy, zmiana haseł, zabezpieczenia.' },
-      { name: 'Przyspieszenie strony', price: '690 zł', desc: 'Obrazy, skrypty, pamięć podręczna, pomiar przed i po.' },
+      { name: 'Usunięcie wirusa i zabezpieczenie strony', price: 'od 590 zł', desc: 'Czyszczenie plików i bazy, zmiana haseł, zabezpieczenia.' },
+      { name: 'Przyspieszenie strony', price: '490 zł', desc: 'Obrazy, skrypty, pamięć podręczna, pomiar przed i po.' },
       { name: 'Dostosowanie strony do telefonów', price: 'od 490 zł', desc: 'Układ, czcionki i przyciski na małym ekranie.' },
       { name: 'Przeniesienie strony na inny hosting', price: '390 zł', desc: 'Pliki, baza, domena i poczta bez przerwy w działaniu.' },
       { name: 'Certyfikat SSL i komunikat „Niezabezpieczona”', price: '190 zł', desc: 'Instalacja certyfikatu i poprawa adresów na stronie.' },

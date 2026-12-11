@@ -2,9 +2,9 @@ import React from 'react';
 import Seo from '../components/Seo';
 import { JobLists, PlanSet } from '../components/Pricing';
 import { CtaBand, Head, PageHead } from '../components/studio/ui';
-import { planSets, socialSet } from '../data/offer';
+import { bundleSet, planSets, socialSet } from '../data/offer';
 
-const sets = [...planSets, socialSet];
+const sets = [bundleSet, ...planSets, socialSet];
 import { crumbSchema } from '../lib/schema';
 import { nb } from '../lib/typo';
 
@@ -14,7 +14,7 @@ const PricingPage = () => (
   <>
     <Seo
       title="Cennik: strony internetowe, naprawa stron i opieka | VisiLogo"
-      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 900 zł, naprawa strony od 290 zł, opieka od 149 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
+      description="Ceny netto podane wprost: strona wizytówka 1 900 zł, strona firmowa 3 490 zł, strona z opieką od 249 zł miesięcznie, naprawa strony od 290 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
       path={PATH}
       jsonLd={crumbSchema([{ name: 'Cennik', path: PATH }])}
     />
