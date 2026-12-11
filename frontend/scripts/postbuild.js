@@ -10,7 +10,9 @@ const path = require('path');
 
 const BUILD = path.join(__dirname, '..', 'build');
 const SITE = 'https://visilogo.com';
-const SKIP_IN_SITEMAP = [/^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/];
+// Search Console ownership files (google<token>.html) are not pages: no title check, not in the sitemap.
+const VERIFICATION = /^\/google[0-9a-f]+$/;
+const SKIP_IN_SITEMAP = [VERIFICATION, /^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/];
 
 const pages = [];
 
@@ -44,7 +46,7 @@ collect(BUILD);
 
 let failed = false;
 for (const { route, file } of pages) {
-  if (route === '/200') continue;
+  if (route === '/200' || VERIFICATION.test(route)) continue;
   const html = fs.readFileSync(file, 'utf8');
   const titles = (html.match(/<title[\s>]/g) || []).length;
   const canonicals = (html.match(/rel="canonical"/g) || []).length;
