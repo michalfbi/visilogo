@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Star } from 'lucide-react';
+import { ArrowUpRight, MapPin, Phone, Star } from 'lucide-react';
 import { nb } from '../lib/typo';
 import { GOOGLE_PROFILE_URL, GOOGLE_RATING, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import HeroShowcase from './HeroShowcase';
@@ -36,6 +36,10 @@ const Hero = () => (
     <div className="hero__panel">
       <HeroArt />
       <div className="container hero__inner">
+        <p className="hero__place">
+          <MapPin size={16} aria-hidden="true" />
+          Cała Polska, pracujemy zdalnie
+        </p>
         <h1 id="hero-title">{nb('Strony internetowe i naprawa stron dla firm z całej Polski')}</h1>
         <p className="hero__lead">
           {nb('Budujemy nowe strony firmowe od 1 900 zł netto i naprawiamy te, które działają wolno, źle wyglądają na telefonie albo nie przynoszą zapytań. Cenę i termin znasz przed startem.')}
@@ -43,6 +47,7 @@ const Hero = () => (
         <div className="actions">
           <a href="#contact" className="btn btn--primary">
             Wycena indywidualna w 24 h
+            <ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <a href={PHONE_HREF} className="btn">
             <Phone size={18} aria-hidden="true" />

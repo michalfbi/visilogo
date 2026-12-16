@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { fetchBlogPosts } from '../lib/blogApi';
 import { fallbackBlogPosts } from '../data/blogPosts';
@@ -63,6 +64,7 @@ const Blog = () => {
                       <h2>{nb(post.title)}</h2>
                       <p>{nb(post.excerpt)}</p>
                     </span>
+                    <ArrowUpRight className="post__arrow" size={22} aria-hidden="true" />
                   </Link>
                 </li>
               ))}

@@ -35,9 +35,9 @@ const FILMS = [
 ];
 
 const WHY = [
-  { title: 'Krótko i do rzeczy', text: 'Jedna myśl na film. Od pierwszej sekundy widać, o czym jest i dlaczego warto obejrzeć do końca.' },
-  { title: 'Jeden film w czterech serwisach', text: 'Ten sam film planujemy na TikToku, Instagramie, Facebooku i YouTube Shorts, o tej samej godzinie.' },
-  { title: 'Nie montujesz sam', text: 'Nie uczysz się programów ani trendów. Dostajesz plan do akceptacji, a potem gotowe publikacje.' },
+  { n: '17–25 s', title: 'Krótko i do rzeczy', text: 'Jedna myśl na film. Od pierwszej sekundy widać, o czym jest i dlaczego warto obejrzeć do końca.' },
+  { n: '4 w 1', title: 'Jeden film, cztery miejsca', text: 'Ten sam film planujemy na TikToku, Instagramie, Facebooku i YouTube Shorts, o tej samej godzinie.' },
+  { n: '0 h', title: 'Twojego montażu', text: 'Nie uczysz się programów ani trendów. Dostajesz plan do akceptacji, a potem gotowe publikacje.' },
 ];
 
 const STEPS = [
@@ -79,6 +79,7 @@ const CLIENT_COLS = [
   [['lr-post-2-jak-to-dziala', 'Post: cztery kroki do naładowanego roweru'], ['lr-slajd-3', 'Slajd karuzeli: zapytaj obsługę o ładowanie'], ['lr-post-5-bez-aplikacji', 'Post: bez aplikacji, bez konta']],
 ];
 
+const MARQUEE = ['TikTok', 'Instagram Reels', 'Facebook', 'YouTube Shorts', 'Lektor', 'Napisy', '60 kl./s', 'Montaż'];
 const SUBS = ['Wpisz', 'site:', 'i adres', 'to, co', 'Google wie', 'Popraw', 'tytuł', 'VisiLogo'];
 const WAVE = Array.from({ length: 150 }, (_, i) => 2 + Math.abs(Math.sin(i * 0.7) * Math.cos(i * 0.13)) * 16);
 
@@ -235,6 +236,18 @@ const VideoPage = () => {
     el.classList.add('fsm--js');
     requestAnimationFrame(() => el.classList.add('fsm--in'));
 
+    const reveal = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-in');
+          reveal.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12 },
+    );
+    el.querySelectorAll('.fsm-rv').forEach((n) => reveal.observe(n));
+    cleanups.push(() => reveal.disconnect());
+
     const feedVideos = feed.current ? [...feed.current.querySelectorAll('video')] : [];
     const player = new IntersectionObserver(
       (entries) => entries.forEach((e) => {
@@ -327,15 +340,22 @@ const VideoPage = () => {
       <main>
         <section className="fsm-band fsm-hero">
           <div className="fsm-wrap">
-            <h1>Robimy za Ciebie krótkie filmy na social media</h1>
+            <span className="fsm-rec"><i />Produkcja krótkich filmów dla firm</span>
+            <h1>
+              Twoja firma w rolkach. <em>Bez Twojego czasu.</em>
+            </h1>
             <p className="fsm-lead">
-              Wymyślamy temat, montujemy pionowe filmy z lektorem i napisami, a potem publikujemy je na TikToku, Instagramie, Facebooku i YouTube Shorts. Ty akceptujesz plan.
+              Wymyślamy, montujemy i publikujemy krótkie pionowe filmy na TikToka, Instagram, Facebooka i YouTube Shorts. Ty akceptujesz plan, resztą zajmujemy się my.
             </p>
             <div className="fsm-cta">
               <a className="fsm-btn fsm-btn--or" href="#pakiety">Zobacz pakiety</a>
               <a className="fsm-btn" href="#przyklady">Obejrzyj przykłady</a>
             </div>
             <div className="fsm-stage" aria-hidden="true">
+              <span className="fsm-chip fsm-c1"><b />TikTok</span>
+              <span className="fsm-chip fsm-c2"><b />Instagram Reels</span>
+              <span className="fsm-chip fsm-c3"><b />YouTube Shorts</span>
+              <span className="fsm-chip fsm-c4"><b />Facebook</span>
               <Phone id="f-porzucona" className="fsm-p1" autoPlay />
               <Phone id="f-site" className="fsm-p2" autoPlay />
               <Phone id="f-qr" className="fsm-p3" autoPlay />
@@ -343,15 +363,22 @@ const VideoPage = () => {
           </div>
         </section>
 
+        <div className="fsm-marq" aria-hidden="true">
+          <div>
+            {[...MARQUEE, ...MARQUEE].map((w, i) => <span key={`${w}-${i}`}>{w}</span>)}
+          </div>
+        </div>
+
         <section className="fsm-band">
           <div className="fsm-wrap">
-            <h2 className="fsm-rv">Jeśli pierwsza sekunda nie zatrzyma widza, przewija dalej</h2>
+            <h2 className="fsm-rv">Klienci przewijają. Zatrzymuje ich pierwsza sekunda.</h2>
             <p className="fsm-lead fsm-rv fsm-gap">
               Krótkie filmy to dziś najtańszy sposób, żeby lokalna firma pokazała się ludziom, którzy jeszcze jej nie znają. Kłopot w tym, że regularne nagrywanie, montaż i publikowanie zabierają kilka godzin w tygodniu.
             </p>
             <div className="fsm-why">
               {WHY.map((c) => (
                 <div className="fsm-card fsm-rv" key={c.title}>
+                  <span className="fsm-n">{c.n}</span>
                   <h3>{c.title}</h3>
                   <p>{c.text}</p>
                 </div>
@@ -481,6 +508,7 @@ const VideoPage = () => {
             <div className="fsm-inside">
               {INSIDE.map((c) => (
                 <div key={c.title}>
+                  <i>{c.k}</i>
                   <b>{c.title}</b>
                   <p>{c.text}</p>
                 </div>

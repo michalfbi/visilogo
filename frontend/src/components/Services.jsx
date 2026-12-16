@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { services } from '../data/offer';
 import { nb } from '../lib/typo';
@@ -10,8 +11,8 @@ const Services = () => (
   <section id="services" className="section" aria-labelledby="services-title">
     <div className="container services">
       <div className="services__head">
-        <h2 id="services-title">{nb('Budujemy nowe strony i naprawiamy stare')}</h2>
-        <p className="lead">{nb('Zajmujemy się tylko stronami internetowymi małych i średnich firm z całej Polski. Po starcie możemy też pilnować strony w ramach opieki.')}</p>
+        <h2 id="services-title">{nb('Robimy strony. Nowe i te do naprawy.')}</h2>
+        <p className="lead">{nb('Nie zajmujemy się wszystkim naraz. Budujemy strony internetowe dla małych i średnich firm z całej Polski, naprawiamy te, które zawodzą, i pilnujemy ich po starcie.')}</p>
         <Link to="/cennik" className="link">
           Pełny cennik
         </Link>
@@ -28,6 +29,7 @@ const Services = () => (
               <span>{service.price}</span>
               <Link to={service.href} className="link service__more">
                 {service.cta}
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </p>
           </li>
