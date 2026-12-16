@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import Seo from '../components/Seo';
 import { JobLists, PlanSet } from '../components/Pricing';
 import { CtaBand, Head, PageHead } from '../components/studio/ui';
@@ -30,7 +29,6 @@ const PricingPage = () => (
       <div className="actions">
         <a href="/#contact" className="btn btn--primary">
           Wycena indywidualna w 24 h
-          <ArrowRight size={18} aria-hidden="true" />
         </a>
       </div>
     </PageHead>

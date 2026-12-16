@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Check, Loader2 } from 'lucide-react';
+import { Check, Loader2 } from 'lucide-react';
 import { HONEYPOT_NAME } from '../lib/spamGuard';
 import { attributionFields } from '../lib/attribution';
 import { trackTool } from '../lib/tracking';
@@ -176,7 +176,6 @@ const AuditForm = ({ industry = '', idPrefix = 'audit' }) => {
         ) : (
           <>
             Wyślij mi raport
-            <ArrowRight size={18} aria-hidden="true" />
           </>
         )}
       </button>

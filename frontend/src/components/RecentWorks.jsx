@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { works } from '../data/works';
 import { nb } from '../lib/typo';
@@ -25,7 +24,6 @@ const RecentWorks = () => (
                 <strong>{work.name}</strong>
                 <span className="recent__more">
                   Zobacz realizację
-                  <ArrowRight size={16} aria-hidden="true" />
                 </span>
               </span>
             </Link>
@@ -36,7 +34,6 @@ const RecentWorks = () => (
       <div className="section-foot">
         <Link to="/realizacje" className="btn">
           Wszystkie realizacje
-          <ArrowRight size={18} aria-hidden="true" />
         </Link>
       </div>
     </div>

@@ -19,6 +19,7 @@ import './styles/consent.css';
 import './styles/teaser.css';
 import './styles/vpromo.css';
 import './styles/audyt.css';
+import './styles/czysto.css';
 import App from './App';
 import { initAttribution } from './lib/attribution';
 import { initTracking } from './lib/tracking';

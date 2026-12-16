@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { planSets, singleJobs } from '../data/offer';
 import { nb } from '../lib/typo';
@@ -60,7 +60,6 @@ export const PricingCard = ({ plan, headingLevel = 3 }) => {
         )}
         <Link to={`/zamowienie/${plan.id}`} className={`btn btn--block${plan.highlight ? ' btn--primary' : ''}`}>
           Wycena indywidualna w 24 h
-          <ArrowRight size={18} aria-hidden="true" />
         </Link>
         <span className="note plan__note">Bez zobowiązań. Dokładną cenę dostajesz przed startem.</span>
       </div>

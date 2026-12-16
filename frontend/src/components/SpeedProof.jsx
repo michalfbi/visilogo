@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { nb } from '../lib/typo';
 import { PAGESPEED } from '../lib/site';
@@ -20,7 +19,6 @@ const SpeedProof = ({
         <div className="actions">
           <Link to="/pojedynek" className="btn btn--primary">
             Sprawdź swoją stronę
-            <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <Link to="/#contact" className="btn">
             Zamów bezpłatną diagnozę

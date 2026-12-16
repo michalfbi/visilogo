@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import Seo from '../components/Seo';
 import FAQ from '../components/FAQ';
 import SpeedProof from '../components/SpeedProof';
@@ -76,7 +76,6 @@ const RepairPage = () => (
       <div className="actions">
         <a href="/#contact" className="btn btn--primary">
           Zamów bezpłatną diagnozę
-          <ArrowRight size={18} aria-hidden="true" />
         </a>
         <a href={PHONE_HREF} className="btn">
           <Phone size={18} aria-hidden="true" />

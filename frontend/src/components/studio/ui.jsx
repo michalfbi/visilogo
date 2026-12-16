@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { nb } from '../../lib/typo';
 import { PHONE_DISPLAY, PHONE_HREF } from '../../lib/site';
@@ -54,7 +53,6 @@ export const CtaBand = ({
       <div className="actions">
         <a href={primary.href} className="btn btn--primary">
           {primary.label}
-          <ArrowRight size={18} aria-hidden="true" />
         </a>
         {secondary && (
           <a href={secondary.href} className="btn btn--on-ink">

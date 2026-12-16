@@ -1,0 +1,105 @@
+/*
+ * "Czysto" pass, 16.12.2026. Loaded after every other style.
+ * Michał sent a reel listing 20 signs that a site was made by AI. This file removes the
+ * ones visilogo.com still had: dotted grounds, glows behind sections, dots between words,
+ * pulsing dots, coloured left borders and a grid of identical icon cards.
+ * Brand stays as it was: ink #16181b, orange #f9770c, paper #f2f3f0, the same fonts,
+ * the hard ink shadows on pricing cards and the drawings.
+ */
+
+/* ---------- plain grounds: no dot grid, no glow ---------- */
+
+.hero__panel,
+#branze,
+#contact,
+.section--band,
+.section--band:has(.steps),
+.proof {
+  background-image: none;
+}
+.hero__panel::before { display: none; }
+.portrait::before { display: none; }
+.vpromo::before { display: none; }
+
+/* ---------- hero: facts in a row, no dots between them ---------- */
+
+.hero__trust { column-gap: var(--space-xl); }
+.hero__trust li + li::before { display: none; }
+
+/* ---------- contact: no pulsing dot on the phone card ---------- */
+
+.contact__phone::before,
+.contact__phone::after { display: none; }
+
+/* ---------- founder quote and notes: no coloured left edge ---------- */
+
+.founder__quote {
+  padding-left: 0;
+  border-left: 0;
+}
+.note-card,
+.prompt__text {
+  border-left: 0;
+  border: var(--rule-hair, 1px) solid var(--color-rule);
+}
+.phase__out,
+.receipt__hint {
+  padding-left: 0;
+  border-left: 0;
+}
+.alert,
+.alert--warn { border-left-width: 1px; }
+
+/* ---------- industries and "what you get": a list with rules, not a wall of cards ---------- */
+
+.local-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--space-xl);
+  row-gap: var(--space-xl);
+}
+.local-card,
+.local-card:nth-child(4n + 1),
+.local-card:nth-child(4n),
+.local-card:last-child:nth-child(odd),
+.section--band .local-card:nth-child(4n + 1),
+.section--band .local-card:nth-child(4n) {
+  grid-column: auto;
+  padding: var(--space-md) 0 0;
+  border: 0;
+  border-top: 2px solid var(--color-ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.local-card:hover,
+.local-card:nth-child(4n + 1):hover,
+.local-card:nth-child(4n):hover {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.local-card__icon,
+.local-card:nth-child(even) .local-card__icon,
+.local-card:nth-child(3n + 1) .local-card__icon,
+.local-card:hover .local-card__icon,
+.local-card:nth-child(even):hover .local-card__icon {
+  justify-self: start;
+  width: auto;
+  height: auto;
+  margin-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--color-ink);
+  box-shadow: none;
+  transform: none;
+}
+.local-card h3 { font-size: 1.375rem; }
+
+@media (max-width: 60rem) {
+  .local-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 40rem) {
+  .local-grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-lg); }
+  .local-card { padding: var(--space-sm) 0 0; }
+}

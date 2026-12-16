@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Facebook } from 'lucide-react';
+import { Facebook } from 'lucide-react';
 import { nb } from '../lib/typo';
 import { FACEBOOK_URL } from '../lib/site';
 import { latestPost } from '../data/facebook';
@@ -143,7 +143,6 @@ const FacebookFeed = () => {
                   }}
                 >
                   Pokaż najnowsze posty
-                  <ArrowUpRight size={18} aria-hidden="true" />
                 </button>
                 <p className="note">
                   {nb('Po kliknięciu wczytamy posty prosto z Facebooka, który może zapisać swoje pliki cookies. ')}
