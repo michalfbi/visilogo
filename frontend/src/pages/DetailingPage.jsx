@@ -1,5 +1,5 @@
 import React from 'react';
-import { Camera, CalendarCheck, MapPin, Phone, Smartphone, Star, Tag } from 'lucide-react';
+import { ArrowRight, Camera, CalendarCheck, MapPin, Phone, Smartphone, Star, Tag } from 'lucide-react';
 import Seo from '../components/Seo';
 import FAQ from '../components/FAQ';
 import { PlanSet } from '../components/Pricing';
@@ -35,7 +35,7 @@ const included = [
   {
     icon: Star,
     title: 'Opinie z Google na widoku',
-    text: 'Ocena i opinie klientów z Google przy nagłówku. Kto szuka warsztatu pierwszy raz, od razu widzi, że inni już Ci zaufali.',
+    text: 'Ocena i prawdziwe opinie klientów przy nagłówku. Kto szuka warsztatu pierwszy raz, od razu widzi, że inni już Ci zaufali.',
   },
   {
     icon: MapPin,
@@ -112,6 +112,7 @@ const DetailingPage = () => (
       <div className="actions">
         <a href="/#contact" className="btn btn--primary">
           Wycena indywidualna w 24 h
+          <ArrowRight size={18} aria-hidden="true" />
         </a>
         <a href={PHONE_HREF} className="btn">
           <Phone size={18} aria-hidden="true" />

@@ -1,4 +1,5 @@
 import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export const TOOLS = [
@@ -23,6 +24,7 @@ const ToolsStrip = ({ current }) => (
             <Link to={tool.href}>
               <strong>
                 {tool.title}
+                <ArrowUpRight size={16} aria-hidden="true" />
               </strong>
               <span>{tool.desc}</span>
             </Link>

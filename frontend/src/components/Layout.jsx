@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import VideoTeaser from './VideoTeaser';
 import { nb } from '../lib/typo';
@@ -178,12 +178,14 @@ const Layout = ({ children }) => {
                 <li key={link.to}>
                   <Link to={link.to} onClick={() => setIsMobileMenuOpen(false)}>
                     {link.name}
+                    <ArrowUpRight size={18} aria-hidden="true" />
                   </Link>
                 </li>
               ))}
               <li>
                 <Link to="/blog" onClick={() => setIsMobileMenuOpen(false)}>
                   Poradnik
+                  <ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
               </li>
             </ul>
