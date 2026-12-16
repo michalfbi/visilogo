@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, Check, Download, Minus, X } from 'lucide-react';
+import { Check, Download, Minus, X } from 'lucide-react';
 import Seo from '../components/Seo';
 import { Crumbs } from '../components/studio/ui';
 import { AUDIT_PATH, REPORT_PATH } from '../data/audit';
@@ -119,7 +119,6 @@ const AuditReportPage = () => {
         <div className="actions">
           <Link to={AUDIT_PATH} className="btn btn--primary">
             Zamów nowy audyt
-            <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <a href={PHONE_HREF} className="btn">{`Zadzwoń: ${PHONE_DISPLAY}`}</a>
         </div>
@@ -152,7 +151,6 @@ const AuditReportPage = () => {
               <div className="actions audit-report__actions">
                 <a href={bookingLink} className="btn btn--primary">
                   Omów raport na bezpłatnej rozmowie
-                  <ArrowRight size={18} aria-hidden="true" />
                 </a>
                 <button type="button" className="btn" onClick={() => window.print()}>
                   <Download size={18} aria-hidden="true" />
@@ -204,7 +202,6 @@ const AuditReportPage = () => {
             <div className="actions">
               <a href={bookingLink} className="btn btn--primary">
                 Umów bezpłatną konsultację
-                <ArrowRight size={18} aria-hidden="true" />
               </a>
               <Link to={r.plan.href} className="btn btn--on-ink">
                 Zobacz pakiet
@@ -328,7 +325,6 @@ const AuditReportPage = () => {
           <div className="actions">
             <a href={bookingLink} className="btn btn--primary">
               Wybierz termin
-              <ArrowRight size={18} aria-hidden="true" />
             </a>
             <a href={PHONE_HREF} className="btn btn--on-ink">{`Zadzwoń: ${PHONE_DISPLAY}`}</a>
           </div>

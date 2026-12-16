@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { homeProcess } from '../data/offer';
 import { nb } from '../lib/typo';
 import Art from './Art';
@@ -28,7 +27,6 @@ const Process = () => (
       <div className="section-foot">
         <Link to="/proces" className="btn">
           Zobacz cały proces
-          <ArrowRight size={18} aria-hidden="true" />
         </Link>
         <span className="label">Wizytówka: 7–10 dni roboczych. Strona firmowa: 2–3 tygodnie.</span>
       </div>

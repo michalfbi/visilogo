@@ -4,11 +4,10 @@ import { VIDEO_PATH } from '../pages/VideoPage';
 
 /*
  * Home page band that invites to /filmy-na-social-media, drawn in that page's own look
- * (night ground, orange glow, Geist, phones playing our videos). Asked for by Michał, 7.12.2026.
+ * (night ground, Geist, phones playing our videos). Asked for by Michał, 7.12.2026.
  * Videos only load and play while the band is on screen; posters carry the prerendered HTML.
  */
 const PHONES = ['f-porzucona', 'f-site', 'f-qr'];
-const PLATFORMS = ['TikTok', 'Instagram Reels', 'Facebook', 'YouTube Shorts'];
 
 const VideoPromo = () => {
   const band = useRef(null);
@@ -32,16 +31,12 @@ const VideoPromo = () => {
     <section className="vpromo" ref={band} aria-labelledby="vpromo-title">
       <div className="vpromo__inner">
         <div className="vpromo__copy">
-          <span className="vpromo__rec"><i />Nowa usługa</span>
           <h2 id="vpromo-title">
-            Filmy na social media. <em>Robimy je za Ciebie.</em>
+            Robimy dla firm krótkie filmy na social media
           </h2>
           <p className="vpromo__lead">
             Krótkie pionowe filmy na TikToka, Instagram, Facebooka i YouTube Shorts. Wymyślamy temat, montujemy z lektorem i napisami, publikujemy w czterech miejscach naraz. Ty tylko akceptujesz plan.
           </p>
-          <ul className="vpromo__list">
-            {PLATFORMS.map((p) => <li key={p}>{p}</li>)}
-          </ul>
           <div className="vpromo__cta">
             <Link className="vpromo__btn vpromo__btn--or" to={VIDEO_PATH}>Zobacz filmy i pakiety</Link>
             <span className="vpromo__price">od 390 zł netto miesięcznie</span>
@@ -53,8 +48,6 @@ const VideoPromo = () => {
               <video src={`/media/filmy/${id}.mp4`} poster={`/media/filmy/${id}.jpg`} muted loop playsInline preload="none" />
             </span>
           ))}
-          <span className="vpromo__chip vpromo__chip--a" aria-hidden="true"><b />60 kl./s</span>
-          <span className="vpromo__chip vpromo__chip--b" aria-hidden="true"><b />Lektor i napisy</span>
         </Link>
       </div>
     </section>

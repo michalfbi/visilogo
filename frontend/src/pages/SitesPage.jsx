@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, BarChart3, Gauge, LayoutTemplate, MapPin, Phone, Search, Smartphone } from 'lucide-react';
+import { BarChart3, Gauge, LayoutTemplate, MapPin, Phone, Search, Smartphone } from 'lucide-react';
 import Seo from '../components/Seo';
 import FAQ from '../components/FAQ';
 import SpeedProof from '../components/SpeedProof';
@@ -106,7 +106,6 @@ const SitesPage = ({ variant = 'polska' }) => {
       <div className="actions">
         <a href="/#contact" className="btn btn--primary">
           Wycena indywidualna w 24 h
-          <ArrowRight size={18} aria-hidden="true" />
         </a>
         <a href={PHONE_HREF} className="btn">
           <Phone size={18} aria-hidden="true" />

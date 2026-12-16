@@ -46,7 +46,7 @@ export const works = [
       },
       {
         title: 'Opinie z Google obok nagłówka',
-        text: 'Ocena i treść prawdziwych opinii są widoczne bez przewijania. Kto wchodzi pierwszy raz, od razu widzi, że ktoś już z tej usługi skorzystał.',
+        text: 'Ocena i treść opinii z Google są widoczne bez przewijania. Kto wchodzi pierwszy raz, od razu widzi, że ktoś już z tej usługi skorzystał.',
       },
       {
         title: 'Zakres pracy bez ogólników',
