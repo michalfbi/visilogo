@@ -81,6 +81,11 @@ const Layout = ({ children }) => {
     };
   }, []);
 
+  // The Google Ads landing page keeps its visitors on the page: every "quote" button goes to its own form.
+  const cta =
+    location.pathname.replace(/\/$/, '') === '/pogotowie-stron'
+      ? { to: '/pogotowie-stron#zgloszenie', label: 'Zgłoś awarię' }
+      : { to: '/#contact', label: 'Wycena w 24 h' };
   const isCurrent = (to) => location.pathname.replace(/\/$/, '') === to;
 
   if (STANDALONE_PATHS.includes(location.pathname.replace(/\/$/, ''))) {
@@ -152,8 +157,8 @@ const Layout = ({ children }) => {
               <Phone size={18} aria-hidden="true" />
               <span>{PHONE_DISPLAY}</span>
             </a>
-            <Link to="/#contact" className="btn btn--sm btn--primary nav__cta">
-              Wycena w 24 h
+            <Link to={cta.to} className="btn btn--sm btn--primary nav__cta">
+              {cta.label}
             </Link>
             <button
               type="button"
@@ -195,8 +200,8 @@ const Layout = ({ children }) => {
                 <Phone size={18} aria-hidden="true" />
                 {`Zadzwoń: ${PHONE_DISPLAY}`}
               </a>
-              <Link to="/#contact" onClick={() => setIsMobileMenuOpen(false)} className="btn btn--primary btn--block">
-                Wycena w 24 h
+              <Link to={cta.to} onClick={() => setIsMobileMenuOpen(false)} className="btn btn--primary btn--block">
+                {cta.label}
               </Link>
             </div>
 
@@ -294,8 +299,8 @@ const Layout = ({ children }) => {
           <Phone size={18} aria-hidden="true" />
           Zadzwoń
         </a>
-        <Link to="/#contact" className="btn btn--primary">
-          Wycena w 24 h
+        <Link to={cta.to} className="btn btn--primary">
+          {cta.label}
         </Link>
       </div>
     </div>

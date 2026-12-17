@@ -1,4 +1,4 @@
-import { GA_MEASUREMENT_ID, META_PIXEL_ID } from './site';
+import { GA_MEASUREMENT_ID, GOOGLE_ADS_ID, META_PIXEL_ID } from './site';
 
 /*
  * The visitor's cookie choice: one record in localStorage, read by the banner and by tracking.js.
@@ -9,7 +9,10 @@ const OPEN_EVENT = 'visilogo:consent-open';
 const VERSION = 1;
 
 export const HAS_ANALYTICS = Boolean(GA_MEASUREMENT_ID);
-export const HAS_ADS = Boolean(META_PIXEL_ID);
+export const HAS_META_PIXEL = Boolean(META_PIXEL_ID);
+export const HAS_GOOGLE_ADS = Boolean(GOOGLE_ADS_ID);
+// One "Skuteczność reklam" choice covers both ad tools.
+export const HAS_ADS = HAS_META_PIXEL || HAS_GOOGLE_ADS;
 export const HAS_TRACKING = HAS_ANALYTICS || HAS_ADS;
 
 export const isPrerender = () => typeof window === 'undefined' || /ReactSnap/i.test(window.navigator.userAgent);
