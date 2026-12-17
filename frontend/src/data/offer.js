@@ -207,6 +207,63 @@ export const repairPlans = [
   },
 ];
 
+/* "Pogotowie stron": three fixed tiers for urgent repairs, shown only on /pogotowie-stron
+   (the Google Ads landing page). Not in allPlans: they are ordered through that page's form, not /zamowienie. */
+export const rescuePlans = [
+  {
+    id: 'szybka-poprawka',
+    name: 'Szybka poprawka',
+    price: '199',
+    range: 'jedna drobna usterka',
+    desc: 'Jedna rzecz przestała działać, reszta strony jest w porządku.',
+    meta: [
+      ['Termin', 'do 24 h roboczych'],
+      ['Gwarancja', 'zwrot, jeśli nie zadziała'],
+    ],
+    features: [
+      'Formularz, który nie wysyła wiadomości',
+      'Rozjechany element albo błąd na jednej podstronie',
+      'Ostrzeżenie „Niezabezpieczona” (certyfikat SSL)',
+      'Kopia zapasowa przed zmianą i test po naprawie',
+    ],
+  },
+  {
+    id: 'naprawa-pogotowie',
+    name: 'Naprawa',
+    price: '490',
+    highlight: true,
+    range: 'kilka usterek albo błąd całej strony',
+    desc: 'Strona działa źle: błąd po aktualizacji, biały ekran, bardzo wolne ładowanie.',
+    meta: [
+      ['Termin', '24–48 h'],
+      ['Gwarancja', 'zwrot, jeśli nie zadziała'],
+    ],
+    features: [
+      'Biały ekran i błędy po aktualizacji WordPressa lub wtyczek',
+      'Do 5 usterek naraz',
+      'Przyspieszenie ładowania i poprawki na telefonie',
+      'Kopia zapasowa, test i krótki raport z naprawy',
+    ],
+  },
+  {
+    id: 'ratunek-strony',
+    name: 'Ratunek strony',
+    price: '990',
+    range: 'strona leży, włamanie, przeprowadzka',
+    desc: 'Strona nie działa wcale, została zhakowana albo trzeba ją przenieść.',
+    meta: [
+      ['Start', 'w 24 h'],
+      ['Termin', 'do 72 h'],
+    ],
+    features: [
+      'Usunięcie wirusa, obcych reklam i przekierowań',
+      'Odzyskanie dostępu do panelu i hostingu',
+      'Przeniesienie strony na nowy hosting',
+      'Zabezpieczenie strony po naprawie i raport',
+    ],
+  },
+];
+
 export const carePlans = [
   {
     id: 'opieka',
