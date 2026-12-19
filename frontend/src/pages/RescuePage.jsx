@@ -6,6 +6,7 @@ import PrivacyNote from '../components/PrivacyNote';
 import { Head, PageHead } from '../components/studio/ui';
 import { StepsBand } from '../components/studio/blocks';
 import { rescuePlans } from '../data/offer';
+import { sourceLabel } from '../lib/attribution';
 import { sendLead } from '../lib/leads';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
 import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
@@ -81,6 +82,13 @@ const RescueForm = ({ tier, setTier }) => {
         marketing_consent: marketingConsent,
         track_extra: { pakiet: tier },
       });
+      // A Telegram alarm for Michał (netlify/functions/lead-ping.mjs). Fire and forget: the inquiry is already sent.
+      fetch('/api/zgloszenie-ping', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ website, symptom, tier, name, phone, source: sourceLabel() }),
+        keepalive: true,
+      }).catch(() => {});
       setStatus('success');
     } catch (err) {
       console.error(err);
