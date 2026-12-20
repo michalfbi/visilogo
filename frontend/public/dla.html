@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szkic strony dla Twojej firmy | VisiLogo</title>
+<meta name="description" content="Szkic strony internetowej przygotowany przez VisiLogo dla firmy, która dostała od nas list.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://visilogo.com/dla">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#16181B">
+<!--
+  Personal sketch pages for the January 2027 letter campaign.
+  Each letter's QR code opens /dla?k=CODE#DATA, where DATA is base64url JSON [name, branch, town].
+  The firm's details live only in the printed QR code (the part after # never reaches the server),
+  so this public repository holds no list of firms. Without DATA the page shows a neutral demo.
+-->
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--ink:#16181B;--paper:#F2F3F0;--card:#FBFBF9;--or:#F9770C;--or2:#FFB27A;--or3:#FFE7D3;--mute:#5B5F66;--line:#D9DCD6;--acc:#2F6B4F;--acc2:#E3EFE7;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* VisiLogo ribbon */
+.rib{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;font-size:14px}
+.rib .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:52px;padding-top:8px;padding-bottom:8px}
+.rib b{color:var(--or2);font-weight:600}
+.rib a{background:var(--or);color:var(--ink);text-decoration:none;font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.rib .t{opacity:.92}
+/* the firm's site */
+.site{--a:var(--acc);--a2:var(--acc2)}
+.nav{background:var(--card);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.mono{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px;flex:none}
+.brand{font-size:18px;font-weight:700;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+.links a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--a);color:#fff;text-decoration:none;font-weight:700;padding:13px 20px;border-radius:12px;border:2px solid var(--a);font-size:15px}
+.btn.o{background:transparent;color:var(--a)}
+.hero{padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eye{display:inline-block;background:var(--a2);color:var(--a);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(34px,5.4vw,60px);font-weight:800;margin-bottom:16px;overflow-wrap:anywhere}
+.hero p.lead{font-size:19px;color:var(--mute);max-width:34em;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.ph{position:relative;border-radius:var(--r);overflow:hidden;background:linear-gradient(135deg,var(--a) 0%,color-mix(in srgb,var(--a) 55%,#000) 100%);color:#fff;display:grid;place-items:center;text-align:center;font-size:13px;font-weight:600;min-height:120px}
+.ph::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:16px 16px}
+.ph span{position:relative;background:rgba(0,0,0,.28);padding:6px 10px;border-radius:8px}
+.ph svg{position:absolute;right:14px;bottom:12px;width:44px;height:44px;opacity:.55}
+.gal{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:200px 140px;gap:12px}
+.gal .ph:first-child{grid-column:1/3}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+section{padding:56px 0}
+section h2{font-size:clamp(26px,3.4vw,38px);font-weight:800;margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:28px;max-width:40em}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.card h3{font-size:20px;margin:12px 0 6px}
+.card p{color:var(--mute);font-size:15px}
+.ic{width:42px;height:42px;border-radius:12px;background:var(--a2);display:grid;place-items:center;color:var(--a);font-weight:800}
+.alt{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.why div{border-left:3px solid var(--a);padding-left:14px}
+.why b{display:block;font-size:17px;margin-bottom:4px}
+.why span{color:var(--mute);font-size:15px}
+.gal6{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gal6 .ph{min-height:150px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ph.map{background:linear-gradient(135deg,#C9D6CE,#E6ECE7);color:var(--ink)}
+.ph.map::before{background-image:linear-gradient(rgba(0,0,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.06) 1px,transparent 1px);background-size:28px 28px}
+.ph.map span{background:#fff}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.rows div span:last-child{color:var(--mute);font-style:italic}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:2px 7px;margin-left:8px;vertical-align:middle}
+/* VisiLogo offer */
+.vl{background:var(--ink);color:#fff;padding:64px 0;position:relative;overflow:hidden}
+.vl::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(249,119,12,.35),transparent 65%)}
+.vl .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:start}
+.vl .k{color:var(--or);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.vl h2{font-size:clamp(32px,4.6vw,52px);font-weight:800;margin-bottom:14px}
+.vl h2 em{font-style:normal;color:var(--or)}
+.vl p{color:#C9CCC6;font-size:17px;margin-bottom:22px;max-width:32em}
+.vl ul{list-style:none;display:grid;gap:10px;margin-bottom:26px}
+.vl li{padding-left:28px;position:relative}
+.vl li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--or);box-shadow:inset 0 0 0 4px var(--ink)}
+.price{background:#22252A;border:1px solid #33363C;border-radius:18px;padding:26px}
+.price .p{font-family:"Bricolage Grotesque",sans-serif;font-size:44px;font-weight:800;line-height:1}
+.price .p small{font-size:18px;color:#C9CCC6;font-weight:600}
+.price .d{color:#C9CCC6;margin:8px 0 20px;font-size:15px}
+.price .tel{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;color:#fff;text-decoration:none;margin-bottom:4px}
+.price .or{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.bo{display:block;text-align:center;background:var(--or);color:var(--ink);font-weight:800;text-decoration:none;padding:14px;border-radius:12px}
+.bo.g{background:transparent;color:#fff;border:1.5px solid #4A4E55}
+.foot{padding:26px 0 40px;font-size:13px;color:var(--mute)}
+.foot a{color:var(--mute)}
+@media (max-width:860px){
+ .hero .wrap,.vl .wrap,.contact{grid-template-columns:1fr}
+ .grid3,.why{grid-template-columns:1fr}
+ .gal6{grid-template-columns:1fr 1fr}
+ .links{display:none}
+ .rib .t{font-size:13px}
+ section{padding:44px 0}
+}
+@media (max-width:520px){.rib a{padding:7px 11px;font-size:13px}.nav .btn{display:none}.brand{max-width:70vw}}
+</style>
+</head>
+<body>
+<div class="rib"><div class="wrap"><div class="t">Szkic od VisiLogo dla: <b id="r-name">Twojej firmy</b></div><a href="#twoja">Ta strona może być Twoja</a></div></div>
+
+<div class="site" id="site">
+  <header class="nav"><div class="wrap">
+    <div class="logo"><div class="mono" id="mono">TF</div><div class="brand" id="n-name">Twoja Firma</div></div>
+    <nav class="links"><a href="#oferta">Oferta</a><a href="#galeria">Galeria</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="btn" href="#kontakt" id="nav-cta">Kontakt</a>
+  </div></header>
+
+  <div class="hero"><div class="wrap">
+    <div>
+      <span class="eye" id="eye">Twoja branża</span>
+      <h1 id="h-name">Twoja Firma</h1>
+      <p class="lead" id="lead">Krótko i konkretnie: czym się zajmujesz i dlaczego warto wybrać właśnie Ciebie.</p>
+      <div class="cta"><a class="btn" href="#kontakt" id="h-cta">Zapytaj o termin</a><a class="btn o" href="#kontakt">Tu Twój numer telefonu</a></div>
+    </div>
+    <div>
+      <div class="gal"><div class="ph"><span>Tu Twoje najlepsze zdjęcie</span></div><div class="ph"><span>Zdjęcie 2</span></div><div class="ph"><span>Zdjęcie 3</span></div></div>
+      <p class="note">W gotowej stronie wstawimy Twoje zdjęcia i teksty. Tu są tylko miejsca na nie.</p>
+    </div>
+  </div></div>
+
+  <section id="oferta"><div class="wrap">
+    <h2>Oferta <span class="tag">przykładowa treść</span></h2>
+    <p class="sub" id="of-sub">Trzy najważniejsze rzeczy, po które przychodzą do Ciebie klienci.</p>
+    <div class="grid3" id="of"></div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>Dlaczego warto <span class="tag">przykładowa treść</span></h2>
+    <p class="sub">Tu krótko o tym, co wyróżnia Twoją firmę. Przykład:</p>
+    <div class="why" id="why"></div>
+  </div></section>
+
+  <section id="galeria"><div class="wrap">
+    <h2>Galeria</h2>
+    <p class="sub">Miejsce na Twoje zdjęcia. Na telefonie przewija się je palcem.</p>
+    <div class="gal6"><div class="ph"><span>Zdjęcie</span></div><div class="ph"><span>Zdjęcie</span></div><div class="ph"><span>Zdjęcie</span></div><div class="ph"><span>Zdjęcie</span></div><div class="ph"><span>Zdjęcie</span></div><div class="ph"><span>Zdjęcie</span></div></div>
+  </div></section>
+
+  <section id="kontakt" class="alt"><div class="wrap">
+    <h2>Kontakt</h2>
+    <p class="sub" id="k-sub">Jeden klik, żeby zadzwonić, i mapa, żeby trafić bez szukania.</p>
+    <div class="contact">
+      <div class="ph map" style="min-height:240px"><span id="map-l">Mapa dojazdu</span></div>
+      <div class="card rows">
+        <div><span>Telefon</span><span>tu Twój numer</span></div>
+        <div><span>E-mail</span><span>tu Twój adres</span></div>
+        <div><span>Adres</span><span id="k-city">tu Twój adres</span></div>
+        <div><span>Godziny</span><span>tu Twoje godziny</span></div>
+        <div><span id="k-extra-l">Zapytanie</span><span>formularz wysyłany na Twój e-mail</span></div>
+      </div>
+    </div>
+  </div></section>
+</div>
+
+<div class="vl" id="twoja"><div class="wrap">
+  <div>
+    <div class="k">Od VisiLogo, autora tego szkicu</div>
+    <h2>Ta strona może być <em>Twoja</em></h2>
+    <p id="vl-p">Przygotowałem ten szkic specjalnie dla Twojej firmy. Wystarczą Twoje zdjęcia i kilka zdań o ofercie, resztą zajmę się ja.</p>
+    <ul id="vl-ul">
+      <li>Strona gotowa w 7–10 dni roboczych</li>
+      <li>Wygląda dobrze na telefonie, z przyciskiem „Zadzwoń”</li>
+      <li>Formularz zapytań, mapa dojazdu i Twoje zdjęcia</li>
+      <li>Cenę i termin znasz przed startem</li>
+    </ul>
+  </div>
+  <div class="price">
+    <div class="p">od 1 900 zł <small>netto</small></div>
+    <div class="d">strona-wizytówka, jak ten szkic, z Twoimi treściami</div>
+    <a class="tel" href="tel:+48727705664">727 705 664</a>
+    <div class="d" style="margin:0">Zadzwoń albo wyślij SMS. Oddzwaniam w 1 dzień roboczy.</div>
+    <div class="or">
+      <a class="bo" href="tel:+48727705664">Zadzwoń teraz</a>
+      <a class="bo g" href="sms:+48727705664" id="sms">Wyślij SMS</a>
+      <a class="bo g" href="https://visilogo.com/strony-internetowe" id="more">Zobacz moje realizacje</a>
+    </div>
+  </div>
+</div></div>
+
+<div class="foot"><div class="wrap">
+  <p>Ten szkic przygotowało VisiLogo (kontakt@visilogo.com) na podstawie publicznego wpisu firmy w katalogu firm. Strona jest dostępna tylko pod adresem z listu i nie jest widoczna w wyszukiwarkach. Nie chcesz więcej korespondencji? Napisz na kontakt@visilogo.com. <a href="https://visilogo.com/polityka-prywatnosci">Polityka prywatności</a></p>
+</div></div>
+
+<script>
+(function(){
+  var B={
+    det:{l:'Auto detailing',lead:'Auto jak nowe: detailing wnętrza, korekta lakieru i ochrona na lata.',cta:'Umów termin',a:'#1F3A5F',a2:'#E3EAF3',
+      of:[['Detailing wnętrza','Pranie tapicerki, skóra, plastiki i zapachy. Auto czyste jak z salonu.'],['Korekta lakieru','Usuwanie rys i hologramów, połysk, który widać z daleka.'],['Powłoki ochronne','Ceramika, wosk albo folia PPF: lakier chroniony na lata.']],
+      why:[['Efekt przed i po','Zdjęcia realizacji pokazują więcej niż słowa.'],['Termin bez czekania','Klient sprawdza wolne dni i dzwoni jednym kliknięciem.'],['Jasny cennik','Pakiety „od” pomagają klientowi zdecydować.']]},
+    law:{l:'Wypożyczalnia lawet i przyczep',lead:'Laweta albo przyczepa na kilka godzin, dzień lub weekend. Szybko i bez formalności.',cta:'Sprawdź dostępność',a:'#2B4A2F',a2:'#E4EEE4',
+      of:[['Lawety','Do przewozu auta: ładowność, wymiary i cena za dobę w jednym miejscu.'],['Przyczepy','Towarowe, z plandeką albo do motocykla.'],['Wynajem na weekend','Odbiór w piątek, zwrot w poniedziałek.']],
+      why:[['Dostępność od ręki','Klient widzi, co jest wolne, zanim zadzwoni.'],['Jasne zasady','Kaucja, dokumenty i godziny odbioru na stronie.'],['Blisko klienta','Mapa i dojazd do wypożyczalni.']]},
+    bus:{l:'Wynajem busów',lead:'Busy osobowe i dostawcze na wyjazd, przeprowadzkę albo do firmy.',cta:'Zapytaj o termin',a:'#283E6B',a2:'#E4E9F4',
+      of:[['Busy 9-osobowe','Na wyjazd z rodziną, drużyną albo ekipą.'],['Busy dostawcze','Na przeprowadzkę i transport towaru.'],['Wynajem dłuższy','Na tydzień, miesiąc albo dla firm.']],
+      why:[['Konkretne auta','Zdjęcia, liczba miejsc i ładowność każdego busa.'],['Prosty kontakt','Telefon i zapytanie o termin w jednym miejscu.'],['Jasne warunki','Kaucja, limit kilometrów i dokumenty.']]},
+    aut:{l:'Wypożyczalnia samochodów',lead:'Samochód na dzień, tydzień albo na czas naprawy Twojego auta.',cta:'Zarezerwuj auto',a:'#3A2F5F',a2:'#ECE8F4',
+      of:[['Auta osobowe','Od małych miejskich po kombi na wakacje.'],['Auto zastępcze','Na czas naprawy albo szkody.'],['Wynajem długoterminowy','Dla firm i osób prywatnych.']],
+      why:[['Flota w zdjęciach','Klient wybiera auto, zanim zadzwoni.'],['Jasne ceny','Cena za dobę i za dłuższy wynajem.'],['Szybka rezerwacja','Zapytanie trafia prosto na Twój e-mail.']]},
+    kam:{l:'Wynajem kamperów',lead:'Kamper na wakacje: śpisz, gdzie chcesz, i ruszasz, kiedy chcesz.',cta:'Sprawdź wolne terminy',a:'#20514F',a2:'#E1EFEE',
+      of:[['Kampery','Wyposażenie, liczba miejsc do spania i zdjęcia wnętrza.'],['Przyczepy kempingowe','Dla tych, którzy mają auto z hakiem.'],['Na cały sezon','Wolne terminy od wiosny do jesieni.']],
+      why:[['Kalendarz terminów','Klient od razu widzi wolne tygodnie.'],['Wszystko w zestawie','Lista wyposażenia, żeby nie było pytań.'],['Poradnik na start','Jak odebrać, jak jechać, co zabrać.']]},
+    agr:{l:'Gospodarstwo agroturystyczne',lead:'Wypoczynek na wsi: cisza, natura i gospodarze, którzy znają okolicę.',cta:'Zapytaj o wolny termin',a:'#2F6B4F',a2:'#E3EFE7',
+      of:[['Pokoje i noclegi','Zdjęcia pokoi, liczba miejsc i wyposażenie.'],['Wyżywienie','Śniadania albo kuchnia dla gości, jeśli ją masz.'],['Atrakcje w okolicy','Szlaki, jeziora, zwierzęta, rowery.']],
+      why:[['Rezerwacja bez prowizji','Gość pisze prosto do Ciebie, bez portalu, który bierze ok. 15%.'],['Zdjęcia, które sprzedają','Dobra galeria to więcej zapytań.'],['Dojazd bez błądzenia','Mapa i wskazówki dla gości.']]},
+    pok:{l:'Pokoje gościnne',lead:'Wygodne pokoje w dobrej okolicy. Sprawdź wolne terminy i zarezerwuj bezpośrednio.',cta:'Zapytaj o wolny termin',a:'#7A3E2B',a2:'#F4E6E0',
+      of:[['Pokoje','Dla dwojga, dla rodzin i grup. Zdjęcia i wyposażenie.'],['Dla gości','Parking, kuchnia, Wi-Fi: wszystko, o co pytają.'],['Okolica','Co warto zobaczyć i jak dojechać.']],
+      why:[['Rezerwacja bez prowizji','Gość pisze prosto do Ciebie, bez portalu, który bierze ok. 15%.'],['Odpowiedzi przed pytaniem','Ceny, zasady i godziny przyjazdu na stronie.'],['Stali goście','Wracają do Ciebie, nie do portalu.']]},
+    dom:{l:'Domki letniskowe',lead:'Domki na wakacje i weekendy. Spokój, zieleń i wypoczynek dla całej rodziny.',cta:'Zapytaj o wolny termin',a:'#2C5D6E',a2:'#E2EEF2',
+      of:[['Domki','Ile osób, ile sypialni, co jest w środku.'],['Teren i atrakcje','Grill, plac zabaw, plaża albo las obok.'],['Sezon i weekendy','Ceny i wolne terminy w jednym miejscu.']],
+      why:[['Rezerwacja bez prowizji','Gość pisze prosto do Ciebie, bez portalu, który bierze ok. 15%.'],['Kalendarz','Wolne terminy widać od razu.'],['Zdjęcia, które sprzedają','Dobra galeria to więcej zapytań.']]},
+    apt:{l:'Apartamenty',lead:'Apartament na krótki pobyt albo dłuższy wyjazd. Zarezerwuj bezpośrednio u właściciela.',cta:'Sprawdź dostępność',a:'#3B3F5C',a2:'#E8E9F1',
+      of:[['Apartament','Metraż, liczba osób, zdjęcia i wyposażenie.'],['Dla gości','Samodzielne zameldowanie, parking, Wi-Fi.'],['Okolica','Co jest blisko i jak dojechać.']],
+      why:[['Rezerwacja bez prowizji','Gość płaci Tobie, nie portalowi, który bierze ok. 15%.'],['Jasne zasady','Zameldowanie, kaucja i regulamin w jednym miejscu.'],['Stali goście','Wracają do Ciebie, nie do portalu.']]},
+    pen:{l:'Pensjonat',lead:'Pensjonat z domową atmosferą. Pokoje, posiłki i wypoczynek w dobrej okolicy.',cta:'Zapytaj o wolny termin',a:'#5B3A64',a2:'#F0E7F2',
+      of:[['Pokoje','Zdjęcia, liczba miejsc i wyposażenie każdego pokoju.'],['Posiłki','Śniadania i obiady, jeśli je podajesz.'],['Grupy i rodziny','Wyjazdy, kolonie, spotkania rodzinne.']],
+      why:[['Rezerwacja bez prowizji','Gość pisze prosto do Ciebie, bez portalu, który bierze ok. 15%.'],['Wszystko jasne','Ceny, zasady pobytu i dojazd na stronie.'],['Stali goście','Wracają do Ciebie, nie do portalu.']]}
+  };
+  var NOCLEGI={agr:1,pok:1,dom:1,apt:1,pen:1};
+  function $(id){return document.getElementById(id)}
+  function txt(id,v){var e=$(id);if(e)e.textContent=v}
+  function decode(h){
+    try{
+      h=h.replace(/^#/,'').replace(/-/g,'+').replace(/_/g,'/');
+      while(h.length%4)h+='=';
+      var bin=atob(h),bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+      var d=JSON.parse(new TextDecoder().decode(bytes));
+      if(!Array.isArray(d)||typeof d[0]!=='string')return null;
+      return {name:d[0].slice(0,80),seg:String(d[1]||''),city:String(d[2]||'').slice(0,60)};
+    }catch(e){return null}
+  }
+  var d=location.hash.length>2?decode(location.hash):null;
+  var seg=d&&B[d.seg]?d.seg:'agr';
+  var b=B[seg];
+  var name=d?d.name:'Twoja Firma';
+  var city=d?d.city:'';
+  var root=document.documentElement;
+  var site=$('site');site.style.setProperty('--a',b.a);site.style.setProperty('--a2',b.a2);
+  var words=name.replace(/["„”]/g,'').split(/\s+/).filter(function(w){return /^[A-ZĄĆĘŁŃÓŚŹŻ0-9]/.test(w)});
+  var mono=(words[0]||'T').charAt(0)+((words[1]||'').charAt(0)||'');
+  txt('mono',mono.toUpperCase());
+  txt('n-name',name);txt('h-name',name);txt('r-name',name);
+  txt('eye',b.l+(city?' · '+city:''));
+  txt('lead',b.lead);txt('h-cta',b.cta);txt('nav-cta',b.cta);
+  if(city){txt('k-city',city+', tu dokładny adres');txt('map-l','Mapa dojazdu: '+city)}
+  if(NOCLEGI[seg])txt('k-extra-l','Rezerwacja');
+  document.title=(d?name+': szkic strony':'Szkic strony dla Twojej firmy')+' | VisiLogo';
+  var of=$('of');
+  b.of.forEach(function(o,i){var c=document.createElement('div');c.className='card';var ic=document.createElement('div');ic.className='ic';ic.textContent=String(i+1);var h=document.createElement('h3');h.textContent=o[0];var p=document.createElement('p');p.textContent=o[1];c.appendChild(ic);c.appendChild(h);c.appendChild(p);of.appendChild(c)});
+  var why=$('why');
+  b.why.forEach(function(o){var c=document.createElement('div');var t=document.createElement('b');t.textContent=o[0];var s=document.createElement('span');s.textContent=o[1];c.appendChild(t);c.appendChild(s);why.appendChild(c)});
+  if(NOCLEGI[seg]){
+    txt('vl-p','Przygotowałem ten szkic specjalnie dla Ciebie. Z własną stroną goście rezerwują bezpośrednio, a prowizja portalu zostaje w Twojej kieszeni.');
+    var li=document.createElement('li');li.textContent='Rezerwacje bezpośrednio od gości, bez prowizji portali';$('vl-ul').insertBefore(li,$('vl-ul').firstChild);
+  }else{
+    var li2=document.createElement('li');li2.textContent='Klienci znajdą Cię w Google, a nie tylko u konkurencji';$('vl-ul').insertBefore(li2,$('vl-ul').firstChild);
+  }
+  var k=(new URLSearchParams(location.search).get('k')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,12);
+  var camp=NOCLEGI[seg]?'listy-noclegi-2027-01':'listy-moto-2027-01';
+  $('more').href='https://visilogo.com/strony-internetowe?utm_source=list&utm_medium=print&utm_campaign='+camp+'&utm_content=szkic'+(k?'-'+k:'');
+  $('sms').href='sms:+48727705664'+(/iPhone|iPad/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent('Dzień dobry, piszę w sprawie szkicu strony'+(k?' (kod '+k+')':'')+'.');
+})();
+</script>
+</body>
+</html>
