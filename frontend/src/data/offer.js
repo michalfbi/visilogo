@@ -18,7 +18,7 @@ export const services = [
     description:
       'Strona nie działa, wyświetla błąd, rozjeżdża się na telefonie albo ładuje się za długo? Najpierw bezpłatnie sprawdzamy przyczynę, potem podajemy cenę.',
     gain: 'Płacisz za naprawę, nie za szukanie. Na wykonaną naprawę dajemy 30 dni gwarancji.',
-    price: 'od 290 zł netto',
+    price: 'od 199 zł netto',
     href: '/naprawa-stron-internetowych',
     cta: 'Jak naprawiamy',
   },
@@ -129,23 +129,25 @@ export const sitePlans = [
   },
 ];
 
+/* Repairs, priced as "Pogotowie stron" (approved 14.12.2026): three tiers by how bad it is.
+   The same three cards show on /naprawa-stron-internetowych, /cennik and the Google Ads page /pogotowie-stron.
+   The ids of the first two stay from the earlier plans, so their /zamowienie/ addresses keep working. */
 export const repairPlans = [
   {
     id: 'szybka-naprawa',
-    name: 'Szybka naprawa',
-    price: '290',
-    range: 'dokładną cenę podajemy po bezpłatnej diagnozie',
-    desc: 'Jedna konkretna usterka: błąd na stronie, niedziałający formularz, rozjechany układ.',
+    name: 'Szybka poprawka',
+    price: '199',
+    range: 'jedna drobna usterka',
+    desc: 'Jedna rzecz przestała działać, reszta strony jest w porządku.',
     meta: [
-      ['Termin', 'zwykle 1–3 dni robocze'],
-      ['Gwarancja', '30 dni'],
+      ['Termin', 'do 24 h roboczych'],
+      ['Gwarancja', 'zwrot, jeśli nie zadziała'],
     ],
     features: [
-      'Bezpłatna diagnoza przed wyceną',
-      'Naprawa jednej zgłoszonej usterki',
-      'Kopia zapasowa strony przed zmianami',
-      'Test na telefonie i komputerze po naprawie',
-      'Krótki opis przyczyny i tego, co zmieniliśmy',
+      'Formularz, który nie wysyła wiadomości',
+      'Rozjechany element albo błąd na jednej podstronie',
+      'Ostrzeżenie „Niezabezpieczona” (certyfikat SSL)',
+      'Kopia zapasowa przed zmianą i test po naprawie',
     ],
     steps: [
       { title: 'Zgłoszenie', desc: 'Adres strony i opis problemu' },
@@ -155,31 +157,56 @@ export const repairPlans = [
   },
   {
     id: 'naprawa-i-przyspieszenie',
-    name: 'Naprawa i przyspieszenie',
-    price: '890',
-    fixed: true,
+    name: 'Naprawa',
+    price: '490',
     highlight: true,
-    range: 'dla stron do 10 podstron',
-    desc: 'Dla stron, które działają, ale wolno, z błędami i słabo na telefonie.',
+    range: 'kilka usterek albo błąd całej strony',
+    desc: 'Strona działa źle: błąd po aktualizacji, biały ekran, bardzo wolne ładowanie.',
     meta: [
-      ['Termin', 'do 7 dni roboczych'],
-      ['Gwarancja', '30 dni'],
+      ['Termin', '24–48 h'],
+      ['Gwarancja', 'zwrot, jeśli nie zadziała'],
     ],
     features: [
-      'Przegląd całej strony z listą usterek',
-      'Naprawa do 5 zgłoszonych usterek',
-      'Przyspieszenie ładowania: obrazy, skrypty, pamięć podręczna',
-      'Poprawki widoku na telefonie',
-      'Sprawdzenie formularzy i linków',
-      'Aktualizacje i kopia zapasowa',
-      'Raport „przed i po” z testu Google PageSpeed',
+      'Biały ekran i błędy po aktualizacji WordPressa lub wtyczek',
+      'Do 5 usterek naraz',
+      'Przyspieszenie ładowania i poprawki na telefonie',
+      'Kopia zapasowa, test i krótki raport z naprawy',
     ],
     steps: [
       { title: 'Przegląd', desc: 'Lista usterek i pomiar szybkości' },
       { title: 'Naprawa', desc: 'Usterki, szybkość, widok na telefonie' },
-      { title: 'Raport', desc: 'Wyniki przed i po' },
+      { title: 'Raport', desc: 'Co zmieniliśmy, wyniki przed i po' },
     ],
   },
+  {
+    id: 'ratunek-strony',
+    name: 'Ratunek strony',
+    price: '990',
+    range: 'strona leży, włamanie, przeprowadzka',
+    desc: 'Strona nie działa wcale, została zhakowana albo trzeba ją pilnie przenieść.',
+    meta: [
+      ['Start', 'w 24 h'],
+      ['Termin', 'do 72 h'],
+    ],
+    features: [
+      'Usunięcie wirusa, obcych reklam i przekierowań',
+      'Odzyskanie dostępu do panelu i hostingu',
+      'Przeniesienie niedziałającej strony na nowy hosting',
+      'Zabezpieczenie strony po naprawie i raport',
+    ],
+    steps: [
+      { title: 'Zabezpieczenie', desc: 'Kopia tego, co zostało' },
+      { title: 'Ratunek', desc: 'Czyszczenie, dostęp, przeniesienie' },
+      { title: 'Raport', desc: 'Co się stało i jak zabezpieczyliśmy' },
+    ],
+  },
+];
+
+/* The Google Ads landing page shows the same three tiers. */
+export const rescuePlans = repairPlans;
+
+/* A new look on the same content. Ordered through /zamowienie/odswiezenie-strony; listed with single repairs. */
+export const refreshPlans = [
   {
     id: 'odswiezenie-strony',
     name: 'Odświeżenie strony',
@@ -203,63 +230,6 @@ export const repairPlans = [
       { title: 'Przegląd', desc: 'Co zostaje, co się zmienia' },
       { title: 'Projekt', desc: 'Nowy wygląd do akceptacji' },
       { title: 'Wdrożenie', desc: 'Podmiana bez przerwy w działaniu' },
-    ],
-  },
-];
-
-/* "Pogotowie stron": three fixed tiers for urgent repairs, shown only on /pogotowie-stron
-   (the Google Ads landing page). Not in allPlans: they are ordered through that page's form, not /zamowienie. */
-export const rescuePlans = [
-  {
-    id: 'szybka-poprawka',
-    name: 'Szybka poprawka',
-    price: '199',
-    range: 'jedna drobna usterka',
-    desc: 'Jedna rzecz przestała działać, reszta strony jest w porządku.',
-    meta: [
-      ['Termin', 'do 24 h roboczych'],
-      ['Gwarancja', 'zwrot, jeśli nie zadziała'],
-    ],
-    features: [
-      'Formularz, który nie wysyła wiadomości',
-      'Rozjechany element albo błąd na jednej podstronie',
-      'Ostrzeżenie „Niezabezpieczona” (certyfikat SSL)',
-      'Kopia zapasowa przed zmianą i test po naprawie',
-    ],
-  },
-  {
-    id: 'naprawa-pogotowie',
-    name: 'Naprawa',
-    price: '490',
-    highlight: true,
-    range: 'kilka usterek albo błąd całej strony',
-    desc: 'Strona działa źle: błąd po aktualizacji, biały ekran, bardzo wolne ładowanie.',
-    meta: [
-      ['Termin', '24–48 h'],
-      ['Gwarancja', 'zwrot, jeśli nie zadziała'],
-    ],
-    features: [
-      'Biały ekran i błędy po aktualizacji WordPressa lub wtyczek',
-      'Do 5 usterek naraz',
-      'Przyspieszenie ładowania i poprawki na telefonie',
-      'Kopia zapasowa, test i krótki raport z naprawy',
-    ],
-  },
-  {
-    id: 'ratunek-strony',
-    name: 'Ratunek strony',
-    price: '990',
-    range: 'strona leży, włamanie, przeprowadzka',
-    desc: 'Strona nie działa wcale, została zhakowana albo trzeba ją przenieść.',
-    meta: [
-      ['Start', 'w 24 h'],
-      ['Termin', 'do 72 h'],
-    ],
-    features: [
-      'Usunięcie wirusa, obcych reklam i przekierowań',
-      'Odzyskanie dostępu do panelu i hostingu',
-      'Przeniesienie strony na nowy hosting',
-      'Zabezpieczenie strony po naprawie i raport',
     ],
   },
 ];
@@ -561,7 +531,7 @@ export const planSets = [
     terms: [
       'Ceny netto, doliczamy 23% VAT',
       'Diagnoza bezpłatna i bez zobowiązań',
-      'Szybka naprawa płatna po wykonaniu',
+      'Szybka poprawka płatna po wykonaniu',
       '30 dni gwarancji na wykonaną naprawę',
     ],
     more: { href: '/naprawa-stron-internetowych', label: 'Jak wygląda naprawa' },
@@ -582,18 +552,19 @@ export const planSets = [
   },
 ];
 
-export const allPlans = [...sitePlans, ...repairPlans, ...carePlans, ...socialPlans, ...bundlePlans];
+export const allPlans = [...sitePlans, ...repairPlans, ...refreshPlans, ...carePlans, ...socialPlans, ...bundlePlans];
 
 // Single jobs that do not need a package.
 export const singleJobs = [
   {
     category: 'Pojedyncze naprawy',
     items: [
-      { name: 'Usunięcie wirusa i zabezpieczenie strony', price: 'od 590 zł', desc: 'Czyszczenie plików i bazy, zmiana haseł, zabezpieczenia.' },
+      { name: 'Usunięcie wirusa i zabezpieczenie strony', price: 'od 990 zł', desc: 'Czyszczenie plików i bazy, zmiana haseł, zabezpieczenia.' },
       { name: 'Przyspieszenie strony', price: '490 zł', desc: 'Obrazy, skrypty, pamięć podręczna, pomiar przed i po.' },
       { name: 'Dostosowanie strony do telefonów', price: 'od 490 zł', desc: 'Układ, czcionki i przyciski na małym ekranie.' },
       { name: 'Przeniesienie strony na inny hosting', price: '390 zł', desc: 'Pliki, baza, domena i poczta bez przerwy w działaniu.' },
-      { name: 'Certyfikat SSL i komunikat „Niezabezpieczona”', price: '190 zł', desc: 'Instalacja certyfikatu i poprawa adresów na stronie.' },
+      { name: 'Certyfikat SSL i komunikat „Niezabezpieczona”', price: '199 zł', desc: 'Instalacja certyfikatu i poprawa adresów na stronie.' },
+      { name: 'Odświeżenie wyglądu strony', price: 'od 2 400 zł', desc: 'Nowy projekt na tych samych treściach i adresach podstron.' },
       { name: 'Godzina prac na stronie', price: '150 zł', desc: 'Zmiany i poprawki rozliczane co 15 minut.' },
     ],
   },
