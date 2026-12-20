@@ -2,12 +2,12 @@ import React from 'react';
 import Seo from '../components/Seo';
 import { PageHead } from '../components/studio/ui';
 import { CONTACT_EMAIL, CONTACT_EMAIL_HREF, OWNER_NAME, PHONE_DISPLAY, PHONE_HREF, POSTAL_ADDRESS } from '../lib/site';
-import { HAS_ADS, HAS_ANALYTICS, HAS_TRACKING, openConsentSettings } from '../lib/consent';
+import { HAS_ANALYTICS, HAS_GOOGLE_ADS, HAS_META_PIXEL, HAS_TRACKING, openConsentSettings } from '../lib/consent';
 
 const PATH = '/polityka-prywatnosci';
 
 // The policy follows the configuration in lib/site.js: a tool is described only when it is switched on.
-const TOOLS = [HAS_ANALYTICS && 'Google Analytics', HAS_ADS && 'piksel Meta'].filter(Boolean).join(' i ');
+const TOOLS = [HAS_ANALYTICS && 'Google Analytics', HAS_GOOGLE_ADS && 'Google Ads', HAS_META_PIXEL && 'piksel Meta'].filter(Boolean).join(', ').replace(/, ([^,]*)$/, ' i $1');
 const LEAD = HAS_TRACKING
   ? `Krótko: zbieramy to, co wpiszesz w formularz, żeby oddzwonić i przygotować wycenę. Narzędzia pomiarowe (${TOOLS}) włączamy dopiero, gdy się na to zgodzisz. Posty z Facebooka wczytują się dopiero po Twoim kliknięciu.`
   : 'Krótko: zbieramy tylko to, co wpiszesz w formularz, żeby oddzwonić i przygotować wycenę. Strona nie używa narzędzi śledzących ani reklamowych plików cookies. Posty z Facebooka wczytują się dopiero po Twoim kliknięciu.';
@@ -20,7 +20,7 @@ const TRANSFERS = `Część dostawców może przetwarzać dane poza Europejskim 
     : 'Nie sprzedajemy danych i nie udostępniamy ich w celach reklamowych.'
 }`;
 const VOLUNTARY = `Podanie danych jest dobrowolne, ale bez numeru telefonu albo adresu e-mail nie odpowiemy na zapytanie, a bez adresu e-mail nie wyślemy raportu z audytu. Nie podejmujemy wobec nikogo decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywołują skutki prawne lub podobnie istotnie wpływają na sytuację osoby (art. 22 RODO). Ocena zgłoszenia opisana w punkcie 3 jest profilowaniem, ale nie ma takich skutków: każdy dostaje zamówiony raport i może umówić rozmowę. ${
-  HAS_ADS
+  HAS_META_PIXEL
     ? 'Jeśli zgodzisz się na piksel Meta, Meta może dopasowywać wyświetlane Ci reklamy do tego, że odwiedziłeś tę stronę.'
     : ''
 }`.trim();
@@ -64,7 +64,8 @@ const PrivacyPage = () => (
           <li>Źródło wizyty: do wysłanego formularza dołączamy informację, skąd trafiłeś na stronę, czyli oznaczenie kampanii z adresu (parametry UTM), nazwę serwisu, z którego przyszedłeś, i pierwszą otwartą podstronę. Nie zapisujemy identyfikatorów kliknięcia reklamy.</li>
           <li>Dane techniczne: adres IP i podstawowe informacje o przeglądarce zapisywane w dziennikach serwera przez dostawcę hostingu.</li>
           {HAS_ANALYTICS && <li>Statystyka odwiedzin, wyłącznie za Twoją zgodą: odwiedzone podstrony, przybliżona lokalizacja, rodzaj urządzenia i źródło wizyty, zbierane przez Google Analytics.</li>}
-          {HAS_ADS && <li>Skuteczność reklam, wyłącznie za Twoją zgodą: informacje o odwiedzonych podstronach, kliknięciu numeru telefonu i wysłaniu formularza (bez jego treści), zbierane przez piksel Meta.</li>}
+          {HAS_META_PIXEL && <li>Skuteczność reklam, wyłącznie za Twoją zgodą: informacje o odwiedzonych podstronach, kliknięciu numeru telefonu i wysłaniu formularza (bez jego treści), zbierane przez piksel Meta.</li>}
+          {HAS_GOOGLE_ADS && <li>Skuteczność reklam w Google, wyłącznie za Twoją zgodą: informacja, że po kliknięciu reklamy Google wysłałeś formularz lub kliknąłeś numer telefonu (bez treści formularza), zbierana przez tag Google Ads.</li>}
         </ul>
 
         <h2>3. Po co i na jakiej podstawie</h2>
@@ -92,13 +93,15 @@ const PrivacyPage = () => (
           <li>narzędzie do rezerwacji konsultacji (Calendly),</li>
           <li>dostawca modelu sztucznej inteligencji, który przygotowuje raport z audytu i odpowiedzi asystenta (Anthropic): przy audycie trafia do niego zrzut pierwszego ekranu i fragment tekstu sprawdzanej strony, bez Twoich danych kontaktowych; dostawca nie może wykorzystać tych danych do trenowania modeli,</li>
           <li>Google (pomiar szybkości strony w audycie, PageSpeed Insights), tylko adres sprawdzanej strony,</li>
+          <li>komunikator Telegram, przez który dostajemy powiadomienie o nowym zgłoszeniu z formularza pogotowia stron (imię, telefon, adres strony i opis problemu),</li>
           <li>dostawca systemu do wystawiania faktur, wyłącznie w przypadku zamówienia usługi,</li>
-          <li>{HAS_ADS ? 'Meta Platforms Ireland Ltd. (Facebook, Instagram), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku albo zgodzisz się na piksel Meta,' : 'Meta Platforms Ireland Ltd. (Facebook), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku,'}</li>
+          {HAS_GOOGLE_ADS && <li>Google Ireland Ltd. (Google Ads), wyłącznie gdy zgodzisz się na pomiar skuteczności reklam,</li>}
+          <li>{HAS_META_PIXEL ? 'Meta Platforms Ireland Ltd. (Facebook, Instagram), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku albo zgodzisz się na piksel Meta,' : 'Meta Platforms Ireland Ltd. (Facebook), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku,'}</li>
           {HAS_ANALYTICS && <li>Google Ireland Ltd. (Google Analytics), wyłącznie gdy zgodzisz się na statystykę odwiedzin,</li>}
           <li>Google (pomiar szybkości w teście strony) oraz serwis generujący kody QR, tylko w zakresie danych wpisanych w dane narzędzie.</li>
         </ul>
         <p>{TRANSFERS}</p>
-        {HAS_ADS && (
+        {HAS_META_PIXEL && (
           <p>
             Za zebranie danych przez piksel Meta i przekazanie ich do Meta odpowiadamy wspólnie z Meta Platforms Ireland Ltd. (współadministrowanie).
             Dalsze przetwarzanie, w tym dobór reklam, Meta prowadzi już jako samodzielny administrator, na zasadach opisanych w swojej polityce prywatności.
@@ -133,7 +136,8 @@ const PrivacyPage = () => (
             </p>
             <ul>
               {HAS_ANALYTICS && <li>Statystyka odwiedzin (Google Analytics, pliki cookies _ga): pokazuje nam, ile osób odwiedza stronę, skąd przychodzą i które podstrony czytają.</li>}
-              {HAS_ADS && <li>Skuteczność reklam (piksel Meta, plik cookie _fbp): pokazuje nam, która reklama na Facebooku lub Instagramie przyniosła zapytanie, i pozwala Meta dobierać reklamy do osób, które odwiedziły stronę.</li>}
+              {HAS_GOOGLE_ADS && <li>Skuteczność reklam w Google (tag Google Ads, pliki cookies _gcl_au i _gcl_aw): pokazuje nam, która reklama w wyszukiwarce Google przyniosła zapytanie lub telefon.</li>}
+              {HAS_META_PIXEL && <li>Skuteczność reklam (piksel Meta, plik cookie _fbp): pokazuje nam, która reklama na Facebooku lub Instagramie przyniosła zapytanie, i pozwala Meta dobierać reklamy do osób, które odwiedziły stronę.</li>}
             </ul>
             <p>
               {'Swój wybór zmienisz w każdej chwili: '}

@@ -9,6 +9,7 @@ import CookieConsent from './components/CookieConsent';
 import Home from './pages/Home';
 import SitesPage from './pages/SitesPage';
 import RepairPage from './pages/RepairPage';
+import RescuePage from './pages/RescuePage';
 import CarePage from './pages/CarePage';
 import PricingPage from './pages/PricingPage';
 import ProcessPage from './pages/ProcessPage';
@@ -88,6 +89,7 @@ const ROUTES = [
   ['/strony-internetowe-kielce', SitesKielce],
   [DETAILING_PATH, DetailingPage],
   ['/naprawa-stron-internetowych', RepairPage],
+  ['/pogotowie-stron', RescuePage],
   ['/opieka-nad-strona', CarePage],
   ['/cennik', PricingPage],
   ['/proces', ProcessPage],

@@ -30,6 +30,12 @@ export const WEBHOOK_URL = 'https://hook.eu1.make.com/we5gnbk29ew8kcg4s64vi1xon7
 // Both IDs are public (they are visible in the page source), so they can live here.
 export const META_PIXEL_ID = process.env.REACT_APP_META_PIXEL_ID || '4723421017942536';
 export const GA_MEASUREMENT_ID = process.env.REACT_APP_GA_MEASUREMENT_ID || 'G-XWEVS281QG';
+// Google Ads: the "AW-…" conversion ID and the labels of two conversion actions (Ads > Goals > Conversions,
+// "Use Google tag" > the part after the slash in send_to). Empty = Google Ads stays off and is not mentioned
+// in the cookie banner or the privacy policy. Loaded only with the "Skuteczność reklam" consent.
+export const GOOGLE_ADS_ID = process.env.REACT_APP_GOOGLE_ADS_ID || '';
+export const GOOGLE_ADS_LEAD_LABEL = process.env.REACT_APP_GOOGLE_ADS_LEAD_LABEL || '';
+export const GOOGLE_ADS_CALL_LABEL = process.env.REACT_APP_GOOGLE_ADS_CALL_LABEL || '';
 
 // Google rating as read from the public profile. Update both values together.
 export const GOOGLE_RATING = { value: '5,0', count: 16, asOf: '27.11.2026' };

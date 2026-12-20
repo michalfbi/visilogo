@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { nb } from '../lib/typo';
-import { getConsent, HAS_ADS, HAS_ANALYTICS, HAS_TRACKING, isPrerender, onOpenConsentSettings, setConsent } from '../lib/consent';
+import { getConsent, HAS_ADS, HAS_ANALYTICS, HAS_GOOGLE_ADS, HAS_META_PIXEL, HAS_TRACKING, isPrerender, onOpenConsentSettings, setConsent } from '../lib/consent';
 
 /*
  * Cookie banner: a dark bar across the whole bottom of the page. Shown only when a measurement ID
@@ -9,10 +9,12 @@ import { getConsent, HAS_ADS, HAS_ANALYTICS, HAS_TRACKING, isPrerender, onOpenCo
  * Agreeing and refusing are one click each and look the same weight. It is not a modal:
  * the page stays usable behind it, and nothing is measured until a choice is made.
  */
+const AD_TOOLS = [HAS_GOOGLE_ADS && 'Google Ads', HAS_META_PIXEL && 'piksel Meta'].filter(Boolean).join(' i ');
+const AD_PLACES = [HAS_GOOGLE_ADS && 'w Google', HAS_META_PIXEL && 'na Facebooku lub Instagramie'].filter(Boolean).join(' albo ');
 const INTRO = [
-  HAS_ANALYTICS && HAS_ADS && 'Chcemy wiedzieć, ile osób odwiedza stronę i które reklamy działają. Służą do tego Google Analytics i piksel Meta, które zapisują pliki cookies.',
+  HAS_ANALYTICS && HAS_ADS && `Chcemy wiedzieć, ile osób odwiedza stronę i które reklamy działają. Służą do tego Google Analytics i ${AD_TOOLS}, które zapisują pliki cookies.`,
   HAS_ANALYTICS && !HAS_ADS && 'Chcemy wiedzieć, ile osób odwiedza stronę i co na niej czyta. Służy do tego Google Analytics, który zapisuje pliki cookies.',
-  !HAS_ANALYTICS && HAS_ADS && 'Chcemy wiedzieć, które reklamy na Facebooku i Instagramie działają. Służy do tego piksel Meta, który zapisuje pliki cookies.',
+  !HAS_ANALYTICS && HAS_ADS && `Chcemy wiedzieć, które reklamy ${AD_PLACES} działają. Służy do tego ${AD_TOOLS}, które zapisują pliki cookies.`,
 ].find(Boolean);
 
 const CookieConsent = () => {
@@ -87,7 +89,7 @@ const CookieConsent = () => {
                   <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} />
                   <span>
                     <strong>Skuteczność reklam</strong>
-                    {nb(' (piksel Meta): która reklama na Facebooku lub Instagramie przyniosła zapytanie.')}
+                    {nb(` (${AD_TOOLS}): która reklama ${AD_PLACES} przyniosła zapytanie.`)}
                   </span>
                 </label>
               )}

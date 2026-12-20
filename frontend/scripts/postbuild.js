@@ -12,7 +12,7 @@ const BUILD = path.join(__dirname, '..', 'build');
 const SITE = 'https://visilogo.com';
 // Search Console ownership files (google<token>.html) are not pages: no title check, not in the sitemap.
 const VERIFICATION = /^\/google[0-9a-f]+$/;
-const SKIP_IN_SITEMAP = [VERIFICATION, /^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/];
+const SKIP_IN_SITEMAP = [VERIFICATION, /^\/zamowienie\//, /^\/raport-audytu$/, /^\/404$/, /^\/200$/, /^\/pogotowie-stron$/];
 
 const pages = [];
 

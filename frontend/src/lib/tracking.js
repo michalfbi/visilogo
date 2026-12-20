@@ -1,10 +1,11 @@
-import { GA_MEASUREMENT_ID, META_PIXEL_ID } from './site';
+import { GA_MEASUREMENT_ID, GOOGLE_ADS_CALL_LABEL, GOOGLE_ADS_ID, GOOGLE_ADS_LEAD_LABEL, META_PIXEL_ID } from './site';
 import { getConsent, isPrerender, onConsentChange } from './consent';
 
 /*
- * Google Analytics 4 and the Meta Pixel.
+ * Google Analytics 4, Google Ads and the Meta Pixel.
  * Nothing is requested from Google or Meta until the visitor agrees in the cookie banner
- * (analytics and ads are separate choices). After a refusal the scripts never load.
+ * (analytics and ads are separate choices; Google Ads and the pixel share the ads choice).
+ * After a refusal the scripts never load.
  * No form values (name, phone, e-mail) are passed to either tool.
  *
  * Events:            Meta                     GA4
@@ -17,8 +18,15 @@ import { getConsent, isPrerender, onConsentChange } from './consent';
  *   video plan click PakietKlik (custom)      select_item
  *   video sound on   FilmPlay (custom)        video_start
  *   video form       Lead (form_type filmy)   generate_lead
+ *
+ * Google Ads (when GOOGLE_ADS_ID is set): a "conversion" for every Lead (GOOGLE_ADS_LEAD_LABEL,
+ * with the lead's event id as transaction_id so one inquiry counts once) and for every phone click
+ * (GOOGLE_ADS_CALL_LABEL). Tool events are not conversions, so the bidding is not tuned to tool users.
  */
 let gaLoaded = false;
+let adsLoaded = false;
+let gtagStarted = false;
+let gtagInjected = false;
 let pixelLoaded = false;
 let lastPixelPage = null;
 
@@ -42,16 +50,38 @@ function gtag() {
   window.dataLayer.push(arguments);
 }
 
-const loadGa = (consent) => {
-  gaLoaded = true;
+/* GA4 and Google Ads share one dataLayer and one gtag.js; whichever is switched on first starts it. */
+const startGtag = (consent) => {
+  if (gtagStarted) return;
+  gtagStarted = true;
   window.dataLayer = window.dataLayer || [];
-  window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
   gtag('consent', 'default', googleConsent(consent));
   gtag('js', new Date());
+};
+
+const injectGtag = (id) => {
+  if (gtagInjected) return;
+  gtagInjected = true;
+  inject(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`);
+};
+
+const loadGa = (consent) => {
+  gaLoaded = true;
+  startGtag(consent);
+  window[`ga-disable-${GA_MEASUREMENT_ID}`] = false;
   // The first page view is sent here; later ones come from GA's "page changes based on
   // browser history events" (enhanced measurement, on by default), so none are sent by hand.
   gtag('config', GA_MEASUREMENT_ID);
-  inject(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`);
+  injectGtag(GA_MEASUREMENT_ID);
+};
+
+const loadGoogleAds = (consent) => {
+  adsLoaded = true;
+  startGtag(consent);
+  // The Ads tag reads the click marker (gclid) from the landing address itself and keeps it in its own
+  // first-party cookie (_gcl_aw); this site's code never reads or stores it.
+  gtag('config', GOOGLE_ADS_ID);
+  injectGtag(GOOGLE_ADS_ID);
 };
 
 const pageKey = () => `${window.location.pathname}${window.location.search}`;
@@ -91,11 +121,10 @@ const loadPixel = () => {
 const apply = (consent) => {
   if (GA_MEASUREMENT_ID) {
     if (consent.analytics && !gaLoaded) loadGa(consent);
-    else if (gaLoaded) {
-      window[`ga-disable-${GA_MEASUREMENT_ID}`] = !consent.analytics;
-      gtag('consent', 'update', googleConsent(consent));
-    }
+    else if (gaLoaded) window[`ga-disable-${GA_MEASUREMENT_ID}`] = !consent.analytics;
   }
+  if (GOOGLE_ADS_ID && consent.ads && !adsLoaded) loadGoogleAds(consent);
+  if (gtagStarted) gtag('consent', 'update', googleConsent(consent));
   if (META_PIXEL_ID) {
     if (consent.ads && !pixelLoaded) loadPixel();
     else if (pixelLoaded) window.fbq('consent', consent.ads ? 'grant' : 'revoke');
@@ -104,9 +133,14 @@ const apply = (consent) => {
 
 const gaOn = () => gaLoaded && getConsent().analytics;
 const pixelOn = () => pixelLoaded && getConsent().ads;
+const adsOn = () => adsLoaded && getConsent().ads;
+
+const adsConversion = (label, extra = {}) => {
+  if (adsOn() && label) gtag('event', 'conversion', { send_to: `${GOOGLE_ADS_ID}/${label}`, ...extra });
+};
 
 export const initTracking = () => {
-  if (isPrerender() || (!GA_MEASUREMENT_ID && !META_PIXEL_ID)) return;
+  if (isPrerender() || (!GA_MEASUREMENT_ID && !GOOGLE_ADS_ID && !META_PIXEL_ID)) return;
   apply(getConsent());
   onConsentChange(apply);
 
@@ -119,6 +153,7 @@ export const initTracking = () => {
       const onVideoPage = window.location.pathname.replace(/\/$/, '') === '/filmy-na-social-media';
       if (pixelOn()) window.fbq('track', 'Contact', { content_name: onVideoPage ? 'filmy' : 'Telefon', ...(onVideoPage && { form_type: 'filmy' }) });
       if (gaOn()) gtag('event', 'phone_click', { page_path: window.location.pathname, ...(onVideoPage && { form_type: 'filmy' }) });
+      adsConversion(GOOGLE_ADS_CALL_LABEL);
     },
     { capture: true },
   );
@@ -140,6 +175,7 @@ export const trackViewPlan = (planName) => {
 export const trackLead = (formType, eventId, extra = {}) => {
   if (pixelOn()) window.fbq('track', 'Lead', { content_name: formType, form_type: formType, ...extra }, { eventID: eventId });
   if (gaOn()) gtag('event', 'generate_lead', { form_type: formType, ...extra });
+  adsConversion(GOOGLE_ADS_LEAD_LABEL, { transaction_id: eventId });
 };
 
 /* /filmy-na-social-media: the visit, a click on a plan, and sound switched on in an example. */
