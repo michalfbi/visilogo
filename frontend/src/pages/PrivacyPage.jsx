@@ -93,7 +93,7 @@ const PrivacyPage = () => (
           <li>narzędzie do rezerwacji konsultacji (Calendly),</li>
           <li>dostawca modelu sztucznej inteligencji, który przygotowuje raport z audytu i odpowiedzi asystenta (Anthropic): przy audycie trafia do niego zrzut pierwszego ekranu i fragment tekstu sprawdzanej strony, bez Twoich danych kontaktowych; dostawca nie może wykorzystać tych danych do trenowania modeli,</li>
           <li>Google (pomiar szybkości strony w audycie, PageSpeed Insights), tylko adres sprawdzanej strony,</li>
-          <li>komunikator Telegram, przez który dostajemy powiadomienie o nowym zgłoszeniu z formularza pogotowia stron (imię, telefon, adres strony i opis problemu),</li>
+          <li>komunikator Telegram, przez który dostajemy powiadomienie o nowym zgłoszeniu z formularza pogotowia stron (imię, telefon lub e-mail, adres strony i opis problemu),</li>
           <li>dostawca systemu do wystawiania faktur, wyłącznie w przypadku zamówienia usługi,</li>
           {HAS_GOOGLE_ADS && <li>Google Ireland Ltd. (Google Ads), wyłącznie gdy zgodzisz się na pomiar skuteczności reklam,</li>}
           <li>{HAS_META_PIXEL ? 'Meta Platforms Ireland Ltd. (Facebook, Instagram), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku albo zgodzisz się na piksel Meta,' : 'Meta Platforms Ireland Ltd. (Facebook), wyłącznie gdy klikniesz „Pokaż najnowsze posty” w sekcji o Facebooku,'}</li>

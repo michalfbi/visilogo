@@ -11,7 +11,8 @@ import { VIDEO_PATH } from '../pages/VideoPage';
  */
 const KEY = 'vl-teaser-hidden-until';
 const DAY = 24 * 60 * 60 * 1000;
-const SKIP = [/^\/zamowienie\//, /^\/polityka-prywatnosci/, new RegExp(`^${VIDEO_PATH}`)];
+// /pogotowie-stron is the Google Ads landing page: nothing there may lead away from the repair form.
+const SKIP = [/^\/pogotowie-stron/, /^\/zamowienie\//, /^\/polityka-prywatnosci/, new RegExp(`^${VIDEO_PATH}`)];
 
 const hiddenUntil = () => {
   try {
