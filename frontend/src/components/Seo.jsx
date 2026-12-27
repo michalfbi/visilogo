@@ -5,19 +5,27 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from '../lib/site';
 /*
  * Every head tag a page needs, in one place. index.html carries none of these,
  * so each prerendered page ends up with exactly one title, description and Open Graph set.
+ * English pages live under /en and pass lang="en". When a page exists in both languages, both versions
+ * pass the same `alternates`, e.g. [['pl', '/test-poczty'], ['en', '/en/email-spam-test']] (hreflang).
  */
-const Seo = ({ title, description, path = '/', type = 'website', noindex = false, jsonLd }) => {
+const OG_LOCALES = { pl: 'pl_PL', en: 'en_GB' };
+
+const Seo = ({ title, description, path = '/', type = 'website', noindex = false, jsonLd, lang = 'pl', alternates = [] }) => {
   const url = `${SITE_URL}${path === '/' ? '/' : path}`;
   const blocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (
     <Helmet>
+      <html lang={lang} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {alternates.map(([code, to]) => (
+        <link key={code} rel="alternate" hrefLang={code} href={`${SITE_URL}${to}`} />
+      ))}
       {noindex && <meta name="robots" content="noindex, follow" />}
       <meta property="og:site_name" content={SITE_NAME} />
-      <meta property="og:locale" content="pl_PL" />
+      <meta property="og:locale" content={OG_LOCALES[lang]} />
       <meta property="og:type" content={type} />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />

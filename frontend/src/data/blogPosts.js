@@ -1,6 +1,8 @@
-// Articles shown on /blog. Content format: paragraphs separated by a blank line,
-// "## " starts a subheading, lines starting with "- " form a list.
+import { guides } from './guides';
+
+// Articles shown on /blog, newest first. The text format is described in components/ArticleBody.jsx.
 export const fallbackBlogPosts = [
+  ...guides,
   {
     _id: 'ile-kosztuje-strona-internetowa-kielce',
     slug: 'ile-kosztuje-strona-internetowa-kielce',

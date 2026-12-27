@@ -4,6 +4,7 @@ import { openStores } from '../audit/store.mjs';
 /*
  * POST /api/zgloszenie-ping: a Telegram message to Michał about every "Pogotowie stron" inquiry
  * and every "Strona za 999 zł" inquiry (kind: 'strona-999', which sends `about` instead of a website),
+ * and every inquiry from the form under a guide or on /en (kind: 'poradnik', with `about`, `place` and `lang`),
  * so the page's promise (an answer within 2 business hours) can be kept. The inquiry itself still
  * goes to the lead webhook from the browser; this is only the alarm bell, and the form works
  * whether or not it rings.
@@ -59,8 +60,10 @@ export default async (req, context) => {
   const website = clip(body.website, 120);
   const name = clip(body.name, 60);
   const promo = body.kind === 'strona-999';
+  const guide = body.kind === 'poradnik';
+  const english = guide && body.lang === 'en';
   const about = clip(body.about, 300);
-  if (!name || !(promo ? about : website)) return empty(400);
+  if (!name || !(promo || guide ? about : website)) return empty(400);
 
   const day = new Date().toISOString().slice(0, 10);
   const ipHash = createHash('sha256')
@@ -72,12 +75,18 @@ export default async (req, context) => {
 
   const phone = clip(body.phone, 30);
   const email = clip(body.email, 120);
-  const reply = promo
+  const reply = english
+    ? `Hello, this is Michał from VisiLogo. Thank you for your message${website ? ` about ${website}` : ''}. I am looking into it and will reply within one business day with the cause and a price. Please do not send any passwords yet.`
+    : guide
+    ? `Dzień dobry, tu Michał z VisiLogo. Dostałem wiadomość${website ? ` o stronie ${website}` : ''}. Sprawdzam sprawę i odezwę się w ciągu 1 dnia roboczego z przyczyną i ceną. Hasła do panelu na razie proszę nie wysyłać.`
+    : promo
     ? 'Dzień dobry, tu Michał z VisiLogo. Dziękuję za zgłoszenie w sprawie strony za 999 zł netto. Odezwę się w ciągu 1 dnia roboczego, żeby ustalić zakres. Jeśli ma Pan/Pani logo i zdjęcia, można je już przygotować.'
     : `Dzień dobry, tu Michał z VisiLogo. Dostałem zgłoszenie o stronie ${website}. Już ją sprawdzam i odezwę się w ciągu 2 godzin roboczych z przyczyną i ceną naprawy. Hasła do panelu na razie proszę nie wysyłać.`;
 
   const text = [
-    ...(promo
+    ...(guide
+      ? [`🔎 <b>Zapytanie z poradnika${english ? ' (po angielsku)' : ''}</b>`, `Skąd: ${esc(clip(body.place, 100))}`, website ? `Strona: ${esc(website)}` : '', `Treść: ${esc(about)}`]
+      : promo
       ? ['🟠 <b>Strona za 999 zł: nowe zgłoszenie</b>', `Firma: ${esc(about)}`]
       : [
           '🚨 <b>Pogotowie stron: nowe zgłoszenie</b>',
@@ -90,10 +99,10 @@ export default async (req, context) => {
     looksLikeEmail(email) ? `✉️ Napisz: ${esc(email)}` : '',
     !phone && !looksLikeEmail(email) ? 'Kontakt tylko w arkuszu leadów' : '',
     body.source ? `Źródło: ${esc(clip(body.source, 60))}` : '',
-    promo ? 'Obiecaliśmy odpowiedź w 1 dzień roboczy.' : 'Obiecaliśmy odpowiedź w 2 h robocze.',
+    promo || guide ? 'Obiecaliśmy odpowiedź w 1 dzień roboczy.' : 'Obiecaliśmy odpowiedź w 2 h robocze.',
     '\u00a0',
     'Gotowa odpowiedź (SMS lub mail, dotknij, by skopiować):',
-    looksLikeEmail(email) ? `<code>${promo ? 'Strona za 999 zł: VisiLogo' : `Pogotowie stron VisiLogo: ${esc(website)}`}</code>` : '',
+    looksLikeEmail(email) ? `<code>${english ? 'Your website: VisiLogo' : guide ? 'Twoja strona: VisiLogo' : promo ? 'Strona za 999 zł: VisiLogo' : `Pogotowie stron VisiLogo: ${esc(website)}`}</code>` : '',
     `<code>${esc(reply)}</code>`,
   ]
     .filter(Boolean)

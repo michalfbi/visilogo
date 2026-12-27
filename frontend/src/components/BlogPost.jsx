@@ -4,29 +4,37 @@ import Seo from './Seo';
 import { fetchBlogPostBySlug } from '../lib/blogApi';
 import { getFallbackBlogPostBySlug } from '../data/blogPosts';
 import { formatDate } from './Blog';
-import { Crumbs, CtaBand } from './studio/ui';
+import ArticleBody from './ArticleBody';
+import GuideForm from './GuideForm';
+import { Crumbs } from './studio/ui';
+import { crumbSchema } from '../lib/schema';
 import { nb } from '../lib/typo';
 
-/* Blank line = new block. "## " opens a subheading, lines starting with "- " form a list. */
-const ArticleBody = ({ content }) =>
-  String(content)
-    .split(/\n{2,}/)
-    .map((block) => {
-      const text = block.trim();
-      const key = text.slice(0, 32);
-      if (text.startsWith('## ')) return <h2 key={key}>{nb(text.slice(3))}</h2>;
-      const lines = text.split('\n');
-      if (lines.every((line) => line.startsWith('- '))) {
-        return (
-          <ul key={key}>
-            {lines.map((line) => (
-              <li key={line}>{nb(line.slice(2))}</li>
-            ))}
-          </ul>
-        );
-      }
-      return <p key={key}>{nb(text)}</p>;
-    });
+/* Guides and pages to read next: other articles by slug. */
+const Related = ({ slugs = [] }) => {
+  const posts = slugs.map(getFallbackBlogPostBySlug).filter(Boolean);
+  if (!posts.length) return null;
+  return (
+    <>
+      <p className="label">Czytaj dalej</p>
+      <ul>
+        {posts.map((item) => (
+          <li key={item.slug}>
+            <Link className="link" to={`/blog/${item.slug}`}>
+              {nb(item.title)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+};
+
+const DEFAULT_FORM = {
+  title: 'Masz podobny problem ze stroną?',
+  text: 'Podaj adres i napisz, co się dzieje. Sprawdzimy stronę bezpłatnie i powiemy, co warto zrobić i ile to kosztuje.',
+  need: 'Pytanie z poradnika',
+};
 
 const BlogPost = () => {
   const { slug } = useParams();
@@ -95,20 +103,26 @@ const BlogPost = () => {
     <>
       <article className="article" aria-labelledby="article-title">
         <Seo
-          title={`${post.title} | VisiLogo`}
+          title={post.seoTitle || `${post.title} | VisiLogo`}
           description={post.excerpt}
           path={`/blog/${post.slug}`}
           type="article"
-          jsonLd={{
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: post.title,
-            description: post.excerpt,
-            datePublished: post.date,
-            author: { '@type': 'Person', name: 'Michał Pakuła' },
-            publisher: { '@id': 'https://visilogo.com/#firma' },
-            mainEntityOfPage: url,
-          }}
+          jsonLd={[
+            {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: post.title,
+              description: post.excerpt,
+              datePublished: post.date,
+              author: { '@type': 'Person', name: 'Michał Pakuła' },
+              publisher: { '@id': 'https://visilogo.com/#firma' },
+              mainEntityOfPage: url,
+            },
+            crumbSchema([
+              { name: 'Poradnik', path: '/blog' },
+              { name: post.title, path: `/blog/${post.slug}` },
+            ]),
+          ]}
         />
 
         <header className="article__head proof">
@@ -128,6 +142,7 @@ const BlogPost = () => {
             <ArticleBody content={post.content} />
           </div>
           <aside className="article__aside">
+            <Related slugs={post.related} />
             <p className="label">Udostępnij</p>
             <ul>
               {shares.map(([name, href]) => (
@@ -144,7 +159,7 @@ const BlogPost = () => {
           </aside>
         </div>
       </article>
-      <CtaBand />
+      <GuideForm key={post.slug} {...(post.form || DEFAULT_FORM)} location={`Poradnik: ${post.slug}`} />
     </>
   );
 };

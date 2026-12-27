@@ -4,9 +4,11 @@ import Seo from '../components/Seo';
 import FAQ from '../components/FAQ';
 import SpeedProof from '../components/SpeedProof';
 import { JobLists, PlanSet } from '../components/Pricing';
+import { Link } from 'react-router-dom';
 import { CtaBand, Head, PageHead } from '../components/studio/ui';
 import { Ledger, StepsBand } from '../components/studio/blocks';
 import { planSets, repairPlans } from '../data/offer';
+import { guides } from '../data/guides';
 import { repairFaqs } from '../data/faq';
 import { crumbSchema, faqSchema, serviceSchema } from '../lib/schema';
 import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
@@ -130,6 +132,24 @@ const RepairPage = () => (
             <dd>{nb('Gdy naprawa kosztowałaby ponad połowę ceny nowej strony albo zmieniła się oferta firmy. Od 1 900 zł netto.')}</dd>
           </div>
         </dl>
+      </div>
+    </section>
+
+    <section id="poradniki" className="section section--s" aria-labelledby="repair-guides-title">
+      <div className="container split">
+        <div className="split__text">
+          <h2 id="repair-guides-title">{nb('Chcesz najpierw sprawdzić samodzielnie?')}</h2>
+          <p className="lead">{nb('Opisaliśmy najczęstsze awarie krok po kroku. Część z nich naprawisz bez nas.')}</p>
+        </div>
+        <ul className="split__rows guide-links">
+          {guides.map((guide) => (
+            <li key={guide.slug}>
+              <Link className="link" to={`/blog/${guide.slug}`}>
+                {nb(guide.title)}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
 

@@ -119,6 +119,13 @@
       "/realizacje",
       "/filmy-na-social-media",
       "/blog",
+      "/blog/wordpress-wystapil-blad-krytyczny",
+      "/blog/formularz-kontaktowy-wordpress-nie-dziala",
+      "/blog/nie-mam-dostepu-do-strony-internetowej",
+      "/blog/strona-nie-wyswietla-sie-w-google",
+      "/blog/ile-kosztuje-utrzymanie-strony-internetowej",
+      "/blog/strona-niezabezpieczona-co-zrobic",
+      "/blog/przeniesienie-strony-na-inny-serwer",
       "/blog/ile-kosztuje-strona-internetowa-kielce",
       "/blog/objawy-ze-strona-wymaga-naprawy",
       "/blog/strona-wolno-sie-laduje",
@@ -147,7 +154,11 @@
       "/generator-qr",
       "/baza-promptow",
       "/polityka-prywatnosci",
-      "/regulamin"
+      "/regulamin",
+      "/en",
+      "/en/guides",
+      "/en/guides/wordpress-critical-error-no-email",
+      "/en/guides/who-owns-my-website-and-domain"
     ],
     "puppeteerArgs": [
       "--no-sandbox",

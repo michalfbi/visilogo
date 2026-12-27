@@ -11,8 +11,9 @@ import { VIDEO_PATH } from '../pages/VideoPage';
  */
 const KEY = 'vl-teaser-hidden-until';
 const DAY = 24 * 60 * 60 * 1000;
+// English pages have no video offer. Guides end with their own form, and the strip would cover the steps people follow on a phone.
 // /pogotowie-stron (Google Ads) and /strona-za-999 (promotion) are landing pages: nothing there may lead away from their form.
-const SKIP = [/^\/pogotowie-stron/, /^\/strona-za-999/, /^\/zamowienie\//, /^\/polityka-prywatnosci/, new RegExp(`^${VIDEO_PATH}`)];
+const SKIP = [/^\/en(\/|$)/, /^\/blog\/./, /^\/pogotowie-stron/, /^\/strona-za-999/, /^\/zamowienie\//, /^\/polityka-prywatnosci/, new RegExp(`^${VIDEO_PATH}`)];
 
 const hiddenUntil = () => {
   try {
