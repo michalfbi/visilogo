@@ -6,11 +6,11 @@
  * Plan ids, names and prices mirror frontend/src/data/offer.js (checked by tests/audit.test.mjs).
  */
 export const PLANS = {
-  'szybka-naprawa': { id: 'szybka-naprawa', name: 'Szybka naprawa', price: 'od 290 zł netto', href: '/zamowienie/szybka-naprawa' },
+  'szybka-naprawa': { id: 'szybka-naprawa', name: 'Szybka poprawka', price: 'od 199 zł netto', href: '/zamowienie/szybka-naprawa' },
   'pakiet-godzin': { id: 'pakiet-godzin', name: 'Pakiet 5 godzin', price: '690 zł netto', href: '/zamowienie/pakiet-godzin' },
-  'naprawa-i-przyspieszenie': { id: 'naprawa-i-przyspieszenie', name: 'Naprawa i przyspieszenie', price: '1 190 zł netto', href: '/zamowienie/naprawa-i-przyspieszenie' },
+  'naprawa-i-przyspieszenie': { id: 'naprawa-i-przyspieszenie', name: 'Naprawa', price: 'od 490 zł netto', href: '/zamowienie/naprawa-i-przyspieszenie' },
   'strona-wizytowka': { id: 'strona-wizytowka', name: 'Nowa strona', price: 'od 1 900 zł netto', href: '/strony-internetowe-kielce' },
-  opieka: { id: 'opieka', name: 'Opieka', price: '149 zł netto miesięcznie', href: '/zamowienie/opieka' },
+  opieka: { id: 'opieka', name: 'Opieka', price: 'od 249 zł netto miesięcznie', href: '/zamowienie/opieka' },
 };
 
 // Segments of the shared lead contract.

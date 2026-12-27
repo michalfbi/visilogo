@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto';
 import { openStores } from '../audit/store.mjs';
 
 /*
- * POST /api/zgloszenie-ping: a Telegram message to Michał about every "Pogotowie stron" inquiry,
+ * POST /api/zgloszenie-ping: a Telegram message to Michał about every "Pogotowie stron" inquiry
+ * and every "Strona za 999 zł" inquiry (kind: 'strona-999', which sends `about` instead of a website),
  * so the page's promise (an answer within 2 business hours) can be kept. The inquiry itself still
  * goes to the lead webhook from the browser; this is only the alarm bell, and the form works
  * whether or not it rings.
@@ -57,7 +58,9 @@ export default async (req, context) => {
   }
   const website = clip(body.website, 120);
   const name = clip(body.name, 60);
-  if (!website || !name) return empty(400);
+  const promo = body.kind === 'strona-999';
+  const about = clip(body.about, 300);
+  if (!name || !(promo ? about : website)) return empty(400);
 
   const day = new Date().toISOString().slice(0, 10);
   const ipHash = createHash('sha256')
@@ -69,22 +72,28 @@ export default async (req, context) => {
 
   const phone = clip(body.phone, 30);
   const email = clip(body.email, 120);
-  const reply = `Dzień dobry, tu Michał z VisiLogo. Dostałem zgłoszenie o stronie ${website}. Już ją sprawdzam i odezwę się w ciągu 2 godzin roboczych z przyczyną i ceną naprawy. Hasła do panelu na razie proszę nie wysyłać.`;
+  const reply = promo
+    ? 'Dzień dobry, tu Michał z VisiLogo. Dziękuję za zgłoszenie w sprawie strony za 999 zł netto. Odezwę się w ciągu 1 dnia roboczego, żeby ustalić zakres. Jeśli ma Pan/Pani logo i zdjęcia, można je już przygotować.'
+    : `Dzień dobry, tu Michał z VisiLogo. Dostałem zgłoszenie o stronie ${website}. Już ją sprawdzam i odezwę się w ciągu 2 godzin roboczych z przyczyną i ceną naprawy. Hasła do panelu na razie proszę nie wysyłać.`;
 
   const text = [
-    '🚨 <b>Pogotowie stron: nowe zgłoszenie</b>',
-    `Strona: ${esc(website)}`,
-    `Problem: ${esc(clip(body.symptom, 80))}`,
-    `Pakiet: ${esc(clip(body.tier, 40))}`,
+    ...(promo
+      ? ['🟠 <b>Strona za 999 zł: nowe zgłoszenie</b>', `Firma: ${esc(about)}`]
+      : [
+          '🚨 <b>Pogotowie stron: nowe zgłoszenie</b>',
+          `Strona: ${esc(website)}`,
+          `Problem: ${esc(clip(body.symptom, 80))}`,
+          `Pakiet: ${esc(clip(body.tier, 40))}`,
+        ]),
     `Imię: ${esc(name)}`,
     phone ? `📞 Zadzwoń: ${esc(dialable(phone))}` : '',
     looksLikeEmail(email) ? `✉️ Napisz: ${esc(email)}` : '',
     !phone && !looksLikeEmail(email) ? 'Kontakt tylko w arkuszu leadów' : '',
     body.source ? `Źródło: ${esc(clip(body.source, 60))}` : '',
-    'Obiecaliśmy odpowiedź w 2 h robocze.',
+    promo ? 'Obiecaliśmy odpowiedź w 1 dzień roboczy.' : 'Obiecaliśmy odpowiedź w 2 h robocze.',
     '\u00a0',
     'Gotowa odpowiedź (SMS lub mail, dotknij, by skopiować):',
-    looksLikeEmail(email) ? `<code>Pogotowie stron VisiLogo: ${esc(website)}</code>` : '',
+    looksLikeEmail(email) ? `<code>${promo ? 'Strona za 999 zł: VisiLogo' : `Pogotowie stron VisiLogo: ${esc(website)}`}</code>` : '',
     `<code>${esc(reply)}</code>`,
   ]
     .filter(Boolean)

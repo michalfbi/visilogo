@@ -599,3 +599,29 @@ export const homeProcess = [
     desc: 'Podpinamy domenę, certyfikat SSL i statystyki. Po starcie możesz zostać w opiece albo prowadzić stronę samodzielnie.',
   },
 ];
+
+// Post-Christmas promotion on /strona-za-999: the "Wizytówka" scope plus domain and hosting for a year.
+// Terms confirmed by Michał on 27.12.2026. The page closes itself after endsAt.
+export const promoSite = {
+  price: '999',
+  gross: '1 228,77',
+  endsLabel: '31 stycznia 2027',
+  endsAt: '2027-02-01T00:00:00+01:00',
+  features: [
+    'Strona na jednej podstronie, do 6 sekcji',
+    'Projekt dopasowany do Twojej branży',
+    'Wersja na telefon i tablet',
+    'Formularz kontaktowy i przycisk „Zadzwoń”',
+    'Mapa dojazdu i godziny otwarcia',
+    'Domena .pl na pierwszy rok, zarejestrowana na Ciebie',
+    'Hosting i certyfikat SSL na pierwszy rok',
+    'Podstawowe ustawienia pod Google i statystyki odwiedzin',
+  ],
+  facts: [
+    ['Termin', '7–10 dni roboczych od otrzymania materiałów'],
+    ['Poprawki', '2 rundy w cenie'],
+    ['Gwarancja', '12 miesięcy na działanie strony'],
+    ['Płatność', '50% na start, 50% po odbiorze'],
+    ['Po roku', 'opłacasz odnowienie domeny i hosting, zwykle 200–400 zł rocznie'],
+  ],
+};

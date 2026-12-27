@@ -9,6 +9,7 @@ import CookieConsent from './components/CookieConsent';
 import Home from './pages/Home';
 import SitesPage from './pages/SitesPage';
 import RepairPage from './pages/RepairPage';
+import PromoPage, { PROMO_PATH } from './pages/PromoPage';
 import RescuePage from './pages/RescuePage';
 import CarePage from './pages/CarePage';
 import PricingPage from './pages/PricingPage';
@@ -90,6 +91,7 @@ const ROUTES = [
   [DETAILING_PATH, DetailingPage],
   ['/naprawa-stron-internetowych', RepairPage],
   ['/pogotowie-stron', RescuePage],
+  [PROMO_PATH, PromoPage],
   ['/opieka-nad-strona', CarePage],
   ['/cennik', PricingPage],
   ['/proces', ProcessPage],
