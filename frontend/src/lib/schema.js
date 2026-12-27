@@ -12,7 +12,7 @@ export const businessSchema = {
   image: OG_IMAGE,
   logo: `${SITE_URL}/logo512.png`,
   telephone: PHONE_E164,
-  priceRange: '290–6900 zł',
+  priceRange: '199–6900 zł',
   description:
     'Strony internetowe i naprawa stron dla firm z całej Polski, zdalnie. Stała cena, bezpłatna diagnoza, opieka po starcie.',
   founder: { '@type': 'Person', name: 'Michał Pakuła' },

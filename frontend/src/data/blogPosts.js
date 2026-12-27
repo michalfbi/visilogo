@@ -111,7 +111,7 @@ Pamięć podręczna sprawia, że serwer nie buduje strony od zera przy każdej w
 
 ## Ile kosztuje przyspieszenie
 
-W cennikach polskich firm przyspieszenie strony kosztuje najczęściej od około 400 do 700 zł netto. U nas przyspieszenie kosztuje od 490 zł netto i obejmuje pomiar przed i po. Jeśli strona ma też inne usterki, taniej wychodzi pakiet Naprawa i przyspieszenie.`,
+W cennikach polskich firm przyspieszenie strony kosztuje najczęściej od około 400 do 700 zł netto. U nas przyspieszenie kosztuje od 490 zł netto i obejmuje pomiar przed i po. Jeśli strona ma też inne usterki, taniej wychodzi pakiet Naprawa (od 490 zł netto, do 5 usterek).`,
   },
   {
     _id: 'naprawa-czy-nowa-strona',

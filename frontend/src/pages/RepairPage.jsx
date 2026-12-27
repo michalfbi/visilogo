@@ -14,7 +14,7 @@ import { nb } from '../lib/typo';
 
 const PATH = '/naprawa-stron-internetowych';
 const DESCRIPTION =
-  'Naprawa stron internetowych: błędy, wolne ładowanie, wirusy, problemy na telefonie. Diagnoza bezpłatna, naprawa od 290 zł netto, 30 dni gwarancji. Zdalnie w całej Polsce.';
+  'Naprawa stron internetowych: błędy, wolne ładowanie, wirusy, problemy na telefonie. Diagnoza bezpłatna, naprawa od 199 zł netto, 30 dni gwarancji. Zdalnie w całej Polsce.';
 
 const problems = [
   'Strona ładuje się na telefonie dłużej niż kilka sekund.',
@@ -66,7 +66,7 @@ const RepairPage = () => (
         <div className="price-tag">
           <span className="label">Naprawa od</span>
           <span className="figure">
-            290
+            199
             <small>zł netto</small>
           </span>
           <span className="label">Diagnoza bezpłatna, 30 dni gwarancji</span>

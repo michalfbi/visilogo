@@ -15,7 +15,7 @@ const PricingPage = () => (
   <>
     <Seo
       title="Cennik: strony internetowe, naprawa stron i opieka | VisiLogo"
-      description="Ceny od: strona wizytówka od 1 900 zł, strona firmowa od 3 490 zł, opieka od 249 zł miesięcznie, naprawa strony od 290 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
+      description="Ceny od: strona wizytówka od 1 900 zł, strona firmowa od 3 490 zł, opieka od 249 zł miesięcznie, naprawa strony od 199 zł, social media od 490 zł miesięcznie. Zdalnie w całej Polsce."
       path={PATH}
       jsonLd={crumbSchema([{ name: 'Cennik', path: PATH }])}
     />
