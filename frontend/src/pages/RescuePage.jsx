@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
-import { ArrowRight, Check, Loader2, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, Loader2, Phone, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
 import ConsentCheckbox from '../components/ConsentCheckbox';
 import PrivacyNote from '../components/PrivacyNote';
 import { Head, PageHead } from '../components/studio/ui';
 import { StepsBand } from '../components/studio/blocks';
 import { rescuePlans } from '../data/offer';
+import { works } from '../data/works';
 import { sourceLabel } from '../lib/attribution';
 import { sendLead } from '../lib/leads';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
-import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
+import { GOOGLE_PROFILE_URL, GOOGLE_RATING, PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import { nb } from '../lib/typo';
 
 /*
@@ -86,7 +88,7 @@ const RescueForm = ({ tier, setTier }) => {
       fetch('/api/zgloszenie-ping', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ website, symptom, tier, name, phone, source: sourceLabel() }),
+        body: JSON.stringify({ website, symptom, tier, name, phone, email, source: sourceLabel() }),
         keepalive: true,
       }).catch(() => {});
       setStatus('success');
@@ -274,6 +276,39 @@ const RescuePage = () => {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Proof that can be checked: finished sites from data/works.js and the public Google rating. No quotes or numbers of our own. */}
+      <section id="realizacje" className="section section--s" aria-labelledby="rescue-proof-title">
+        <div className="container">
+          <Head id="rescue-proof-title" title="Sprawdź, kto naprawi Twoją stronę" lead="Strony, które zrobiliśmy i które działają, oraz opinie klientów w Google. Wszystko da się otworzyć i sprawdzić samemu." />
+          <ul className="recent__grid">
+            {works.map((work) => (
+              <li key={work.id}>
+                <Link to={`/realizacje#${work.id}`} className="recent__card">
+                  <span className="recent__shot">
+                    <img src={work.thumb.src} width={work.thumb.width} height={work.thumb.height} alt="" loading="lazy" decoding="async" />
+                  </span>
+                  <span className="recent__text">
+                    <span className="recent__tag">{work.own ? `${work.tag}, projekt własny` : work.tag}</span>
+                    <strong>{`${work.name} (${work.domain})`}</strong>
+                    <span className="recent__more">
+                      Zobacz realizację
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="section-foot">
+            <a href={GOOGLE_PROFILE_URL} className="btn" target="_blank" rel="noopener noreferrer">
+              <Star size={18} aria-hidden="true" />
+              {`${GOOGLE_RATING.value} w Google, ${GOOGLE_RATING.count} opinii: przeczytaj je`}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

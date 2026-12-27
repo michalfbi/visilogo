@@ -10,6 +10,11 @@ import { openStores } from '../audit/store.mjs';
  * Netlify environment variables (never in the repo): TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID.
  * Without them the function answers 204 and sends nothing.
  *
+ * The message is meant to be answered from a phone between visits: the caller's number is written
+ * as +48…, which Telegram turns into a tap-to-call link, the e-mail address becomes a tap-to-write
+ * link, and a ready reply (subject and text) sits in code blocks, which Telegram copies on a tap.
+ * Telegram allows no tel: or mailto: links in messages or buttons, hence this shape.
+ *
  * Abuse guard: at most 5 pings per IP and 60 per day (counters in audit-limits, ping/<day>/…,
  * removed after 3 days by audit-cleanup). The IP is kept only as a salted hash.
  */
@@ -17,6 +22,19 @@ const PER_IP = 5;
 const PER_DAY = 60;
 
 const clip = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
+// Telegram HTML mode: only these three characters need escaping.
+const esc = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Polish numbers written any way ("500 600 700", "0048…", "+48 …") become +48XXXXXXXXX; anything else stays as typed.
+const dialable = (phone) => {
+  const digits = phone.replace(/[^\d+]/g, '').replace(/^00/, '+');
+  if (/^\d{9}$/.test(digits)) return `+48${digits}`;
+  if (/^\+?48\d{9}$/.test(digits)) return `+${digits.replace(/^\+/, '')}`;
+  return phone;
+};
+
+const looksLikeEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
 const empty = (status) => new Response(null, { status, headers: { 'cache-control': 'no-store' } });
 
 const bump = async (store, key) => {
@@ -49,15 +67,25 @@ export default async (req, context) => {
   const { limits } = openStores();
   if ((await bump(limits, `ping/${day}/${ipHash}`)) > PER_IP || (await bump(limits, `ping/${day}/all`)) > PER_DAY) return empty(429);
 
+  const phone = clip(body.phone, 30);
+  const email = clip(body.email, 120);
+  const reply = `Dzień dobry, tu Michał z VisiLogo. Dostałem zgłoszenie o stronie ${website}. Już ją sprawdzam i odezwę się w ciągu 2 godzin roboczych z przyczyną i ceną naprawy. Hasła do panelu na razie proszę nie wysyłać.`;
+
   const text = [
-    '🚨 Pogotowie stron: nowe zgłoszenie',
-    `Strona: ${website}`,
-    `Problem: ${clip(body.symptom, 80)}`,
-    `Pakiet: ${clip(body.tier, 40)}`,
-    `Imię: ${name}`,
-    body.phone ? `Telefon: ${clip(body.phone, 30)}` : 'Telefonu brak, odpowiedź e-mailem',
-    body.source ? `Źródło: ${clip(body.source, 60)}` : '',
+    '🚨 <b>Pogotowie stron: nowe zgłoszenie</b>',
+    `Strona: ${esc(website)}`,
+    `Problem: ${esc(clip(body.symptom, 80))}`,
+    `Pakiet: ${esc(clip(body.tier, 40))}`,
+    `Imię: ${esc(name)}`,
+    phone ? `📞 Zadzwoń: ${esc(dialable(phone))}` : '',
+    looksLikeEmail(email) ? `✉️ Napisz: ${esc(email)}` : '',
+    !phone && !looksLikeEmail(email) ? 'Kontakt tylko w arkuszu leadów' : '',
+    body.source ? `Źródło: ${esc(clip(body.source, 60))}` : '',
     'Obiecaliśmy odpowiedź w 2 h robocze.',
+    '\u00a0',
+    'Gotowa odpowiedź (SMS lub mail, dotknij, by skopiować):',
+    looksLikeEmail(email) ? `<code>Pogotowie stron VisiLogo: ${esc(website)}</code>` : '',
+    `<code>${esc(reply)}</code>`,
   ]
     .filter(Boolean)
     .join('\n');
@@ -66,7 +94,7 @@ export default async (req, context) => {
     const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: 'HTML', disable_web_page_preview: true }),
     });
     if (!res.ok) console.error('lead-ping: Telegram answered', res.status);
   } catch (error) {
