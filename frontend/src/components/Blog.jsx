@@ -35,13 +35,13 @@ const Blog = () => {
     <>
       <Seo
         title="Poradnik: strony internetowe bez żargonu | VisiLogo"
-        description="Ile kosztuje strona internetowa, po czym poznać, że wymaga naprawy, i kiedy lepiej zbudować nową. Krótkie poradniki dla właścicieli lokalnych firm."
+        description="Co zrobić, gdy strona nie działa, formularz nie wysyła wiadomości albo nie ma jej w Google, i ile to kosztuje. Poradniki krok po kroku dla właścicieli firm."
         path="/blog"
       />
       <PageHead
         crumbs={[{ label: 'Poradnik' }]}
         title="Poradnik: strony internetowe bez żargonu"
-        lead="Krótkie teksty o tym, ile kosztuje strona, po czym poznać, że wymaga naprawy, i jak nie przepłacić."
+        lead="Co zrobić, gdy strona przestaje działać, jak odzyskać do niej dostęp i ile co kosztuje. Krok po kroku, z kolejnością, w której warto sprawdzać."
         wide
       />
 

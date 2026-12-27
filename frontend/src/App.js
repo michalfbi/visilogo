@@ -30,6 +30,8 @@ import VideoPage, { VIDEO_PATH } from './pages/VideoPage';
 import DetailingPage, { DETAILING_PATH } from './pages/DetailingPage';
 import AuditPage, { AuditAutoPage, AuditDentalPage, AuditLocalPage } from './pages/AuditPage';
 import AuditReportPage from './pages/AuditReportPage';
+import EnglishHome from './pages/EnglishHome';
+import EnglishGuide, { EnglishGuides } from './pages/EnglishGuides';
 
 const SitesKielce = () => <SitesPage variant="kielce" />;
 
@@ -112,6 +114,9 @@ const ROUTES = [
   ['/baza-promptow', AIPromptLibrary],
   ['/polityka-prywatnosci', PrivacyPage],
   ['/regulamin', TermsPage],
+  ['/en', EnglishHome],
+  ['/en/guides', EnglishGuides],
+  ['/en/guides/:slug', EnglishGuide],
   ['*', NotFound],
 ];
 

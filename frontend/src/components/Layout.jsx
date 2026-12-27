@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Gauge, Bot, Crosshair, Eye, Menu, Phone, QrCode, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
+import EnglishLayout from './EnglishLayout';
 import VideoTeaser from './VideoTeaser';
 import { nb } from '../lib/typo';
 import { HAS_TRACKING, openConsentSettings } from '../lib/consent';
@@ -89,6 +90,8 @@ const Layout = ({ children }) => {
   // Landing pages keep their visitors on the page: every "quote" button goes to the page's own form.
   const cta = LANDING_CTA[location.pathname.replace(/\/$/, '')] || { to: '/#contact', label: 'Wycena w 24 h' };
   const isCurrent = (to) => location.pathname.replace(/\/$/, '') === to;
+
+  if (/^\/en(\/|$)/.test(location.pathname)) return <EnglishLayout>{children}</EnglishLayout>;
 
   if (STANDALONE_PATHS.includes(location.pathname.replace(/\/$/, ''))) {
     return (
@@ -256,6 +259,9 @@ const Layout = ({ children }) => {
               <Link to="/#faq">Pytania i odpowiedzi</Link>
               <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
               <Link to="/regulamin">Regulamin</Link>
+              <Link to="/en" hrefLang="en" lang="en">
+                English
+              </Link>
             </nav>
             <div className="footer__col">
               <h2>Kontakt</h2>

@@ -151,7 +151,15 @@ select.input {
 /* ---------- long text: articles and the privacy policy ---------- */
 
 .article__text h2 { margin-top: var(--space-md); max-width: none; font-size: var(--text-xl); line-height: 1.2; color: var(--color-ink); }
-.article__text ul, .legal ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); }
+.article__text ul { list-style: disc; }
+.article__text ol { list-style: decimal; }
+.article__text h3 { font-size: var(--text-lead); line-height: 1.3; color: var(--color-ink); }
+.article__text code { padding: 0.1em 0.35em; border-radius: 4px; background: var(--color-paper-2); font-size: 0.92em; overflow-wrap: anywhere; }
+.article__text strong { color: var(--color-ink); }
+.guide-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-md); }
+.guide-form { grid-column: 7 / span 6; }
+@media (max-width: 60rem) { .guide-form { grid-column: 1 / -1; } }
+.article__text ul, .article__text ol, .legal ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-xs); }
 .article__text li::marker, .legal li::marker { color: var(--color-accent); }
 
 .legal { display: grid; gap: var(--space-md); max-width: calc(72ch + 2 * var(--gutter)); margin-inline: 0; color: var(--color-ink-2); line-height: 1.7; }

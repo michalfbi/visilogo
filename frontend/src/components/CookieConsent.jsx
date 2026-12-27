@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { nb } from '../lib/typo';
 import { getConsent, HAS_ADS, HAS_ANALYTICS, HAS_GOOGLE_ADS, HAS_META_PIXEL, HAS_TRACKING, isPrerender, onOpenConsentSettings, setConsent } from '../lib/consent';
 
@@ -17,7 +17,39 @@ const INTRO = [
   !HAS_ANALYTICS && HAS_ADS && `Chcemy wiedzieć, które reklamy ${AD_PLACES} działają. Służy do tego ${AD_TOOLS}, które zapisują pliki cookies.`,
 ].find(Boolean);
 
+const EN_TOOLS = [HAS_ANALYTICS && 'Google Analytics', HAS_GOOGLE_ADS && 'Google Ads', HAS_META_PIXEL && 'the Meta pixel'].filter(Boolean);
+const TEXT = {
+  pl: {
+    title: 'Pliki cookies',
+    intro: `${INTRO} Włączymy je tylko za Twoją zgodą. `,
+    details: 'Szczegóły',
+    analytics: 'Statystyka odwiedzin',
+    analyticsText: ' (Google Analytics): ile osób odwiedza stronę i skąd przychodzi.',
+    ads: 'Skuteczność reklam',
+    adsText: ` (${AD_TOOLS}): która reklama ${AD_PLACES} przyniosła zapytanie.`,
+    choose: 'Wybierz, na co się zgadzasz',
+    refuse: 'Nie zgadzam się',
+    save: 'Zapisz wybór',
+    agree: 'Zgadzam się',
+  },
+  en: {
+    title: 'Cookies',
+    intro: `We would like to know how many people visit this site and where they come from. For that we use ${EN_TOOLS.join(' and ')}, which store cookies. They are switched on only if you agree. `,
+    details: 'Details (in Polish)',
+    analytics: 'Visit statistics',
+    analyticsText: ' (Google Analytics): how many people visit and where they come from.',
+    ads: 'Ad performance',
+    adsText: ` (${EN_TOOLS.filter((tool) => tool !== 'Google Analytics').join(' and ')}): which ad brought an enquiry.`,
+    choose: 'Choose what you agree to',
+    refuse: 'I do not agree',
+    save: 'Save my choice',
+    agree: 'I agree',
+  },
+};
+
 const CookieConsent = () => {
+  const { pathname } = useLocation();
+  const t = TEXT[/^\/en(\/|$)/.test(pathname) ? 'en' : 'pl'];
   const [open, setOpen] = useState(false);
   const [custom, setCustom] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -57,7 +89,7 @@ const CookieConsent = () => {
 
   const refuse = (
     <button type="button" className="btn btn--on-ink" onClick={() => decide({ analytics: false, ads: false })}>
-      Nie zgadzam się
+      {t.refuse}
     </button>
   );
 
@@ -65,11 +97,11 @@ const CookieConsent = () => {
     <section className="cookie" role="dialog" aria-modal="false" aria-labelledby="cookie-title" tabIndex={-1} ref={panelRef}>
       <div className="cookie__inner">
         <div className="cookie__copy">
-          <h2 id="cookie-title" className="cookie__title">Pliki cookies</h2>
+          <h2 id="cookie-title" className="cookie__title">{t.title}</h2>
           <p className="cookie__text">
-            {nb(`${INTRO} Włączymy je tylko za Twoją zgodą. `)}
+            {nb(t.intro)}
             <Link className="link" to="/polityka-prywatnosci">
-              Szczegóły
+              {t.details}
             </Link>
           </p>
 
@@ -79,8 +111,8 @@ const CookieConsent = () => {
                 <label className="check">
                   <input type="checkbox" checked={analytics} onChange={(e) => setAnalytics(e.target.checked)} />
                   <span>
-                    <strong>Statystyka odwiedzin</strong>
-                    {nb(' (Google Analytics): ile osób odwiedza stronę i skąd przychodzi.')}
+                    <strong>{t.analytics}</strong>
+                    {nb(t.analyticsText)}
                   </span>
                 </label>
               )}
@@ -88,8 +120,8 @@ const CookieConsent = () => {
                 <label className="check">
                   <input type="checkbox" checked={ads} onChange={(e) => setAds(e.target.checked)} />
                   <span>
-                    <strong>Skuteczność reklam</strong>
-                    {nb(` (${AD_TOOLS}): która reklama ${AD_PLACES} przyniosła zapytanie.`)}
+                    <strong>{t.ads}</strong>
+                    {nb(t.adsText)}
                   </span>
                 </label>
               )}
@@ -98,7 +130,7 @@ const CookieConsent = () => {
 
           {!custom && HAS_ANALYTICS && HAS_ADS && (
             <button type="button" className="link cookie__more" onClick={() => setCustom(true)}>
-              Wybierz, na co się zgadzasz
+              {t.choose}
             </button>
           )}
         </div>
@@ -107,11 +139,11 @@ const CookieConsent = () => {
           {refuse}
           {custom ? (
             <button type="button" className="btn btn--primary" onClick={() => decide({ analytics, ads })}>
-              Zapisz wybór
+              {t.save}
             </button>
           ) : (
             <button type="button" className="btn btn--primary" onClick={() => decide({ analytics: true, ads: true })}>
-              Zgadzam się
+              {t.agree}
             </button>
           )}
         </div>
