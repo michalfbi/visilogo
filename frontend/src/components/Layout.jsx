@@ -26,6 +26,11 @@ const TOOL_LINKS = [
 // Pages that bring their own header and footer and look like a separate site (each links back home).
 const STANDALONE_PATHS = ['/filmy-na-social-media'];
 
+const LANDING_CTA = {
+  '/pogotowie-stron': { to: '/pogotowie-stron#zgloszenie', label: 'Zgłoś awarię' },
+  '/strona-za-999': { to: '/strona-za-999#zgloszenie', label: 'Zapytaj o stronę' },
+};
+
 const Layout = ({ children }) => {
   const location = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
@@ -81,11 +86,8 @@ const Layout = ({ children }) => {
     };
   }, []);
 
-  // The Google Ads landing page keeps its visitors on the page: every "quote" button goes to its own form.
-  const cta =
-    location.pathname.replace(/\/$/, '') === '/pogotowie-stron'
-      ? { to: '/pogotowie-stron#zgloszenie', label: 'Zgłoś awarię' }
-      : { to: '/#contact', label: 'Wycena w 24 h' };
+  // Landing pages keep their visitors on the page: every "quote" button goes to the page's own form.
+  const cta = LANDING_CTA[location.pathname.replace(/\/$/, '')] || { to: '/#contact', label: 'Wycena w 24 h' };
   const isCurrent = (to) => location.pathname.replace(/\/$/, '') === to;
 
   if (STANDALONE_PATHS.includes(location.pathname.replace(/\/$/, ''))) {
