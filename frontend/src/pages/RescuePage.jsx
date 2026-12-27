@@ -268,7 +268,7 @@ const RescuePage = () => {
                 </ul>
                 <div className="plan__foot">
                   <button type="button" className={`btn btn--block${plan.highlight ? ' btn--primary' : ''}`} onClick={() => pick(plan.name)}>
-                    Zgłoś: {plan.name}
+                    {`Zgłoś: ${plan.name}`}
                     <ArrowRight size={18} aria-hidden="true" />
                   </button>
                 </div>
