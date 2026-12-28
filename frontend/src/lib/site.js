@@ -33,9 +33,10 @@ export const GA_MEASUREMENT_ID = process.env.REACT_APP_GA_MEASUREMENT_ID || 'G-X
 // Google Ads: the "AW-…" conversion ID and the labels of two conversion actions (Ads > Goals > Conversions,
 // "Use Google tag" > the part after the slash in send_to). Empty = Google Ads stays off and is not mentioned
 // in the cookie banner or the privacy policy. Loaded only with the "Skuteczność reklam" consent.
-export const GOOGLE_ADS_ID = process.env.REACT_APP_GOOGLE_ADS_ID || '';
-export const GOOGLE_ADS_LEAD_LABEL = process.env.REACT_APP_GOOGLE_ADS_LEAD_LABEL || '';
-export const GOOGLE_ADS_CALL_LABEL = process.env.REACT_APP_GOOGLE_ADS_CALL_LABEL || '';
+// Google Ads account 977-881-2152 (28.12.2026): conversions „Zgłoszenie – formularz” (150 zł) and „Kliknięcie numeru telefonu” (50 zł).
+export const GOOGLE_ADS_ID = process.env.REACT_APP_GOOGLE_ADS_ID || 'AW-18645944235';
+export const GOOGLE_ADS_LEAD_LABEL = process.env.REACT_APP_GOOGLE_ADS_LEAD_LABEL || '9zK5CLqe4dYdEKuPirtF';
+export const GOOGLE_ADS_CALL_LABEL = process.env.REACT_APP_GOOGLE_ADS_CALL_LABEL || 'A0c_CL2e4dYdEKuPirtF';
 
 // Google rating as read from the public profile. Update both values together.
 export const GOOGLE_RATING = { value: '5,0', count: 16, asOf: '27.11.2026' };
