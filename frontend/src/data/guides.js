@@ -126,8 +126,8 @@ I wyślij do siebie testową wiadomość raz w miesiącu. Trwa to minutę, a pop
   {
     _id: 'nie-mam-dostepu-do-strony-internetowej',
     slug: 'nie-mam-dostepu-do-strony-internetowej',
-    title: 'Wykonawca strony nie odpowiada, a Ty nie masz haseł. Jak odzyskać stronę i domenę',
-    seoTitle: 'Brak dostępu do strony i domeny: jak odzyskać | VisiLogo',
+    title: 'Jak odzyskać stronę internetową i domenę, gdy wykonawca nie odpowiada',
+    seoTitle: 'Jak odzyskać stronę internetową i domenę | VisiLogo',
     excerpt:
       'Strona, domena, hosting i poczta to cztery osobne rzeczy, często u czterech różnych firm. Sprawdź, co jest zapisane na Ciebie, i odzyskuj dostęp w tej kolejności.',
     category: 'Dostęp',
@@ -255,7 +255,7 @@ Nikt nie może zagwarantować pierwszego miejsca w Google. Jeśli ktoś dzwoni z
       'Prosta strona firmowa to zwykle od około 190 do 650 zł netto rocznie za domenę i hosting. Sama domena potrafi w drugim roku kosztować 20 razy więcej niż w pierwszym. Pokazujemy, skąd bierze się różnica.',
     category: 'Ceny',
     date: '2026-12-27',
-    related: ['przeniesienie-strony-na-inny-serwer', 'ile-kosztuje-strona-internetowa-kielce'],
+    related: ['przeniesienie-strony-na-inny-serwer', 'ile-kosztuje-strona-internetowa'],
     form: {
       title: 'Chcesz, żeby ktoś pilnował strony za Ciebie?',
       text: 'Aktualizacje, kopie, certyfikat, domena i drobne zmiany od 249 zł netto miesięcznie. Podaj adres, a powiemy bezpłatnie, czy to ma sens w Twoim przypadku.',
