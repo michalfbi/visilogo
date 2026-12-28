@@ -8,13 +8,15 @@ import { Link } from 'react-router-dom';
 import { CtaBand, Head, PageHead } from '../components/studio/ui';
 import { Ledger, StepsBand } from '../components/studio/blocks';
 import { planSets, repairPlans } from '../data/offer';
-import { guides } from '../data/guides';
+import { fallbackBlogPosts } from '../data/blogPosts';
 import { repairFaqs } from '../data/faq';
 import { crumbSchema, faqSchema, serviceSchema } from '../lib/schema';
 import { PHONE_DISPLAY, PHONE_HREF } from '../lib/site';
 import { nb } from '../lib/typo';
 
 const PATH = '/naprawa-stron-internetowych';
+// Every article about a broken site; price articles belong to other pages.
+const guides = fallbackBlogPosts.filter((post) => post.category !== 'Ceny');
 const DESCRIPTION =
   'Naprawa stron internetowych: błędy, wolne ładowanie, wirusy, problemy na telefonie. Diagnoza bezpłatna, naprawa od 199 zł netto, 30 dni gwarancji. Zdalnie w całej Polsce.';
 
