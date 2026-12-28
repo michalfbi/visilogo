@@ -49,8 +49,9 @@ const TEXT = {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const isPhone = (value) => value.replace(/\D/g, '').length >= 9;
 
-const GuideForm = ({ id = 'zgloszenie', title, text, need, location, lang = 'pl' }) => {
-  const t = TEXT[lang];
+const GuideForm = ({ id = 'zgloszenie', title, text, need, location, labels, lang = 'pl' }) => {
+  // `labels` lets a guide ask its own question, e.g. about a new site instead of a broken one.
+  const t = { ...TEXT[lang], ...labels };
   const fix = lang === 'pl' ? nb : (value) => value;
   const [status, setStatus] = useState('idle');
   const [marketingConsent, setMarketingConsent] = useState(false);

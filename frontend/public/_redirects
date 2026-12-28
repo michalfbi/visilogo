@@ -9,7 +9,12 @@
 /blog/ai-w-marketingu-2025            /blog                              301
 /blog/psychologia-koloru-w-sprzedazy  /blog                              301
 /blog/seo-przyszlosci                 /blog                              301
-/blog/skuteczny-landing-page          /blog/ile-kosztuje-strona-internetowa-kielce  301
+/blog/skuteczny-landing-page          /blog/ile-kosztuje-strona-internetowa  301
+
+# Articles rewritten on 28 Dec 2026 around phrases people really search for
+/blog/ile-kosztuje-strona-internetowa-kielce  /blog/ile-kosztuje-strona-internetowa  301
+/blog/objawy-ze-strona-wymaga-naprawy  /blog/strona-internetowa-nie-dziala  301
+/blog/naprawa-czy-nowa-strona         /blog/modernizacja-strony-internetowej  301
 
 # Old package pages
 /zamowienie/start                     /zamowienie/strona-wizytowka       301
