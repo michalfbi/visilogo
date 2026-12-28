@@ -5,6 +5,96 @@ import { guides } from './guides';
 // Fields are the same as in guides.js.
 export const fallbackBlogPosts = [
   {
+    _id: 'usuwanie-wirusow-wordpress',
+    slug: 'usuwanie-wirusow-wordpress',
+    title: 'Usuwanie wirusów z WordPressa: jak oczyścić zhakowaną stronę krok po kroku',
+    seoTitle: 'Usuwanie wirusów z WordPressa krok po kroku | VisiLogo',
+    excerpt:
+      'Usunięcie podejrzanego pliku zwykle nie wystarcza, bo wirus wraca furtką, której nikt nie zamknął. Oto kolejność: zabezpiecz, wyczyść, zamknij drogę wejścia, zdejmij ostrzeżenie Google.',
+    category: 'Awarie',
+    date: '2026-12-28',
+    related: ['strona-internetowa-nie-dziala', 'nie-mam-dostepu-do-strony-internetowej', 'wordpress-wystapil-blad-krytyczny'],
+    form: {
+      title: 'Strona jest zainfekowana?',
+      text: 'Podaj adres i napisz, co widzisz. Sprawdzimy ją bezpłatnie i podamy cenę, zanim cokolwiek zmienimy. Usunięcie wirusa z zabezpieczeniem strony kosztuje od 990 zł netto. Haseł na razie nie wysyłaj.',
+      need: 'Naprawa strony: wirus lub włamanie',
+      labels: { messageHint: 'np. Na telefonie strona otwiera obcy sklep, a Google pokazuje ostrzeżenie.' },
+    },
+    content: `Najpierw dwie rzeczy, których nie rób: nie usuwaj całej strony i nie wgrywaj w ciemno starej kopii. Pierwsze kasuje dowody i treści, drugie często przywraca stronę razem z dziurą, przez którą ktoś wszedł.
+
+## Po czym poznać, że strona ma wirusa
+
+- Otwiera obcy sklep, kasyno albo reklamy, czasem tylko na telefonie albo tylko po wejściu z Google.
+- Google lub przeglądarka pokazuje czerwone ostrzeżenie o niebezpiecznej witrynie.
+- Po wpisaniu w Google \`site:twojafirma.pl\` widzisz podstrony, których nie tworzyłeś, na przykład o lekach albo po japońsku.
+- W panelu jest administrator, którego nie znasz.
+- Hosting zablokował konto albo pisze o wysyłaniu spamu.
+
+Sama strona może przy tym wyglądać normalnie. Sprawdź ją na telefonie z wyłączonym Wi-Fi, w oknie prywatnym, wchodząc z wyników Google, a nie z zakładki. Zajrzyj też do Search Console, do raportu „Problemy dotyczące bezpieczeństwa”.
+
+## 1. Zabezpiecz to, co jest
+
+1. Zrób kopię plików i bazy w obecnym stanie i oznacz ją jako zainfekowaną. Przyda się, gdy czyszczenie usunie za dużo.
+2. Napisz do hostingu. Zapytaj, kiedy zauważyli problem, czy mają kopie z wcześniejszych dni i czy mogą zachować logi serwera.
+3. Włącz tryb przerwy technicznej albo poproś o to hosting, żeby strona nie szkodziła klientom.
+4. Wstrzymaj płatne reklamy, które na nią prowadzą.
+
+## 2. Zmień hasła, ale z czystego komputera
+
+Najpierw przeskanuj komputer, z którego logujesz się do strony. Potem zmień hasła do hostingu, FTP, bazy danych, wszystkich administratorów WordPressa i skrzynki, na którą przychodzi odzyskiwanie hasła. Nowe hasło do bazy trzeba też wpisać w pliku \`wp-config.php\`, inaczej strona przestanie się łączyć z bazą.
+
+W tym samym pliku wymień tak zwane klucze i sole, czyli osiem linii od \`AUTH_KEY\` do \`NONCE_SALT\`. To wylogowuje wszystkich, także włamywacza, który ma otwartą sesję.
+
+## 3. Wyczyść pliki
+
+Najpewniejsza metoda to nie szukać wirusa w każdym pliku, tylko podmienić wszystko, co da się pobrać na nowo.
+
+1. **Rdzeń WordPressa.** Usuń foldery \`wp-admin\` i \`wp-includes\` i wgraj je ze świeżej paczki z wordpress.org, w tej samej wersji. Podmień też pliki PHP w głównym folderze, oprócz \`wp-config.php\`.
+2. **Wtyczki i motyw.** Usuń je i zainstaluj ponownie z oryginalnego źródła. Ustawienia zwykle zostają w bazie. Motyw robiony na zamówienie trzeba porównać z czystą kopią od wykonawcy.
+3. **Folder \`wp-content/uploads\`.** Powinny w nim być zdjęcia i dokumenty. Plik z końcówką \`.php\` jest tu podejrzany. Zanim go usuniesz, sprawdź, czy nie utworzyła go któraś z wtyczek.
+4. **\`wp-config.php\` i \`.htaccess\`.** Przeczytaj je w całości. Szukaj obcych adresów, bardzo długich ciągów przypadkowych znaków i przekierowań, których nie ustawiałeś. Pliki \`.htaccess\` mogą być też w podfolderach.
+5. **\`wp-content/mu-plugins\`.** Wtyczki z tego folderu działają zawsze i nie da się ich wyłączyć zwykłym przyciskiem w panelu. Łatwo go przeoczyć.
+
+## 4. Wyczyść bazę i konta
+
+- Usuń administratorów, których nie znasz. Ich wpisy przypisz do swojego konta.
+- Sprawdź w Ustawieniach adres strony, adres e-mail administratora i domyślną rolę nowych użytkowników. Powinien to być Subskrybent, nie Administrator.
+- Poszukaj w treściach i widżetach obcych skryptów i linków.
+- Przejrzyj zaplanowane zadania. Nieznane zadanie potrafi co noc pobierać wirusa od nowa.
+
+Na koniec uruchom skaner, na przykład wtyczkę Wordfence. Traktuj go jako kontrolę, nie jako całe czyszczenie: skanery przeoczają dobrze ukryte furtki.
+
+## 5. Zamknij drogę, którą ktoś wszedł
+
+To krok najczęściej pomijany i powód, dla którego wirus wraca po tygodniu.
+
+- Zaktualizuj WordPressa, wtyczki, motyw i wersję PHP.
+- Usuń wtyczki i motywy, których nie używasz. Wyłączona wtyczka nadal leży na serwerze.
+- Pozbądź się płatnych wtyczek pobranych „za darmo” z obcych stron. Często mają furtkę w środku.
+- Włącz dwuetapowe logowanie dla administratorów.
+- Sprawdź inne strony na tym samym koncie hostingowym. Jedna zapomniana strona testowa może zarażać pozostałe.
+
+## 6. Zdejmij ostrzeżenie Google
+
+Zrób to dopiero po czyszczeniu. W Search Console, w raporcie „Problemy dotyczące bezpieczeństwa”, kliknij „Poproś o sprawdzenie” i opisz, co zostało zrobione. Sprawdź tam też, czy włamywacz nie dodał siebie jako właściciela witryny.
+
+[Według Google](https://web.dev/articles/request-a-review?hl=pl) sprawdzenie po phishingu trwa około jednego dnia, po złośliwym oprogramowaniu kilka dni, a po włamaniu ze spamem nawet kilka tygodni. Zbyt wczesna prośba tylko wydłuża czas z ostrzeżeniem.
+
+## Czy trzeba to komuś zgłosić
+
+Jeśli na stronie są dane klientów, na przykład zamówienia, konta albo wiadomości z formularza, włamanie może być naruszeniem ochrony danych. Administrator danych ma wtedy [72 godziny od stwierdzenia naruszenia](https://www.edpb.europa.eu/sme/assess-the-risks/data-breaches_pl) na zgłoszenie go do UODO, chyba że ryzyko dla tych osób jest mało prawdopodobne. Ocenę zapisz, nawet jeśli nie zgłaszasz, a w razie wątpliwości zapytaj prawnika.
+
+## Kopia zapasowa: kiedy wystarczy
+
+Przywrócenie kopii ma sens, gdy wiesz, kiedy doszło do włamania, i masz kopię sprzed tej daty. Infekcja często trwa tygodniami, zanim ktoś ją zauważy, więc wczorajsza kopia bywa już zarażona. Po przywróceniu i tak zrób kroki 2 i 5.
+
+## Ile kosztuje usunięcie wirusa
+
+U nas od 990 zł netto. Zaczynamy w ciągu 24 godzin, a termin to do 72 godzin. W cenie jest czyszczenie plików i bazy, zmiana haseł, zabezpieczenie strony i raport, co się stało. Szczegóły są na stronie [naprawa stron](/naprawa-stron-internetowych).
+
+Samodzielne czyszczenie ma sens przy prostej wizytówce i dostępie do hostingu. Oddaj to komuś, gdy strona to sklep, gdy wirus wrócił po pierwszym czyszczeniu albo gdy nie wiesz, co jest na serwerze. Pytaj każdego wykonawcę o jedno: co zrobi, żeby wirus nie wrócił.`,
+  },
+  {
     _id: 'ile-kosztuje-strona-internetowa',
     slug: 'ile-kosztuje-strona-internetowa',
     title: 'Ile kosztuje strona internetowa dla firmy w 2026 roku',
@@ -162,7 +252,7 @@ Otwórz stronę na telefonie z wyłączonym Wi-Fi. Jeśli tam działa, problem j
 - **Połączenie nie jest prywatne.** Wygasł certyfikat. Kroki są w poradniku o [stronie niezabezpieczonej](/blog/strona-niezabezpieczona-co-zrobic).
 - **W witrynie wystąpił błąd krytyczny.** To WordPress. Zobacz [co zrobić po kolei](/blog/wordpress-wystapil-blad-krytyczny).
 - **Konto zawieszone, account suspended albo strona hostingu zamiast Twojej.** Zwykle nieopłacona faktura, przekroczony limit albo wykryty wirus. Powód poda hosting.
-- **Obca treść, reklamy, przekierowanie gdzie indziej.** Potraktuj to jak włamanie: nie loguj się z tego komputera do banku, zmień hasła i zachowaj kopię plików do sprawdzenia.
+- **Obca treść, reklamy, przekierowanie gdzie indziej.** To najpewniej włamanie. Zobacz, [jak usunąć wirusa z WordPressa](/blog/usuwanie-wirusow-wordpress).
 
 ## Krok 3. Ustal, do kogo dzwonić
 
