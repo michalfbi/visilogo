@@ -259,6 +259,7 @@ const Layout = ({ children }) => {
               <Link to="/#faq">Pytania i odpowiedzi</Link>
               <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
               <Link to="/regulamin">Regulamin</Link>
+              <Link to="/dla-agencji">Dla agencji</Link>
               <Link to="/en" hrefLang="en" lang="en">
                 English
               </Link>

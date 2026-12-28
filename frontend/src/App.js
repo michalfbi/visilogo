@@ -10,6 +10,7 @@ import Home from './pages/Home';
 import SitesPage from './pages/SitesPage';
 import RepairPage from './pages/RepairPage';
 import PromoPage, { PROMO_PATH } from './pages/PromoPage';
+import AgencyPage, { AGENCY_PATH } from './pages/AgencyPage';
 import RescuePage from './pages/RescuePage';
 import CarePage from './pages/CarePage';
 import PricingPage from './pages/PricingPage';
@@ -94,6 +95,7 @@ const ROUTES = [
   ['/naprawa-stron-internetowych', RepairPage],
   ['/pogotowie-stron', RescuePage],
   [PROMO_PATH, PromoPage],
+  [AGENCY_PATH, AgencyPage],
   ['/opieka-nad-strona', CarePage],
   ['/cennik', PricingPage],
   ['/proces', ProcessPage],
