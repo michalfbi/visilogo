@@ -583,6 +583,7 @@ const VideoPage = () => {
           <span aria-hidden="true">←</span> Wróć na stronę główną VisiLogo
         </Link>
         <span>VisiLogo, Kielce, województwo świętokrzyskie</span>
+        <Link to="/filmy-dla-nieruchomosci">Filmy dla nieruchomości</Link>
         <Link to="/polityka-prywatnosci">Polityka prywatności</Link>
       </footer>
     </div>

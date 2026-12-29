@@ -1,5 +1,12 @@
 # VisiLogo design system (Bold)
 
+## Filmy dla nieruchomości: standalone page (29 Dec 2026)
+
+- `/filmy-dla-nieruchomosci` (`pages/PropertyFilmPage.jsx`, styles `styles/nieruchomosci.css`, scoped under `.pf`). Michał asked for a premium real-estate look. Blue hour palette: dusk blue `#111a24`, mist `#e6eaed`, lamp `#f2ae6c` for actions only. Tenor Sans headings, Geist text, square corners, hairlines.
+- Signature: the camera walk (range input drives an all-keyframe film and a floor plan). `CAM` in the page repeats the camera path of the rendered scene; change both together.
+- Media in `public/media/nieruchomosci/` come from our own Blender scene, not from any agency. The page says so. Never use an agency's photos here without its written consent.
+- Price 199 zł a film (Michał, 29 Dec 2026), shown as "od 199 zł".
+
 ## Filmy na social media: standalone page (7 Dec 2026)
 
 - `/filmy-na-social-media` (`pages/VideoPage.jsx`, styles `styles/filmy.css`, all scoped under `.fsm`). Michał asked for a subpage that feels like a separate site: dark, animated, VisiLogo orange and the V mark, headings in Geist 600 (he asked for a more minimal face). It is the only page outside the site look; do not copy it elsewhere.

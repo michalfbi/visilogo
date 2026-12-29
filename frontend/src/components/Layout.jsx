@@ -25,7 +25,7 @@ const TOOL_LINKS = [
 ];
 
 // Pages that bring their own header and footer and look like a separate site (each links back home).
-const STANDALONE_PATHS = ['/filmy-na-social-media'];
+const STANDALONE_PATHS = ['/filmy-na-social-media', '/filmy-dla-nieruchomosci'];
 
 const LANDING_CTA = {
   '/pogotowie-stron': { to: '/pogotowie-stron#zgloszenie', label: 'Zgłoś awarię' },
@@ -243,6 +243,7 @@ const Layout = ({ children }) => {
               ))}
               <Link to="/#social-media">Social media</Link>
               <Link to="/filmy-na-social-media">Filmy na social media</Link>
+              <Link to="/filmy-dla-nieruchomosci">Filmy dla nieruchomości</Link>
               <Link to="/strony-dla-detailingu-i-warsztatow">Strony dla detailingu i warsztatów</Link>
             </nav>
             <nav className="footer__col" aria-labelledby="f-tools">
