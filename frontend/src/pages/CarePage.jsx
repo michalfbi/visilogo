@@ -85,7 +85,7 @@ const CarePage = () => (
       <div className="container">
         <Head id="care-plans-title" title="Pakiety opieki" lead={planSets[2].description} />
         <PlanSet set={planSets[2]} />
-        <p>
+        <p style={{ marginTop: 32 }}>
           Nie wiesz, czy opieka się opłaca?{' '}
           <Link className="link" to="/blog/opieka-nad-strona-wordpress">
             Co powinna obejmować i kiedy wystarczy robić to samemu
