@@ -255,7 +255,7 @@ Nikt nie może zagwarantować pierwszego miejsca w Google. Jeśli ktoś dzwoni z
       'Prosta strona firmowa to zwykle od około 190 do 650 zł netto rocznie za domenę i hosting. Sama domena potrafi w drugim roku kosztować 20 razy więcej niż w pierwszym. Pokazujemy, skąd bierze się różnica.',
     category: 'Ceny',
     date: '2026-12-27',
-    related: ['przeniesienie-strony-na-inny-serwer', 'ile-kosztuje-strona-internetowa'],
+    related: ['opieka-nad-strona-wordpress', 'przeniesienie-strony-na-inny-serwer', 'ile-kosztuje-strona-internetowa'],
     form: {
       title: 'Chcesz, żeby ktoś pilnował strony za Ciebie?',
       text: 'Aktualizacje, kopie, certyfikat, domena i drobne zmiany od 249 zł netto miesięcznie. Podaj adres, a powiemy bezpłatnie, czy to ma sens w Twoim przypadku.',
@@ -297,7 +297,7 @@ Strona na WordPressie potrzebuje aktualizacji, kopii zapasowych i kogoś, kto za
 2. **Płacisz za awarie.** Tanio, dopóki nic się nie dzieje. U nas pojedyncza usterka kosztuje od 199 zł, a ratunek po włamaniu od 990 zł.
 3. **Stała opieka.** U nas od 249 zł miesięcznie, czyli około 3 000 zł rocznie. W zamian są aktualizacje, cotygodniowa kopia, monitoring, pilnowanie certyfikatu i domeny oraz 30 minut zmian w treści co miesiąc.
 
-Jeśli masz jednostronicową wizytówkę, która zmienia się raz na dwa lata, stała opieka jest przesadą. Opłaca się, gdy strona przynosi zapytania, ma sklep lub rezerwacje albo gdy regularnie zmieniasz ceny i ofertę.
+Jeśli masz jednostronicową wizytówkę, która zmienia się raz na dwa lata, stała opieka jest przesadą. Opłaca się, gdy strona przynosi zapytania, ma sklep lub rezerwacje albo gdy regularnie zmieniasz ceny i ofertę. Pełny zakres, pytania do wykonawcy i listę do zrobienia samemu znajdziesz w poradniku [opieka nad stroną WordPress](/blog/opieka-nad-strona-wordpress).
 
 ## Jak zapłacić mniej
 

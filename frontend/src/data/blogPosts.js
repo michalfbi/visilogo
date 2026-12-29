@@ -5,6 +5,93 @@ import { guides } from './guides';
 // Fields are the same as in guides.js.
 export const fallbackBlogPosts = [
   {
+    _id: 'opieka-nad-strona-wordpress',
+    slug: 'opieka-nad-strona-wordpress',
+    title: 'Opieka nad stroną WordPress: co obejmuje, ile kosztuje i kiedy jej nie potrzebujesz',
+    seoTitle: 'Opieka nad stroną WordPress: zakres i cena 2026 | VisiLogo',
+    excerpt:
+      'U nas opieka kosztuje od 249 zł netto miesięcznie. Zobacz, co powinno być w takiej kwocie, o co zapytać wykonawcę przed podpisaniem umowy i co zrobić samemu, jeśli abonament się nie opłaca.',
+    category: 'Opieka',
+    date: '2026-12-29',
+    related: ['ile-kosztuje-utrzymanie-strony-internetowej', 'usuwanie-wirusow-wordpress', 'strona-wolno-sie-laduje'],
+    form: {
+      title: 'Sprawdzimy, czego potrzebuje Twoja strona',
+      text: 'Przegląd na start jest bezpłatny. Podaj adres, a powiemy, czy strona ma zaległe aktualizacje i ważny certyfikat i czy opieka od 249 zł netto miesięcznie ma u Ciebie sens. Haseł na razie nie wysyłaj.',
+      need: 'Opieka nad stroną',
+      labels: {
+        message: 'Kto teraz zajmuje się stroną?',
+        messageHint: 'np. Nikt od dwóch lat. WordPress, 8 podstron, ceny zmieniamy raz w miesiącu.',
+        send: 'Poproś o bezpłatny przegląd',
+        done: 'Sprawdzimy stronę i odpowiemy w ciągu jednego dnia roboczego. Jeśli strona właśnie nie działa, zadzwoń od razu.',
+      },
+    },
+    content: `Opieka nad stroną to stała miesięczna opłata za to, że ktoś aktualizuje stronę, robi kopie zapasowe, zauważa awarie i wprowadza drobne zmiany. U nas kosztuje od 249 zł netto miesięcznie. Nie każda strona jej potrzebuje, więc na końcu jest też lista rzeczy do zrobienia samemu.
+
+## Co powinna obejmować opieka
+
+- **Aktualizacje WordPressa, wtyczek i motywu.** Razem ze sprawdzeniem po każdej z nich, czy strona i formularz nadal działają. Samo kliknięcie „Aktualizuj” to nie opieka.
+- **Kopie zapasowe.** Plików i bazy, trzymane poza serwerem strony. Kopia na tym samym serwerze przepada razem z nim.
+- **Monitoring.** Ktoś ma wiedzieć o awarii przed Twoim klientem.
+- **Certyfikat i domena.** Pilnowanie terminów, żeby strona nie zniknęła przez nieopłaconą fakturę.
+- **Zmiany w treści.** Ustalona liczba minut lub godzin na ceny, zdjęcia i godziny otwarcia.
+- **Czas reakcji.** Zapisany w umowie, a nie „najszybciej, jak się da”.
+
+## Czy WordPress nie aktualizuje się sam
+
+Częściowo. Małe poprawki bezpieczeństwa samego WordPressa domyślnie instalują się automatycznie. Wtyczki już nie: automatyczną aktualizację trzeba włączyć osobno przy każdej z nich, a płatne wtyczki często przestają się aktualizować po wygaśnięciu licencji.
+
+Automat nie sprawdzi też, czy po aktualizacji działa formularz. Strona może wyglądać dobrze i przez miesiąc nie wysłać ani jednego zapytania.
+
+Jest jeszcze PHP, czyli język, w którym działa WordPress. Jego wersję zmienia się na hostingu, nie w panelu strony. Wersja 8.2 przestaje dostawać poprawki bezpieczeństwa [z końcem 2026 roku](https://www.php.net/supported-versions.php), a starsze już ich nie mają. Swoją sprawdzisz w panelu WordPressa: Narzędzia, Stan witryny, zakładka Informacje, sekcja Serwer.
+
+## Ile kosztuje opieka u nas
+
+- **Opieka, 249 zł netto miesięcznie.** Aktualizacje co miesiąc, kopia co tydzień, monitoring, certyfikat i domena, 30 minut zmian w treści. Reakcja na awarię w 1 dzień roboczy.
+- **Opieka Plus, 390 zł netto miesięcznie.** To samo, a do tego 2 godziny zmian, codzienna kopia, miesięczny raport z odwiedzin i zapytań, test szybkości co kwartał. Reakcja tego samego dnia roboczego.
+- **Pakiet 5 godzin, 690 zł netto jednorazowo.** Bez abonamentu, ważny 6 miesięcy. Dla kogoś, kto ma listę zmian, a nie potrzebuje stałej opieki.
+
+Umowa trwa minimum 3 miesiące, potem obowiązuje miesięczne wypowiedzenie. Zajmujemy się też stronami, których nie robiliśmy. Osobno płacisz za hosting i domenę, a nowe podstrony i większe przebudowy wyceniamy oddzielnie. Pełny zakres jest na stronie [opieka nad stroną](/opieka-nad-strona).
+
+Ile kosztują sama domena i hosting, liczymy w poradniku [ile kosztuje utrzymanie strony](/blog/ile-kosztuje-utrzymanie-strony-internetowej).
+
+## O co zapytać przed podpisaniem umowy
+
+1. Gdzie są kopie zapasowe i kiedy ostatnio ktoś sprawdził, czy da się z nich przywrócić stronę?
+2. Co dokładnie jest w cenie, gdy strona padnie albo ktoś się na nią włamie, a co jest płatne osobno?
+3. Ile czasu na zmiany mam w miesiącu i co się dzieje z niewykorzystanym? U nas nie przechodzi na kolejny miesiąc.
+4. Na kogo są zarejestrowane domena i hosting? Powinny być na Twoją firmę.
+5. Co dostanę po zakończeniu umowy? Powinny to być aktualna kopia strony i wszystkie dostępy.
+
+Jeśli wykonawca nie odpowie na pierwsze pytanie, płacisz za spokój, którego nie ma.
+
+## Kiedy opieka się opłaca
+
+- Strona przynosi zapytania albo rezerwacje i dzień przerwy to realna strata.
+- Masz sklep, konta klientów lub formularz z danymi osobowymi.
+- Często zmieniasz ceny, ofertę albo zdjęcia.
+- Nikt w firmie nie ma dostępu do panelu albo nikt nie pamięta, kiedy były ostatnie aktualizacje.
+
+Dla porównania: u nas usunięcie jednej usterki kosztuje od 199 zł netto, a [oczyszczenie strony z wirusa](/blog/usuwanie-wirusow-wordpress) od 990 zł netto. Opieka nie daje gwarancji, że nic się nie stanie. Zmniejsza ryzyko i skraca przerwę.
+
+## Kiedy nie warto
+
+Przy prostej wizytówce, która zmienia się raz na dwa lata i nie jest głównym źródłem klientów, abonament to za dużo. Wystarczy godzina w miesiącu:
+
+1. Zrób kopię plików i bazy i pobierz ją na swój komputer albo do chmury.
+2. Zaktualizuj wtyczki, motyw i WordPressa. Najlepiej rano w dzień roboczy, nie w piątek po południu.
+3. Otwórz stronę na telefonie i wyślij do siebie wiadomość przez formularz.
+4. Usuń wtyczki, których nie używasz.
+5. Sprawdź datę ważności domeny i certyfikatu.
+
+Ustaw przypomnienie w kalendarzu. Jeśli trzeci raz z rzędu je przesuniesz, to znak, że lepiej to komuś oddać.
+
+## Jak wygląda przekazanie strony
+
+Zaczynamy od przeglądu: aktualizacje, kopie, zabezpieczenia. Jeśli coś trzeba najpierw naprawić, podajemy osobną cenę przed rozpoczęciem prac. Potem ustawiamy kopie i monitoring. Start zajmuje 3 dni robocze.
+
+Potrzebny będzie dostęp do panelu WordPressa i hostingu. Najlepiej załóż osobne konto, które po zakończeniu współpracy po prostu usuniesz. Nie masz haseł? Zacznij od poradnika [nie mam dostępu do strony](/blog/nie-mam-dostepu-do-strony-internetowej).`,
+  },
+  {
     _id: 'usuwanie-wirusow-wordpress',
     slug: 'usuwanie-wirusow-wordpress',
     title: 'Usuwanie wirusów z WordPressa: jak oczyścić zhakowaną stronę krok po kroku',
