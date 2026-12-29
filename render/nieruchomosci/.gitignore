@@ -1,0 +1,6 @@
+ph/
+tex/
+hdr/
+out/
+*.blend
+__pycache__/
