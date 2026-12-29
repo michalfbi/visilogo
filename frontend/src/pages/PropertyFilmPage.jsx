@@ -51,6 +51,12 @@ const Mark = () => (
   </svg>
 );
 
+/* The sharpest file the screen can show, and no bigger: the width counts real pixels, so retina screens get more. */
+const pickSize = (sizes, cssWidth) => {
+  const need = cssWidth * Math.min(window.devicePixelRatio || 1, 2) * 0.8;
+  return sizes.find((w) => w >= need) || sizes[sizes.length - 1];
+};
+
 /* Camera path of the rendered shot, in metres (x to the right, y towards the garden). */
 const CAM = { from: [3.3, -6.75], to: [1.55, -4.35], aimFrom: [-0.9, -1], aimTo: [-1.5, 0.6], half: 0.708 };
 const ease = (t) => t * t * (3 - 2 * t) * 0.35 + t * 0.65;
@@ -123,7 +129,7 @@ const CameraWalk = () => {
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       v.preload = 'auto';
-      v.load();
+      v.src = `${M}/salon-${pickSize([1280, 1920], el.offsetWidth)}.mp4`;
       near.disconnect();
     }, { rootMargin: '600px' });
     near.observe(el);
@@ -159,7 +165,7 @@ const CameraWalk = () => {
   return (
     <div className="pf-walk">
       <div className="pf-walk__frame" ref={frame}>
-        <video ref={video} src={`${M}/salon.mp4`} poster={`${M}/salon.jpg`} width="1024" height="576" muted playsInline preload="none" onSeeked={seek} onLoadedData={seek} aria-label="Salon z kominkiem i przeszkloną ścianą, widok na taras i basen o zmierzchu" />
+        <video ref={video} poster={`${M}/salon-1920.jpg`} width="1920" height="1080" muted playsInline preload="none" onSeeked={seek} onLoadedData={seek} aria-label="Salon z kominkiem i przeszkloną ścianą, widok na taras i basen o zmierzchu" />
         <span className="pf-walk__state" aria-hidden="true">{percent < 2 ? 'Zdjęcie' : 'Film'}</span>
       </div>
       <div className="pf-walk__side">
@@ -267,7 +273,11 @@ const Hero = () => {
     const v = video.current;
     // React does not always write the muted attribute, and browsers only autoplay muted video.
     v.muted = true;
-    if (!PRERENDER && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+    if (PRERENDER) return;
+    // The film covers the screen, so on tall phones its width follows from the height.
+    const box = v.parentElement;
+    v.src = `${M}/dom-${pickSize([1280, 1920, 3200], Math.max(box.offsetWidth, (box.offsetHeight * 16) / 9))}.mp4`;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
   }, []);
 
   const toggle = () => {
@@ -278,7 +288,8 @@ const Hero = () => {
 
   return (
     <section className="pf-hero">
-      <video ref={video} className="pf-hero__film" src={`${M}/dom.mp4`} poster={`${M}/dom.jpg`} muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden="true" tabIndex={-1} />
+      <img className="pf-hero__film" src={`${M}/dom-1920.jpg`} srcSet={`${M}/dom-1280.jpg 1280w, ${M}/dom-1920.jpg 1920w, ${M}/dom-3200.jpg 3200w`} sizes="max(100vw, 178vh)" alt="" fetchPriority="high" />
+      <video ref={video} className="pf-hero__film" muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden="true" tabIndex={-1} />
       <div className="pf-hero__copy">
         <h1>
           <span>{nb('Pokaż dom w ruchu.')}</span> <span>{nb('Wystarczą zdjęcia z ogłoszenia.')}</span>
@@ -379,7 +390,7 @@ const PropertyFilmPage = () => (
     </section>
 
     <section className="pf-truth">
-      <img src={`${M}/okno.jpg`} alt="" width="1280" height="720" loading="lazy" />
+      <img src={`${M}/okno-1920.jpg`} alt="" width="1920" height="1080" loading="lazy" />
       <div className="pf-truth__copy">
         <h2>{nb('Film ma się zgadzać z domem')}</h2>
         <p>{nb('Każde ujęcie porównujemy ze zdjęciem: układ, meble, okna i widok mają się zgadzać. Nie dodajemy mebli i nie poprawiamy wnętrz.')}</p>

@@ -1,34 +1,35 @@
 /*
  * /filmy-dla-nieruchomosci (pages/PropertyFilmPage.jsx). Scoped under .pf.
  * Idea: the blue hour, when estate photographers shoot houses: dusk blue outside, lamp light inside.
- * Type: Tenor Sans (self-hosted, SIL OFL) for headings and figures, Geist for text.
+ * Type: Instrument Sans (self-hosted variable, SIL OFL) for everything: 500 for headings and figures, 400 for text.
  * Signature: the camera walk with a floor plan. Square corners and hairlines, like an architect's drawing.
  */
-@font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/tenor-sans-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-@font-face { font-family: "Tenor Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/tenor-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 .pf {
   --night: #111a24; --night-2: #1b2734; --dusk: #a9b8c6; --mist: #e6eaed; --white: #f7f9fa;
   --ink: #15202b; --ink-2: #465463; --lamp: #f2ae6c; --line: rgba(21, 32, 43, .2);
-  --head: "Tenor Sans", "Geist", sans-serif;
-  background: var(--mist); color: var(--ink); font: 400 17px/1.6 Geist, system-ui, sans-serif; overflow-x: clip;
-  --side: max(5vw, 20px, calc((100vw - 1280px) / 2));
+  --head: "Instrument Sans", "Geist", system-ui, sans-serif;
+  background: var(--mist); color: var(--ink); font: 400 17px/1.6 var(--head); overflow-x: clip;
+  --wide: clamp(1280px, 62vw, 1840px);
+  --side: max(5vw, 20px, calc((100vw - var(--wide)) / 2));
 }
 .pf *, .pf *::before, .pf *::after { box-sizing: border-box; min-width: 0; }
 .pf a { color: inherit; }
-.pf h1, .pf h2, .pf h3 { margin: 0; max-width: none; font-family: var(--head); font-weight: 400; text-transform: none; letter-spacing: -.015em; word-spacing: normal; line-height: 1.12; text-wrap: balance; color: inherit; }
+.pf h1, .pf h2, .pf h3 { margin: 0; max-width: none; font-family: var(--head); font-weight: 500; text-transform: none; letter-spacing: -.03em; word-spacing: normal; line-height: 1.1; text-wrap: balance; color: inherit; }
 .pf h2 { font-size: clamp(30px, 3.9vw, 54px); }
-.pf h3 { font-size: 23px; line-height: 1.25; letter-spacing: 0; }
+.pf h3 { font-size: 22px; line-height: 1.25; letter-spacing: -.015em; }
 .pf p, .pf dl, .pf dd, .pf ol { margin: 0; }
 .pf p { max-width: 60ch; text-wrap: pretty; }
 .pf :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .pf section[id] { scroll-margin-top: 0; }
-.pf-wrap { max-width: 1280px; margin: 0 auto; }
+.pf-wrap { max-width: var(--wide); margin: 0 auto; }
 .pf-band { padding: clamp(72px, 9vw, 136px) var(--side); }
 .pf-band--join { padding-top: 0; }
 .pf-night { background: var(--night); color: var(--white); }
 
-.pf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border: 1px solid transparent; border-radius: 0; font: 500 17px/1.2 Geist, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s; }
+.pf-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px; border: 1px solid transparent; border-radius: 0; font: 500 17px/1.2 var(--head); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .2s, color .2s; }
 .pf-btn--lamp { background: var(--lamp); color: var(--ink) !important; }
 .pf-btn--lamp:hover { background: #ffc894; }
 .pf-btn--night { background: var(--night); color: var(--white) !important; }
@@ -69,7 +70,7 @@
 .pf-plan__path { stroke: var(--lamp); stroke-width: .05; stroke-dasharray: .14 .12; }
 .pf-plan__cone { fill: var(--lamp); fill-opacity: .26; stroke: none; }
 .pf-plan__cam { fill: var(--lamp); stroke: none; }
-.pf-walk__label { display: block; margin-bottom: 6px; font-family: var(--head); font-size: 23px; }
+.pf-walk__label { display: block; margin-bottom: 6px; font-weight: 500; font-size: 21px; letter-spacing: -.015em; }
 .pf-walk input[type="range"] { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 44px; margin: 0; padding: 0; border: 0; background: transparent; cursor: grab; }
 .pf-walk input[type="range"]:active { cursor: grabbing; }
 .pf-walk input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, var(--lamp) var(--p), #5c6d7d var(--p)); }
@@ -80,8 +81,8 @@
 .pf .pf-small { margin-top: 28px; max-width: 78ch; font-size: 15px; color: var(--dusk); }
 
 .pf-sheet { display: grid; grid-template-columns: 1fr 1.5fr; gap: 48px clamp(40px, 8vw, 128px); align-items: start; }
-.pf-price { margin: 28px 0 2px !important; font-family: var(--head); line-height: 1; }
-.pf-price span { font-size: clamp(60px, 7.5vw, 104px); letter-spacing: -.03em; white-space: nowrap; }
+.pf-price { margin: 28px 0 2px !important; font-weight: 500; line-height: 1; }
+.pf-price span { font-size: clamp(60px, 7.5vw, 104px); letter-spacing: -.045em; white-space: nowrap; }
 .pf-price small { font-size: 24px; }
 .pf-sheet__price .pf-btn { margin-top: 30px; }
 .pf-facts { border-top: 1px solid var(--ink); }
@@ -91,7 +92,7 @@
 
 .pf-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px clamp(28px, 4vw, 64px); margin-top: clamp(32px, 4vw, 56px) !important; padding: 0; list-style: none; counter-reset: s; }
 .pf-steps li { counter-increment: s; }
-.pf-steps li::before { content: counter(s); display: block; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); font: 400 34px/1 var(--head); }
+.pf-steps li::before { content: counter(s); display: block; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); font: 500 32px/1 var(--head); }
 .pf-steps p { margin-top: 10px; color: var(--ink-2); }
 
 .pf-truth { display: grid; grid-template-columns: 1.15fr 1fr; background: #cfd8df; }
@@ -103,7 +104,7 @@
 .pf-faq { display: grid; grid-template-columns: 1fr 1.9fr; gap: 32px 64px; }
 .pf-faq details { border-bottom: 1px solid var(--line); }
 .pf-faq details:first-child { border-top: 1px solid var(--ink); }
-.pf-faq summary { position: relative; padding: 20px 44px 20px 0; font-family: var(--head); font-size: 21px; line-height: 1.35; cursor: pointer; list-style: none; }
+.pf-faq summary { position: relative; padding: 20px 44px 20px 0; font-weight: 500; font-size: 19px; letter-spacing: -.01em; line-height: 1.35; cursor: pointer; list-style: none; }
 .pf-faq summary::-webkit-details-marker { display: none; }
 .pf-faq summary::before, .pf-faq summary::after { content: ""; position: absolute; top: 34px; right: 4px; width: 16px; height: 1.5px; background: currentColor; }
 .pf-faq summary::after { transform: rotate(90deg); }
@@ -112,12 +113,12 @@
 
 .pf-end { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 7vw, 112px); align-items: start; }
 .pf-end > div > p { margin-top: 22px; }
-.pf-tel { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--head); font-size: 28px; color: var(--white) !important; text-decoration: none; }
+.pf-tel { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; font-size: 28px; letter-spacing: -.02em; color: var(--white) !important; text-decoration: none; }
 .pf-tel:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 7px; }
 .pf-form { display: grid; gap: 20px; }
 .pf-field { display: grid; gap: 7px; }
 .pf-field small { font-size: 15px; color: var(--dusk); }
-.pf-field input { width: 100%; height: 54px; padding: 0 16px; border: 1px solid #63758a; border-radius: 0; background: var(--night-2); color: var(--white); font: 400 17px Geist, sans-serif; }
+.pf-field input { width: 100%; height: 54px; padding: 0 16px; border: 1px solid #63758a; border-radius: 0; background: var(--night-2); color: var(--white); font: 400 17px var(--head); }
 .pf-field input:focus { outline: 2px solid var(--lamp); outline-offset: 0; border-color: var(--lamp); }
 .pf-form .check { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.5; color: #c3cfd9; }
 .pf-form .check input { flex: none; accent-color: var(--lamp); }
@@ -150,4 +151,19 @@
   .pf-facts div { grid-template-columns: 92px 1fr; gap: 16px; }
   .pf-walk__side { grid-template-columns: 1fr; }
   .pf-plan { max-width: 260px; margin-inline: auto; order: 2; }
+}
+
+/* Very wide screens (Michał works on ~3400 px): type grows with the wider column. */
+@media (min-width: 2200px) {
+  .pf { font-size: 20px; }
+  .pf h2 { font-size: 68px; }
+  .pf h3 { font-size: 27px; }
+  .pf-hero h1 { font-size: 88px; }
+  .pf-truth h2 { font-size: 54px; }
+  .pf-hero__row p { font-size: 22px; }
+  .pf-btn, .pf-field input { font-size: 20px; }
+  .pf-btn { min-height: 62px; padding: 0 36px; }
+  .pf-walk__label { font-size: 25px; }
+  .pf-faq summary { font-size: 23px; }
+  .pf .pf-small, .pf-walk__state, .pf-walk__ends, .pf-field small, .pf-form .check, .pf-form .note, .pf-foot { font-size: 17px; }
 }

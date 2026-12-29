@@ -2,7 +2,7 @@
 
 ## Filmy dla nieruchomości: standalone page (29 Dec 2026)
 
-- `/filmy-dla-nieruchomosci` (`pages/PropertyFilmPage.jsx`, styles `styles/nieruchomosci.css`, scoped under `.pf`). Michał asked for a premium real-estate look. Blue hour palette: dusk blue `#111a24`, mist `#e6eaed`, lamp `#f2ae6c` for actions only. Tenor Sans headings, Geist text, square corners, hairlines.
+- `/filmy-dla-nieruchomosci` (`pages/PropertyFilmPage.jsx`, styles `styles/nieruchomosci.css`, scoped under `.pf`). Michał asked for a premium real-estate look. Blue hour palette: dusk blue `#111a24`, mist `#e6eaed`, lamp `#f2ae6c` for actions only. Instrument Sans throughout (500 headings with -.03em tracking, 400 text; Michał asked for a more professional face on 29.12, so no Tenor Sans), square corners, hairlines. Media come in several widths (hero up to 3200 px) because Michał views the site on a ~3400 px screen: never ship one small file stretched full width.
 - Signature: the camera walk (range input drives an all-keyframe film and a floor plan). `CAM` in the page repeats the camera path of the rendered scene; change both together.
 - Media in `public/media/nieruchomosci/` come from our own Blender scene, not from any agency. The page says so. Never use an agency's photos here without its written consent.
 - Price 199 zł a film (Michał, 29 Dec 2026), shown as "od 199 zł".
