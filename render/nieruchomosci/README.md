@@ -8,3 +8,7 @@ Scena Blender (Cycles) budowana skryptem. Skany i niebo: Poly Haven, licencja CC
 
 Argumenty: kamera, od klatki, do klatki, szerokość, próbki, liczba klatek ujęcia, krok, skip (pomija gotowe).
 Zmienne: GPU=1 (Metal), WAVE i FIRE (ruch wody i ognia na klatkę). `post.py` dodaje poświatę, winietę i ziarno.
+
+    Blender -b --python walk.py -- walk 0 241 2880 64 241 1 skip   # spacer z ogrodu do salonu (potrzebuje lawn.blend)
+
+`walk.py` to ta sama scena z trzecią kamerą i poprawioną szybą.
