@@ -5,6 +5,95 @@ import { guides } from './guides';
 // Fields are the same as in guides.js.
 export const fallbackBlogPosts = [
   {
+    _id: 'strona-wizytowka-cena',
+    slug: 'strona-wizytowka-cena',
+    title: 'Strona wizytówka: cena, co zawiera i kiedy firmie wystarczy',
+    seoTitle: 'Strona wizytówka: cena i zakres 2026 | VisiLogo',
+    excerpt:
+      'U nas strona wizytówka kosztuje od 1 900 zł netto i powstaje w 7–10 dni roboczych. Zobacz, co jest w tej kwocie, ile zapłacisz razem za pierwszy rok i kiedy lepiej wybrać coś innego.',
+    category: 'Ceny',
+    date: '2026-12-29',
+    related: ['ile-kosztuje-strona-internetowa', 'ile-kosztuje-utrzymanie-strony-internetowej', 'strona-nie-wyswietla-sie-w-google'],
+    form: {
+      title: 'Bezpłatna wycena wizytówki',
+      text: 'Napisz, czym zajmuje się firma i co klient ma znaleźć na stronie. Odpowiemy z konkretną kwotą i powiemy wprost, jeśli wizytówka Ci nie wystarczy.',
+      need: 'Nowa strona: wizytówka',
+      labels: {
+        website: 'Obecna strona, jeśli jest',
+        message: 'Czym zajmuje się firma?',
+        messageHint: 'np. Gabinet fizjoterapii, 5 usług, cennik i zdjęcia mam. Potrzebny telefon, mapa i formularz.',
+        send: 'Poproś o wycenę',
+        done: 'Przygotujemy wycenę i odpowiemy w ciągu jednego dnia roboczego. Jeśli sprawa jest pilna, zadzwoń od razu.',
+      },
+    },
+    content: `Strona wizytówka to jedna strona, na której klient w minutę sprawdza, co robisz, gdzie jesteś i jak się z Tobą skontaktować. U nas kosztuje od 1 900 zł netto. Poniżej jest to, co obejmuje ta kwota, i koszty, o których łatwo zapomnieć.
+
+## Co jest w cenie 1 900 zł netto
+
+- Jedna długa strona, do 6 sekcji, z projektem dopasowanym do branży.
+- Wersja na telefon i tablet.
+- Formularz kontaktowy i przycisk „Zadzwoń”.
+- Mapa dojazdu i godziny otwarcia.
+- Certyfikat SSL i podpięcie domeny.
+- Podstawowe ustawienia pod Google i statystyki odwiedzin.
+- 2 rundy poprawek.
+
+Termin to 7–10 dni roboczych. Najczęściej przedłuża go czekanie na zdjęcia i opisy, a nie samo budowanie strony.
+
+## Ile zapłacisz razem za pierwszy rok
+
+- **Strona:** od 1 900 zł netto, raz.
+- **Domena i hosting:** dla małej firmy zwykle około 370–650 zł netto rocznie, płatne u dostawcy. Skąd te kwoty i jak je obniżyć, piszemy w poradniku [ile kosztuje utrzymanie strony](/blog/ile-kosztuje-utrzymanie-strony-internetowej).
+- **Teksty:** od 600 zł netto, jeśli mamy je napisać od zera. Gdy masz własne opisy, tej pozycji nie ma.
+- **Logo:** od 990 zł netto, tylko jeśli firma go nie ma.
+
+Z własnymi tekstami i logo wychodzi więc od około 2 300 zł netto w pierwszym roku, a w kolejnych sama domena i hosting. Opieka techniczna jest dobrowolna i przy prostej wizytówce [często niepotrzebna](/blog/opieka-nad-strona-wordpress).
+
+## Co powinno być na wizytówce
+
+1. **Co robisz i dla kogo.** W pierwszym zdaniu, zwykłymi słowami. „Naprawa pralek w Radomiu, dojazd tego samego dnia” mówi więcej niż „Kompleksowe rozwiązania dla domu”.
+2. **Telefon widoczny od razu.** Na komórce jako przycisk, nie jako obrazek.
+3. **Lista usług z cenami.** Choćby „od”. Bez cen część osób zadzwoni do kogoś, kto je podał.
+4. **Prawdziwe zdjęcia.** Twoja praca, lokal, zespół. Zdjęcie z banku obrazów wygląda tak samo u konkurencji.
+5. **Dowód.** Opinie, uprawnienia, realizacje.
+6. **Gdzie i kiedy.** Adres albo obszar dojazdu, godziny, mapa.
+
+## Kiedy wizytówka wystarczy
+
+- Klienci trafiają do Ciebie z polecenia, z ulicy albo z Facebooka i chcą tylko sprawdzić firmę.
+- Masz jedną główną usługę lub kilka bardzo podobnych.
+- Dopiero zaczynasz i nie wiesz jeszcze, co będzie się sprzedawać.
+
+## Kiedy to za mało
+
+Jedna strona trudno pokazuje się w Google na wiele różnych haseł. Jeśli robisz łazienki, dachy i elewacje, a klienci szukają każdej z tych rzeczy osobno, potrzebujesz osobnych podstron. U nas to strona firmowa, od 3 490 zł netto, do 6 podstron. Porównanie wszystkich wariantów jest w poradniku [ile kosztuje strona internetowa](/blog/ile-kosztuje-strona-internetowa).
+
+Wizytówkę można później rozbudować. Warto o to zapytać przed zamówieniem, bo przy niektórych kreatorach i szablonach rozbudowa oznacza robienie strony od nowa.
+
+## A może za darmo
+
+Są dwie uczciwe drogi bez wykonawcy:
+
+- **Wizytówka w Mapach Google.** Jest bezpłatna i dla firmy lokalnej to pierwsza rzecz do zrobienia, także gdy masz stronę. Nie zastępuje jej: układ jest taki sam jak u konkurencji, a obok Ciebie widać inne firmy.
+- **Darmowy kreator stron.** Dobry na próbę. Zwykle dostajesz adres z nazwą kreatora i jego reklamę, a własna domena wymaga płatnego planu. Policz też swój czas.
+
+Jeśli budżet jest zerowy, zacznij od Map Google. Strona ma sens, gdy jeden dodatkowy klient w miesiącu pokryje jej koszt.
+
+## O co zapytać wykonawcę
+
+1. Czy cena jest stała i co dokładnie może ją podnieść?
+2. Czy domena będzie zapisana na moją firmę?
+3. Czy po zapłacie dostanę pełny dostęp do strony?
+4. Ile rund poprawek jest w cenie?
+5. Ile zapłacę w drugim roku i komu?
+
+Niska cena z obowiązkowym abonamentem potrafi po dwóch latach wyjść drożej niż strona kupiona raz. Porównuj sumę za dwa lata, nie samą pierwszą fakturę.
+
+## Co przygotować
+
+Nazwę i opis firmy, listę usług z cenami, 5–10 zdjęć, telefon, adres i godziny. Z takim zestawem da się podać konkretną kwotę i zacząć od razu. Pełny zakres pakietów jest w [cenniku](/cennik).`,
+  },
+  {
     _id: 'opieka-nad-strona-wordpress',
     slug: 'opieka-nad-strona-wordpress',
     title: 'Opieka nad stroną WordPress: co obejmuje, ile kosztuje i kiedy jej nie potrzebujesz',
@@ -190,7 +279,7 @@ Samodzielne czyszczenie ma sens przy prostej wizytówce i dostępie do hostingu.
       'U nas strona wizytówka kosztuje od 1 900 zł netto, strona firmowa z podstronami od 3 490 zł, a rozbudowana od 6 900 zł. Zobacz, co jest w tych kwotach, co płaci się osobno i jak porównać oferty.',
     category: 'Ceny',
     date: '2026-12-28',
-    related: ['ile-kosztuje-utrzymanie-strony-internetowej', 'modernizacja-strony-internetowej'],
+    related: ['strona-wizytowka-cena', 'ile-kosztuje-utrzymanie-strony-internetowej', 'modernizacja-strony-internetowej'],
     form: {
       title: 'Bezpłatna wycena strony',
       text: 'Napisz, czym zajmuje się firma i co strona ma robić. Odpowiemy z konkretną kwotą i zakresem, bez zobowiązań.',
@@ -207,7 +296,7 @@ Samodzielne czyszczenie ma sens przy prostej wizytówce i dostępie do hostingu.
 
 ## Cena według rodzaju strony
 
-- **Strona wizytówka, od 1 900 zł netto.** Jedna strona z opisem usług, zdjęciami, mapą i formularzem. Wystarcza, gdy masz jedną główną usługę albo klienci trafiają do Ciebie z polecenia.
+- **Strona wizytówka, od 1 900 zł netto.** Jedna strona z opisem usług, zdjęciami, mapą i formularzem. Wystarcza, gdy masz jedną główną usługę albo klienci trafiają do Ciebie z polecenia. Szczegóły: [strona wizytówka, cena i zakres](/blog/strona-wizytowka-cena).
 - **Strona firmowa, od 3 490 zł netto.** Do 6 podstron, w tym osobna podstrona dla każdej usługi. To dobry wybór, gdy klienci mają znaleźć Cię w Google po nazwie usługi i miejscowości.
 - **Strona rozbudowana, od 6 900 zł netto.** Wiele podstron, rezerwacje, integracje z innymi systemami. Tu cena najmocniej zależy od zakresu.
 
