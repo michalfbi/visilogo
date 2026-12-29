@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, Phone } from 'lucide-react';
 import Seo from '../components/Seo';
 import FAQ from '../components/FAQ';
@@ -84,6 +85,12 @@ const CarePage = () => (
       <div className="container">
         <Head id="care-plans-title" title="Pakiety opieki" lead={planSets[2].description} />
         <PlanSet set={planSets[2]} />
+        <p style={{ marginTop: 32 }}>
+          Nie wiesz, czy opieka się opłaca?{' '}
+          <Link className="link" to="/blog/opieka-nad-strona-wordpress">
+            Co powinna obejmować i kiedy wystarczy robić to samemu
+          </Link>
+        </p>
       </div>
     </section>
 
