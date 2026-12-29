@@ -266,10 +266,10 @@ put(PA,(-4.15,-.95,.36),1.12,.6); lathe(-4.15,-.95,0,[(0,0),(.17,0),(.24,.22),(.
 SH4=grab('shrub_04',['shrub_04_d_LOD0','shrub_04_c_LOD0','shrub_04_b_LOD0'])
 for k in range(5): inst(SH4[k%3],(3.1+random.uniform(-.02,.02),-2.45+random.uniform(-.02,.02),.95),random.uniform(1.4,1.9),k*1.3).rotation_euler[0]=random.uniform(-.25,.25)
 far=cam_name=='out'
-TS=grab('tree_small_02',['tree_small_02_LOD0','tree_small_02_trunk'])
-IT=[grab('island_tree_01',['island_tree_01_LOD0']),grab('island_tree_02',['island_tree_02_LOD0'])]
-PT=[grab('pine_tree_01',[f'pine_tree_01_{k}_LOD1',f'pine_tree_01_trunk_{k}']) for k in 'abc']
-FT=[grab('fir_tree_01',[f'fir_tree_01_{k}_LOD1',f'fir_tree_01_trunk_{k}']) for k in 'bc']
+TS=grab('tree_small_02',['tree_small_02_LOD1'])
+IT=[grab('island_tree_01',['island_tree_01_LOD1'])]*2 if not far else [TS,TS]   # these stand in the garden, out of the outside shot
+PT=[grab('pine_tree_01',[f'pine_tree_01_{k}_{l}']) for k,l in(('a','LOD2'),('b','LOD1' if far else 'LOD2'),('c','LOD2'))]
+FT=[grab('fir_tree_01',[f'fir_tree_01_{k}_LOD1']) for k in 'bc']
 SB=[grab('searsia_burchellii',[f'searsia_burchellii_{k}_LOD1']) for k in('large','medium')]
 SL=[grab('searsia_lucida',[f'searsia_lucida_{k}_LOD0']) for k in 'cde']
 # ---- garden
@@ -298,7 +298,7 @@ for x,y,sc in((-12.2,-4.5,1.15),(-16,-2.5,1.0),(-20.5,-6,1.2),(3.5,25,1.3),(-17,
 for i in range(16): put(SB[i%2],(-11-i*1.9+random.uniform(-.6,.6),-8-i*.75+random.uniform(-1.5,1.5),-.05),random.uniform(.7,1.1),random.random()*6)
 for i,(x,y) in enumerate(((-29,-19),(-31,-18),(-36,-21),(-39,-21.5),(-44,-23),(-47,-24),(-54,-26),(-58,-26),(-64,-29),(-68,-30),(-27,-15),(-74,-31))): put(SB[i%2],(x,y,-.1),random.uniform(.9,1.35),random.random()*6)
 # planted beds beside the pool, soil and mixed planting
-G1=grab('grass_medium_01',[f'grass_medium_01_{k}_LOD0' for k in('large_a','large_b','large_c','mid_a','mid_b','mid_c','small_a','small_b','tall_a','tall_b','tall_c')])
+G1=grab('grass_medium_01',[f'grass_medium_01_{k}_{l}' for k,l in(('large_a','LOD2'),('large_b','LOD2'),('large_c','LOD2'),('mid_a','LOD2'),('mid_b','LOD1'),('mid_c','LOD1'),('small_a','LOD2'),('small_b','LOD2'),('tall_a','LOD0'),('tall_b','LOD0'),('tall_c','LOD0'))])
 G2=grab('grass_medium_02',['grass_medium_02_e','grass_medium_02_d','grass_medium_02_c'])
 soil=tmat('soil','brown_mud_leaves_01',1.6,sat=.6,gain=.3,bump=1,dist=.03)
 for x0,x1 in((6.95,9.2),(-9.2,-6.95)):
@@ -320,7 +320,7 @@ if cam_name=='out':
         with bpy.data.libraries.load(LC_) as (a_,b_): b_.meshes=list(a_.meshes)
         LW=list(b_.meshes)
     else:
-        LW=[patch(1300) for _ in range(3)]; bpy.data.libraries.write(LC_,set(LW),path_remap='ABSOLUTE')
+        LW=[patch(1300) for _ in range(2)]; bpy.data.libraries.write(LC_,set(LW),path_remap='ABSOLUTE')
     for i in range(-16,16):
         for j in range(8): inst(random.choice(LW),(i+.5,9.4+j,-.03),(1.03,1.03,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
     for i in range(20):      # the lawn runs on beside the house
@@ -354,6 +354,7 @@ def setcam(f):
     s=ease(f/(N-1)); p=Vector(a).lerp(Vector(b),s); q=Vector(at).lerp(Vector(bt),s); q.z=p.z+(q.z-p.z)*.0  # keep verticals straight
     co.location=p; co.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); cam.shift_y=-.012 if cam_name=='in' else -.065
     nz.inputs['W'].default_value=f*float(os.environ.get('WAVE','.02')); fl.node_tree.nodes['time'].outputs[0].default_value=f*float(os.environ.get('FIRE','.05'))
+print('UNIQUE TRIS',round(sum(sum(len(p.vertices)-2 for p in m.polygons) if len(m.polygons)<5000 else len(m.loops)-2*len(m.polygons) for m in {o.data for o in S.objects if o.type=='MESH'})/1e6,2),'M',flush=True)
 S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'
 if os.environ.get('GPU'):
     pr=bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type='METAL'; pr.get_devices()
@@ -361,7 +362,7 @@ if os.environ.get('GPU'):
     c.device='GPU'
 c.seed=1; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.015; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='ACCURATE'; c.adaptive_min_samples=32
 c.max_bounces=10; c.diffuse_bounces=5; c.glossy_bounces=5; c.transmission_bounces=8; c.transparent_max_bounces=48; c.sample_clamp_indirect=8; c.caustics_reflective=False; c.caustics_refractive=False
-S.render.use_persistent_data=True; S.render.resolution_x=W; S.render.resolution_y=H; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast' if os.environ.get('HC') else 'AgX - Base Contrast'; S.view_settings.exposure=.35 if cam_name=='in' else .95
+S.render.use_persistent_data=os.environ.get('PERSIST','1')=='1'; S.render.resolution_x=W; S.render.resolution_y=H; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast' if os.environ.get('HC') else 'AgX - Base Contrast'; S.view_settings.exposure=.35 if cam_name=='in' else .95
 S.render.image_settings.file_format='PNG'; S.render.image_settings.color_depth='16'
 os.makedirs('out',exist_ok=True)
 for f in range(f0,f1,STEP):
