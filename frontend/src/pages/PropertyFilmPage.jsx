@@ -276,7 +276,7 @@ const Hero = () => {
     if (PRERENDER) return;
     // The film covers the screen, so on tall phones its width follows from the height.
     const box = v.parentElement;
-    v.src = `${M}/dom-${pickSize([1280, 1920, 3200], Math.max(box.offsetWidth, (box.offsetHeight * 16) / 9))}.mp4`;
+    v.src = `${M}/dom-${pickSize([1280, 1920, 2880], Math.max(box.offsetWidth, (box.offsetHeight * 16) / 9))}.mp4`;
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
   }, []);
 
@@ -288,7 +288,7 @@ const Hero = () => {
 
   return (
     <section className="pf-hero">
-      <img className="pf-hero__film" src={`${M}/dom-1920.jpg`} srcSet={`${M}/dom-1280.jpg 1280w, ${M}/dom-1920.jpg 1920w, ${M}/dom-3200.jpg 3200w`} sizes="max(100vw, 178vh)" alt="" fetchPriority="high" />
+      <img className="pf-hero__film" src={`${M}/dom-1920.jpg`} srcSet={`${M}/dom-1280.jpg 1280w, ${M}/dom-1920.jpg 1920w, ${M}/dom-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="" fetchPriority="high" />
       <video ref={video} className="pf-hero__film" muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden="true" tabIndex={-1} />
       <div className="pf-hero__copy">
         <h1>
