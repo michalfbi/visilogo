@@ -11,4 +11,4 @@ Zmienne: GPU=1 (Metal), WAVE i FIRE (ruch wody i ognia na klatkę). `post.py` do
 
     Blender -b --python walk.py -- walk 0 241 2880 64 241 1 skip   # spacer z ogrodu do salonu (potrzebuje lawn.blend)
 
-`walk.py` to ta sama scena z trzecią kamerą i poprawioną szybą.
+`walk.py` to ta sama scena z trzecią kamerą i poprawioną szybą. Od 31.12 ma też las i wzgórza z mgiełką, regał, lampy i nowe poduszki. Jeśli nie ma jeszcze `lawn.blend`, pierwszą klatkę policzyć dwa razy: pierwszy raz tworzy trawnik i inaczej losuje rośliny.

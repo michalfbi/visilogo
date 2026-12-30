@@ -119,8 +119,9 @@ def merge(parts,name):
     me=bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
     for m in mats: me.materials.append(m)
     return me
-plaster=tmat('plaster','plastered_wall_04',3,sat=.3,gain=1.55,tint='#f6ecdf',bump=.25,shift=False)
-ceil=mat('ceil','#e2ddd4',.92,noise_amt=.02,scale=1.2,bump=.03)
+plaster=mat('plaster','#d9cdbc',.88,noise_amt=.02,scale=.9,bump=.0)
+stucco=tmat('stucco','plastered_wall_04',3,sat=.3,gain=1.5,tint='#f6ecdf',bump=.25,shift=False)
+ceil=mat('ceil','#e4dfd6',.92)
 trav=tmat('trav','marble_01',2.6,'4k',sat=.62,gain=.92,bump=.5,dist=.006,shift=False)
 stone=tmat('stone','concrete_layers_02',3.1,'4k','2k',sat=.8,gain=0.97,tint='#f3eee6',bump=.12,rmul=.75,radd=.0,vary=.09)
 stone2=tmat('stone2','concrete_layers_02',3.1,'4k','2k',sat=.8,gain=1.03,tint='#f3eee6',bump=.12,rmul=.75,radd=.0,vary=.09)
@@ -128,8 +129,8 @@ stone3=tmat('stone3','concrete_layers_02',3.1,'4k','2k',sat=.8,gain=0.9199999999
 oakF=[tmat('oak','oak_wood_planks',1.9,'4k',sat=.58,gain=.86,bump=.25,dist=.002,rot=(0,0,math.pi/2),shift=False,rmul=.8)]*4
 walnut=tmat('walnut','walnut_veneer',1.1,sat=.95,gain=.55,bump=.2,dist=.001,rot=(0,math.pi/2,0),vary=.22)
 boucle=tmat('boucle','curly_teddy_natural',.32,sat=.55,gain=.78,bump=.9,dist=.004,sheen=.3)
-rust=tmat('rust','rough_linen',.35,sat=0,gain=1.15,tint='#a85a30',bump=.6,dist=.002,sheen=.3)
-pine=tmat('pine','rough_linen',.35,sat=0,gain=1.15,tint='#3c4a40',bump=.6,dist=.002,sheen=.3)
+rust=tmat('rust','rough_linen',.35,sat=0,gain=1.15,tint='#a85a30',bump=.6,dist=.002,sheen=.5,radd=.35)
+pine=tmat('pine','rough_linen',.35,sat=0,gain=1.15,tint='#3c4a40',bump=.6,dist=.002,sheen=.5,radd=.35)
 rugm=tmat('rug','hessian_230',.45,sat=.5,gain=1.5,bump=1,dist=.006)
 black=mat('black','#17181a',.35,metal=.6); brass=mat('brass','#b98a4e',.28,metal=1)
 marble=mat('marble','#262b2a',.12,noise_amt=.5,scale=2.4,coat=.4)
@@ -218,13 +219,29 @@ box(.35,.62,-4.72,-1.48,.1,.8,boucle,.09,6)
 box(-2.4,.55,-4.95,-4.68,.1,.8,boucle,.09,6)
 def lean(cx,cy,cz,s,m,ax,ang,rz): 
     o=cushion(cx,cy,cz,s,s,.2,m,puff=.75); o.rotation_mode='XYZ'; o.rotation_euler=(ang if ax=='x' else 0, ang if ax=='y' else 0, rz); return o
-TP=grab('throw_pillows_01',['throw_pillows_01_pillow01','throw_pillows_01_pillow02'])
-def pil(k,m,x,y,r,sc=1.05):
-    me=TP[k].copy(); me.materials.clear(); me.materials.append(m); c=sum((v.co for v in me.vertices),Vector())/len(me.vertices); z=min(v.co.z for v in me.vertices)
-    for v in me.vertices: v.co-=Vector((c.x,c.y,z))
-    o=bpy.data.objects.new('pl',me); o.location=(x,y,.505); o.rotation_euler[2]=r; o.scale=(sc,)*3; C.objects.link(o)
-h_=math.pi/2
-pil(0,rust,.12,-2.0,-h_+.12); pil(1,boucle,.02,-2.5,-h_-.15); pil(1,pine,.12,-3.95,-h_-.1); pil(0,rust,-1.0,-4.42,math.pi+.1); pil(1,boucle,-1.6,-4.4,math.pi-.12)
+def pillow(m,x,y,z,yaw,tilt=68,roll=0,w=.5,t=.085,seed=0):
+    n=44; v=[]; f=[]; S0=Vector((seed*7.3,seed*1.7,0))
+    for sd in(1,-1):
+        for j in range(n+1):
+            for i in range(n+1):
+                a,b=2*i/n-1,2*j/n-1; e=max(0,(1-abs(a)**2.6)*(1-abs(b)**2.6))
+                px=a*(1-.075*(1-b*b)*abs(a)); py=b*(1-.075*(1-a*a)*abs(b))
+                h=e**.5; q=noise.noise(Vector((a*2.1,b*2.1,sd))+S0)*.16+noise.noise(Vector((a*5,b*5,sd))+S0)*.05*(1.4-h)
+                v.append((px*w/2,py*w/2,sd*(t*h*(1+q)+.004)))
+    k=(n+1)**2
+    for sd in range(2):
+        for j in range(n):
+            for i in range(n):
+                q=(sd*k+j*(n+1)+i,sd*k+j*(n+1)+i+1,sd*k+(j+1)*(n+1)+i+1,sd*k+(j+1)*(n+1)+i); f.append(q if sd==0 else q[::-1])
+    rim=[i for i in range(n+1)]+[j*(n+1)+n for j in range(1,n+1)]+[n*(n+1)+i for i in range(n-1,-1,-1)]+[j*(n+1) for j in range(n-1,0,-1)]
+    for a,b in zip(rim,rim[1:]+rim[:1]): f.append((a,a+k,b+k,b))
+    o=obj('pillow',v,f,m,True); o.matrix_world=Matrix.Translation((x,y,z))@Matrix.Rotation(yaw,4,'Z')@Matrix.Rotation(-math.radians(tilt),4,'Y')@Matrix.Rotation(roll,4,'Z')
+    # piping along the seam
+    c=bpy.data.curves.new('pip','CURVE'); c.dimensions='3D'; c.bevel_depth=.0045; sp=c.splines.new('POLY'); sp.points.add(len(rim)-1); sp.use_cyclic_u=True
+    for p,r in zip(sp.points,rim): p.co=(v[r][0],v[r][1],0,1)
+    c.materials.append(m); p=bpy.data.objects.new('pip',c); p.matrix_world=o.matrix_world; C.objects.link(p)
+pillow(rust,.17,-1.98,.75,.1,seed=1,roll=.05); pillow(boucle,.15,-2.48,.76,-.08,seed=2,w=.52)
+pillow(pine,.17,-3.9,.75,-.1,seed=3,roll=-.04); pillow(rust,-1.0,-4.5,.75,-math.pi/2+.1,seed=4); pillow(boucle,-1.55,-4.5,.76,-math.pi/2-.1,seed=5,w=.52)
 # coffee tables
 cyl(-2.15,-2.55,.0,.3,.24,marble); cyl(-2.15,-2.55,.3,.35,.58,marble,bev=.012)
 cyl(-1.45,-2.0,.0,.42,.03,black); cyl(-1.45,-2.0,.42,.44,.3,brass,bev=.004)
@@ -268,36 +285,86 @@ SH4=grab('shrub_04',['shrub_04_d_LOD0','shrub_04_c_LOD0','shrub_04_b_LOD0'])
 for k in range(5): inst(SH4[k%3],(3.1+random.uniform(-.02,.02),-2.45+random.uniform(-.02,.02),.95),random.uniform(1.4,1.9),k*1.3).rotation_euler[0]=random.uniform(-.25,.25)
 far=cam_name!='in'
 TS=grab('tree_small_02',['tree_small_02_LOD1'])
-IT=[grab('island_tree_01',['island_tree_01_LOD1'])]*2 if cam_name!='out' else [TS,TS]   # these stand in the garden, out of the outside shot
-PT=[grab('pine_tree_01',[f'pine_tree_01_{k}_{l}']) for k,l in(('a','LOD2'),('b','LOD1' if far else 'LOD2'),('c','LOD2'))]
-FT=[grab('fir_tree_01',[f'fir_tree_01_{k}_LOD1']) for k in 'bc']
+FT=[grab('fir_tree_01',[f'fir_tree_01_{k}']) for k in('a_LOD1','b_LOD1')]
+JT=grab('jacaranda_tree',['jacaranda_tree_LOD1'])
 SB=[grab('searsia_burchellii',[f'searsia_burchellii_{k}_LOD1']) for k in('large','medium')]
 SL=[grab('searsia_lucida',[f'searsia_lucida_{k}_LOD0']) for k in 'cde']
+def tone(m,sat,val):
+    t=m.node_tree
+    for n in [n for n in t.nodes if n.type=='TEX_IMAGE']:
+        for l in list(n.outputs[0].links):
+            if l.to_socket.name in('Base Color','Color','Diffuse','Diffuse Dead','input_cover'):
+                q=l.to_socket; h=t.nodes.new('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value=sat; h.inputs['Value'].default_value=val; t.links.new(n.outputs[0],h.inputs['Color']); t.links.new(h.outputs[0],q)
 # ---- garden
-G=box(-60,60,8.9,90,-.4,-.03,grass); box(-60,-9.4,-20,8.9,-.4,-.03,grass); box(9.4,60,-20,8.9,-.4,-.03,grass)
+def smooth(a,b,x): x=min(1,max(0,(x-a)/(b-a))); return x*x*(3-2*x)
+def gz(x,y):
+    # flat around the house, then rolling ground, then wooded hills in the distance
+    d=math.hypot(max(0,abs(x)-26),max(0,y-30,-14-y)); r=math.hypot(x,y-6)
+    n=noise.noise(Vector((x*.018,y*.018,3.1))); m=noise.noise(Vector((x*.0062,y*.0062,8.7)))
+    return -.06+smooth(0,30,d)*(.9+1.6*n)+smooth(70,260,r)*(30+34*m)
+def terrain(m):
+    ax=[-420,-360,-310,-270,-235,-205,-180,-160,-142,-126,-112,-100,-90]+[-80+4*i for i in range(41)]+[90,100,112,126,142,160,180,205,235,270,310,360,420]
+    AX=sorted(ax+[-9.45,9.45]); AY=sorted(ax+[-7.9,8.88]); v=[(x,y,gz(x,y)) for y in AY for x in AX]; n=len(AX)
+    f=[(j*n+i,j*n+i+1,(j+1)*n+i+1,(j+1)*n+i) for j in range(len(AY)-1) for i in range(n-1)]
+    # leave the pit of the house and the pool open
+    f=[q for q in f if not(all(-9.5<=v[k][0]<=9.5 and -8.1<=v[k][1]<=8.9 for k in q))]
+    return obj('terrain',v,f,m,True)
+meadow=tmat('meadow','leafy_grass',3.1,sat=.9,gain=.4,tint='#c4d3a4',bump=1,dist=.03,shift=False)
+meadow.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value=0
+terrain(meadow)
 for i in range(16):
     for j in range(4): box(-9.4+i*1.175,-9.4+i*1.175+1.167,.0+j*1.05,.0+j*1.05+1.042,-.3,-.02,random.choice((stone,stone,stone2,stone3)),.003,1)
 box(-9.4,-6.5,4.2,8.9,-.4,-.02,stone); box(6.5,9.4,4.2,8.9,-.4,-.02,stone); box(-6.5,6.5,8.5,8.9,-.4,-.02,stone)
 pool=tmat('pool','long_white_tiles',1.5,sat=.2,gain=.8,tint='#a9ccd2',bump=.3,dist=.002,shift=False)
-box(-6.5,6.5,4.2,8.5,-1.6,-1.5,pool); box(-6.6,6.6,4.15,4.21,-1.5,-.03,pool); box(-6.6,6.6,8.49,8.55,-1.5,-.03,pool); box(-6.56,-6.5,4.2,8.5,-1.5,-.03,pool); box(6.5,6.56,4.2,8.5,-1.5,-.03,pool)
+box(-6.5,6.5,4.2,8.5,-1.6,-1.5,pool); box(-6.6,6.6,4.15,4.21,-1.5,-.03,pool); box(-6.6,6.6,8.49,8.55,-1.5,-.03,pool); box(-6.56,-6.49,4.2,8.5,-1.5,-.03,pool); box(6.49,6.56,4.2,8.5,-1.5,-.03,pool)
 water=bpy.data.materials.new('w'); water.use_nodes=True; t=water.node_tree; t.nodes.clear()
 o_=t.nodes.new('ShaderNodeOutputMaterial'); mx=t.nodes.new('ShaderNodeMixShader'); tr=t.nodes.new('ShaderNodeBsdfTransparent'); tr.inputs[0].default_value=(.62,.86,.9,1); gl=t.nodes.new('ShaderNodeBsdfGlossy'); gl.inputs['Roughness'].default_value=.02; fr=t.nodes.new('ShaderNodeFresnel'); fr.inputs[0].default_value=1.33
 nz=t.nodes.new('ShaderNodeTexNoise'); nz.inputs['Scale'].default_value=1.6; nz.inputs['Detail'].default_value=2; nz.noise_dimensions='4D'; bp=t.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.12; bp.inputs['Distance'].default_value=.05; tc=t.nodes.new('ShaderNodeTexCoord')
 t.links.new(tc.outputs['Object'],nz.inputs['Vector']); t.links.new(nz.outputs[0],bp.inputs['Height']); t.links.new(bp.outputs[0],gl.inputs['Normal']); t.links.new(bp.outputs[0],fr.inputs['Normal'])
 t.links.new(fr.outputs[0],mx.inputs[0]); t.links.new(tr.outputs[0],mx.inputs[1]); t.links.new(gl.outputs[0],mx.inputs[2]); t.links.new(mx.outputs[0],o_.inputs[0])
 obj('water',[(-6.5,4.2,-.12),(6.5,4.2,-.12),(6.5,8.5,-.12),(-6.5,8.5,-.12)],[(0,1,2,3)],water)
+for y in(5.3,7.4): area(-6.46,y,-.75,.22,.22,7,(.72,.92,1),(0,-math.pi/2,0))
 for x in(-5,-1.7,1.7,5): area(x,4.24,-.75,.22,.22,9,(.72,.92,1),(math.pi/2,0,0))
 # loungers on terrace
 for x in(-4.6,-3.4): box(x-.33,x+.33,2.5,4.0,.12,.2,walnut,.01); cushion(x,3.2,.27,.62,1.45,.14,boucle,puff=.08); [box(x+u-.02,x+u+.02,v-.02,v+.02,-.02,.13,black) for u in(-.28,.28) for v in(2.62,3.88)]
-for i in range(22):  # loose shrub border, the way a garden grows
-    put(SB[i%2],(-30+i*2.9+random.uniform(-.7,.7),23+random.uniform(-1.5,1.5),-.05),random.uniform(.6,.95),random.random()*6)
-for x,y,sc in((-13,19,1.25),(-3.5,29,1.5),(8.5,20.5,1.3),(15,25,1.6),(-22,26,1.6),(13.2,-3,1.35)): put(IT[random.randrange(2)],(x,y,-.05),sc,random.random()*6)
-for x,y,sc,k in((-9,34,.8,0),(-3,37,.75,1),(6,36,.85,2),(17,33,.8,0),(26,36,.8,1),(-19,35,.8,2),(-30,38,.9,0),
-  (-13.5,-9,.62,1),(-18,-15,.72,2),(-23,-12,.6,1),(-8,-17,.72,0),(-2.5,-20,.66,2),(4,-17,.7,1),(9,-21,.75,0),(15,-15,.7,2),(-29,-20,.8,0),(-36,-22,.75,1),(-44,-24,.85,2),(-54,-27,.85,0),(-64,-30,.9,1)): put(PT[k],(x,y,-.1),sc,random.random()*6)
-for x,y,sc,k in((-21,-19,.7,0),(-33,-27,.8,1),(-48,-31,.85,0),(-5.5,-24,.75,1),(12,-24,.8,0),(12,38,.8,1),(-14,39,.8,0),(-25,-17,.45,1)): put(FT[k],(x,y,-.1),sc,random.random()*6)
-for x,y,sc in((-12.2,-4.5,1.15),(-16,-2.5,1.0),(-20.5,-6,1.2),(3.5,25,1.3),(-17,22,1.2)): put(TS,(x,y,-.05),sc,random.random()*6)
-for i in range(16): put(SB[i%2],(-11-i*1.9+random.uniform(-.6,.6),-8-i*.75+random.uniform(-1.5,1.5),-.05),random.uniform(.7,1.1),random.random()*6)
-for i,(x,y) in enumerate(((-29,-19),(-31,-18),(-36,-21),(-39,-21.5),(-44,-23),(-47,-24),(-54,-26),(-58,-26),(-64,-29),(-68,-30),(-27,-15),(-74,-31))): put(SB[i%2],(x,y,-.1),random.uniform(.9,1.35),random.random()*6)
+WOOD='wood'
+def tree(ms,x,y,sc,sink=0,rx=0): put(ms,(x,y,gz(x,y)-sink*sc),sc,random.random()*6.28,rx)
+# woodland edge: firs of mixed age, sunk so the green starts near the ground, shrubs and ferns below them
+R_=random.Random(11); keep=lambda x,y: -24<x<22 and -12<y<31
+def field(x0,x1,y0,y1,st,fn):
+    y=y0
+    while y<y1:
+        x=x0
+        while x<x1:
+            u,v=x+R_.uniform(-.45,.45)*st,y+R_.uniform(-.45,.45)*st
+            fn(u,v); x+=st
+        y+=st
+def dist(x,y): return math.hypot(max(0,x-22,-24-x),max(0,y-31,-12-y))
+def edge(x,y):
+    d=dist(x,y)
+    if keep(x,y) or d>46: return
+    if noise.noise(Vector((x*.06,y*.06,1.7)))>.33 and d>5: return     # glades
+    q=R_.random(); big=smooth(0,16,d)
+    sc=(.34+.34*big)*R_.uniform(.75,1.25)
+    if q<.8: tree(FT[0],x,y,sc,5.6)
+    elif q<.93: tree(FT[1],x,y,sc*1.25,3.4)
+    else: tree(TS,x,y,R_.uniform(1.3,1.9),.4)
+field(-74,72,-60,80,3.9,edge)
+def under(x,y):
+    d=dist(x,y)
+    if keep(x,y) or d>7: return
+    if R_.random()<.72: tree(SB[R_.randrange(2)],x,y,R_.uniform(.5,.85),.25)
+    else: tree(SL[R_.randrange(3)],x,y,R_.uniform(1.2,2.0),.05)
+field(-32,30,-20,39,2.3,under)
+def hill(x,y):
+    r=math.hypot(x,y-6)
+    if dist(x,y)<46 or r>330: return
+    if noise.noise(Vector((x*.012,y*.012,5.2)))>.30: return
+    tree(FT[0] if R_.random()<.8 else FT[1],x,y,R_.uniform(.7,1.05),4.5)
+field(-330,330,-330,330,8.5,hill)
+# a few broad garden trees give the house a scale
+for x,y,sc in((-15.5,-7.5,.52),(14.5,-9.5,.46),(-17,24,.5),(12.5,27.5,.55)): put(JT,(x,y,gz(x,y)-.05),sc,x)
+for x,y,sc in((-13.2,-2.5,1.05),(13.6,2.0,1.0),(-14.5,12.5,1.1)): put(TS,(x,y,-.06),sc,y)
 # planted beds beside the pool, soil and mixed planting
 G1=grab('grass_medium_01',[f'grass_medium_01_{k}_{l}' for k,l in(('large_a','LOD2'),('large_b','LOD2'),('large_c','LOD2'),('mid_a','LOD2'),('mid_b','LOD1'),('mid_c','LOD1'),('small_a','LOD2'),('small_b','LOD2'),('tall_a','LOD0'),('tall_b','LOD0'),('tall_c','LOD0'))])
 G2=grab('grass_medium_02',['grass_medium_02_e','grass_medium_02_d','grass_medium_02_c'])
@@ -320,18 +387,71 @@ if cam_name!='in':
     if os.path.exists(LC_):
         with bpy.data.libraries.load(LC_) as (a_,b_): b_.meshes=list(a_.meshes)
         LW=list(b_.meshes)
+        for m in {m for me in LW for m in me.materials}: tone(m,.95,float(os.environ.get('LAWN','2.2')))
     else:
         LW=[patch(1300) for _ in range(2)]; bpy.data.libraries.write(LC_,set(LW),path_remap='ABSOLUTE')
-    for i in range(-16,16):
-        for j in range(8): inst(random.choice(LW),(i+.5,9.4+j,-.03),(1.03,1.03,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
-    for i in range(20):      # the lawn runs on beside the house
-        for j in range(16):
-            if (i+j*.3)<19: inst(random.choice(LW),(-9.95-i*1.02,8.4-j*1.02,-.03),(1.04,1.04,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
-    for x,y,k,sc in((-12.5,-8.5,0,.8),(-15,-10,1,.9),(-10.8,-7.6,1,.7),(-18.5,-9,0,.9),(-22,-11,1,1),(-25,-12,0,1),(-11.6,3.4,1,.42),(-12.4,6.8,1,.38)): put(SB[k],(x,y,-.05),sc,random.random()*6)
+    for i in range(-24,22):
+        for j in range(22): inst(random.choice(LW),(i+.5,9.4+j,-.03),(1.03,1.03,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
+    for i in range(14):      # the lawn runs on beside the house
+        for j in range(20):
+            if 1: inst(random.choice(LW),(-9.95-i*1.02,8.4-j*1.02,-.03),(1.04,1.04,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
+    for i in range(12):
+        for j in range(20): inst(random.choice(LW),(9.95+i*1.02,8.4-j*1.02,-.03),(1.04,1.04,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
     for x,y in((-9.5,-4),(-14,-7),(3,-9),(10,-6)):
         l=bpy.data.lights.new('u','SPOT'); l.energy=150; l.color=(1,.74,.45); l.spot_size=1.3; l.spot_blend=.9; l.shadow_soft_size=.1; o=bpy.data.objects.new('u',l); o.location=(x,y,.2 if x<0 else 3.7); o.rotation_euler=(math.pi-.45,0,0); C.objects.link(o)
 for x in(-7.8,7.9):
     l=bpy.data.lights.new('u','POINT'); l.energy=14; l.color=(1,.74,.45); l.shadow_soft_size=.05; o=bpy.data.objects.new('u',l); o.location=(x,6.2,.25); C.objects.link(o)
+# downlights in the soffit, with a thin black ring
+dl=mat('dl','#ffd9ae',.5,emit=14)
+for x in(-8,-6.2,-4,-1.4,1.4,4,6.2,8):
+    cyl(x,1.15,3.185,3.2,.06,black,n=40); cyl(x,1.15,3.183,3.186,.045,dl,n=40)
+    l=bpy.data.lights.new('d','SPOT'); l.energy=26; l.color=WARM; l.spot_size=1.5; l.spot_blend=.8; l.shadow_soft_size=.04; o=bpy.data.objects.new('d',l); o.location=(x,1.15,3.17); C.objects.link(o)
+# plinth and wall lights on the stone wing, shadow gap under the roof
+box(5.03,9.23,.0,.03,-.02,.09,black); box(-9.23,-5.03,.0,.075,-.02,.05,black); box(5.03,9.2,.012,.02,3.16,3.2,black)
+for x in(6.3,8.0):
+    box(x-.045,x+.045,.014,.085,1.62,1.98,black,.004)
+    for z,r in((1.99,math.pi),(1.61,0)):
+        l=bpy.data.lights.new('s','SPOT'); l.energy=16; l.color=WARM; l.spot_size=1.35; l.spot_blend=.6; l.shadow_soft_size=.02; o=bpy.data.objects.new('s',l); o.location=(x,.07,z); o.rotation_euler=(r,0,0); C.objects.link(o)
+# roof edge: metal flashing, and a chimney
+box(-9.46,9.46,-7.62,2.35,3.6,3.625,black,.004); box(-5.6,-4.7,-3.9,-2.5,3.6,4.5,trav,.01); box(-5.66,-4.64,-3.96,-2.44,4.5,4.56,black,.006)
+# the sliding leaf that stands open, parked behind its neighbour, with a handle
+for x in(2.45,4.9): box(x-.035,x+.035,-.15,-.09,.04,3.16,black,.003)
+box(2.45,4.9,-.15,-.09,.04,.11,black); box(2.45,4.9,-.15,-.09,3.09,3.16,black); obj('g',[(2.48,-.12,.1),(4.87,-.12,.1),(4.87,-.12,3.1),(2.48,-.12,3.1)],[(0,1,2,3)],glass)
+box(2.425,2.445,-.08,-.055,.95,1.35,black,.004)
+# terrace: planters, side table with a lantern
+WL=grab('wooden_lantern_01',['wooden_lantern_01','wooden_lantern_01_handle'])
+for x,y,sc in((-6.1,.75,1.0),(-6.75,1.25,.7)):
+    lathe(x,y,-.02,[(0,0),(.2*sc,0),(.29*sc,.5*sc),(.27*sc,.5*sc),(.25*sc,.42*sc),(0,.42*sc)],black); put([SL[0][0]] if sc>.9 else [SL[1][0]],(x,y,.36*sc),.55*sc,x)
+cyl(-4.0,3.0,-.02,.38,.02,black); cyl(-4.0,3.0,.38,.4,.2,marble,bev=.004)
+put(WL,(-6.0,2.9,-.02),1.0,.4)
+# ---- back wall of the living room: walnut shelf, lit from behind, with books and ceramics
+X0,X1,Y0=-1.7,2.5,-7.29; D=.36
+for i in range(5): xx=X0+(X1-X0)*i/4; box(xx-.014,xx+.014,Y0,Y0+D,.5,2.72,walnut,.002)
+for z in(.5,1.05,1.6,2.15,2.72): box(X0-.014,X1+.014,Y0,Y0+D+.002,z-.014,z+.014,walnut,.002)
+box(X0-.014,X1+.014,Y0,Y0+.012,.5,2.72,walnut)
+for i in range(4): xx=X0+(X1-X0)*i/4; box(xx+.003,xx+(X1-X0)/4-.003,Y0,Y0+D+.02,.09,.484,walnut,.003)
+box(X0,X1,Y0,Y0+D-.05,0,.09,black)
+for z in(1.05,1.6,2.15,2.72): box(X0+.03,X1-.03,Y0+.03,Y0+.045,z-.024,z-.014,slot); area((X0+X1)/2,Y0+.07,z-.03,X1-X0-.1,.03,3.2,WARM)
+BK=grab('decorative_book_set_01',['book_hardcover_01_cover%d'%k for k in(87,85,83,80,79,75,69,68,66,65,62,54,51,49)]+['catalogue_hardcover_01_cover%d'%k for k in(60,55,44)]+['book_softcover_01_cover%d'%k for k in(88,78,70,64,59,45)]); RB=random.Random(5)
+for m in {m for me in BK for m in me.materials if m}: tone(m,.38,.85)
+VS=[grab(f,n)[0] for f,n in(('ceramic_vase_01',['ceramic_vase_01']),('ceramic_vase_02',['ceramic_vase_02']),('ceramic_vase_03',['ceramic_vase_03']),('ceramic_vase_04',['ceramic_vase_04']),('brass_vase_03',['brass_vase_03']),('wooden_bowl_01',['wooden_bowl_01']))]
+def row(x,z,n,flat=False):
+    for _ in range(n):
+        me=RB.choice(BK); w=max(v.co.x for v in me.vertices)*2+.002
+        if flat: o=inst(me,(x+.12,Y0+.2,z+w/2)); o.rotation_euler=(math.pi/2,math.pi/2,0); o.rotation_euler=(0,math.pi/2,0); z+=w; continue
+        o=inst(me,(x+w/2,Y0+.2,z)); o.rotation_euler=(0,0,math.pi); x+=w
+        
+cw=(X1-X0)/4; Z=[.514,1.064,1.614,2.164]
+PLAN={(0,0):('b',9),(0,1):('v',0),(0,2):('b',13),(0,3):('v',1),(1,0):('v',2),(1,1):('b',15),(1,2):('v',3),(1,3):('b',8),(2,0):('b',14),(2,1):('v',4),(2,2):('b',7),(2,3):('v',5),(3,0):('v',1),(3,1):('b',10),(3,2):('v',0),(3,3):('b',12)}
+for (i,j),(k,n) in PLAN.items():
+    x=X0+cw*i+.05; z=Z[j]
+    if k=='b':
+        row(x+(.0 if (i+j)%2 else .3),z,n)
+        if n<9: v=VS[(i+j)%len(VS)]; h=max(q.co.z for q in v.vertices); inst(v,(x+.78,Y0+.2,z),.2/h)
+    else:
+        v=VS[n%len(VS)]; h=max(q.co.z for q in v.vertices); w=max(q.co.x for q in v.vertices); inst(v,(x+cw*.42,Y0+.19,z),min(.36/h,.2/w))
+# skirting
+sk=mat('sk','#d6ccbd',.5); box(-5,X0-.02,-7.3,-7.285,0,.09,sk,.002); box(X1+.02,5,-7.3,-7.285,0,.09,sk,.002)
 # lights inside
 for x in(-3.2,0,3.2): area(x,-3.6,3.12,1.6,4.6,64,(1,.84,.68))
 box(-4.98,-4.9,-7.2,-.1,3.12,3.16,slot); area(-4.85,-3.6,3.1,.12,7,40,WARM)
@@ -341,6 +461,24 @@ if cam_name=='in':
     with bpy.data.libraries.load(B+'/lawn.blend') as (a_,b_): b_.meshes=list(a_.meshes)
     for i in range(-20,18):
         for j in range(12): inst(random.choice(b_.meshes),(i+.5,9.4+j,-.03),(1.03,1.03,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
+HZ=lin('#8f9db4')
+def haze(m,D=260.):
+    if not m or not m.use_nodes: return
+    t=m.node_tree; b=next((n for n in t.nodes if n.type=='BSDF_PRINCIPLED'),None)
+    if not b: print('no principled',m.name); return
+    N=t.nodes.new; L=t.links.new; cd=N('ShaderNodeCameraData')
+    def M(op,a,c):
+        n=N('ShaderNodeMath'); n.operation=op
+        for i,v in enumerate((a,c)):
+            if isinstance(v,(int,float)): n.inputs[i].default_value=v
+            else: L(v,n.inputs[i])
+        return n.outputs[0]
+    k=M('SUBTRACT',1.0,M('POWER',2.718,M('MULTIPLY',M('MAXIMUM',M('SUBTRACT',cd.outputs['View Distance'],25.),0.),-1/D)))
+    bc=b.inputs['Base Color']; x=N('ShaderNodeMix'); x.data_type='RGBA'; L(k,x.inputs[0]); x.inputs[7].default_value=(0,0,0,1)
+    if bc.is_linked: L(bc.links[0].from_socket,x.inputs[6])
+    else: x.inputs[6].default_value=bc.default_value
+    L(x.outputs[2],bc); b.inputs['Emission Color'].default_value=HZ; L(M('MULTIPLY',k,float(os.environ.get('HAZE','.32'))),b.inputs['Emission Strength'])
+for m in {m for ms in(FT[0],FT[1],TS,JT) for me in ms for m in me.materials}|{meadow}: haze(m)
 w=bpy.data.worlds.new('w'); S.world=w; w.use_nodes=True; t=w.node_tree; bg=t.nodes['Background']; tc=t.nodes.new('ShaderNodeTexCoord'); mp=t.nodes.new('ShaderNodeMapping'); ev=t.nodes.new('ShaderNodeTexEnvironment')
 ev.image=bpy.data.images.load(B+'/hdr/sky.hdr'); mp.inputs['Rotation'].default_value[2]=math.radians(float(os.environ.get('SKYROT','0')))
 hs=t.nodes.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.85
@@ -374,6 +512,8 @@ def setcam(f):
     s=ease(f/(N-1)); p=Vector(a).lerp(Vector(b),s); q=Vector(at).lerp(Vector(bt),s); q.z=p.z+(q.z-p.z)*.0  # keep verticals straight
     co.location=p; co.rotation_euler=(q-p).to_track_quat('-Z','Y').to_euler(); cam.shift_y=-.012 if cam_name=='in' else -.065
     nz.inputs['W'].default_value=f*float(os.environ.get('WAVE','.02')); fl.node_tree.nodes['time'].outputs[0].default_value=f*float(os.environ.get('FIRE','.05'))
+if os.environ.get('CAM'):
+    q_=eval(os.environ['CAM']); N=2; KEYS=((0,)+q_,(1,)+q_)
 print('UNIQUE TRIS',round(sum(sum(len(p.vertices)-2 for p in m.polygons) if len(m.polygons)<5000 else len(m.loops)-2*len(m.polygons) for m in {o.data for o in S.objects if o.type=='MESH'})/1e6,2),'M',flush=True)
 S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'
 if os.environ.get('GPU'):
