@@ -15,7 +15,7 @@ import '../styles/nieruchomosci.css';
  * /filmy-dla-nieruchomosci: listing films made from an estate agency's own photos.
  * Asked for by Michał on 29.12.2026 ("w stylu premium nieruchomości"). A standalone page (Layout STANDALONE_PATHS).
  * Price decided by him on 29.12.2026: 199 zł a film; shown as "od", like every price on the site.
- * The house is our own 3D scene (public/media/nieruchomosci). Never put an agency's photos here without its written consent.
+ * The flat is generated: photo and shot by AI, the opening walk is our own 3D scene (public/media/nieruchomosci). Never put an agency's photos here without its written consent.
  */
 export const PROPERTY_FILM_PATH = '/filmy-dla-nieruchomosci';
 const M = '/media/nieruchomosci';
@@ -31,7 +31,7 @@ const FACTS = [
 ];
 
 const STEPS = [
-  { title: 'Wysyłasz zdjęcia', text: 'Te same, które trafiają do ogłoszenia. Najlepiej co najmniej sześć ostrych, poziomych kadrów. Nie potrzebujemy ekipy ani drugiej wizyty w domu.' },
+  { title: 'Wysyłasz zdjęcia', text: 'Te same, które trafiają do ogłoszenia. Najlepiej co najmniej sześć ostrych, poziomych kadrów. Nie potrzebujemy ekipy ani drugiej wizyty na miejscu.' },
   { title: 'Robimy ujęcia i montaż', text: 'Z każdego zdjęcia powstaje płynny przejazd kamery. Porównujemy go z oryginałem, a potem składamy film z muzyką i logo biura.' },
   { title: 'Sprawdzasz i publikujesz', text: 'Znasz tę nieruchomość, więc ostatnie słowo należy do Ciebie. Po poprawkach dostajesz gotowy plik do ogłoszenia.' },
 ];
@@ -57,125 +57,80 @@ const pickSize = (sizes, cssWidth) => {
   return sizes.find((w) => w >= need) || sizes[sizes.length - 1];
 };
 
-/* Camera path of the rendered shot, in metres (x to the right, y towards the garden). */
-const CAM = { from: [3.3, -6.75], to: [1.55, -4.35], aimFrom: [-0.9, -1], aimTo: [-1.5, 0.6], half: 0.708 };
-const ease = (t) => t * t * (3 - 2 * t) * 0.35 + t * 0.65;
-const mix = (a, b, s) => a.map((v, i) => v + (b[i] - v) * s);
-
-const cameraAt = (t) => {
-  const s = ease(t);
-  const [x, y] = mix(CAM.from, CAM.to, s);
-  const [ax, ay] = mix(CAM.aimFrom, CAM.aimTo, s);
-  const angle = Math.atan2(ay - y, ax - x);
-  const ray = (a) => `${(x + Math.cos(a) * 3.4).toFixed(2)} ${(-(y + Math.sin(a) * 3.4)).toFixed(2)}`;
-  return { x, y: -y, cone: `M${x.toFixed(2)} ${(-y).toFixed(2)}L${ray(angle + CAM.half)}A3.4 3.4 0 0 1 ${ray(angle - CAM.half)}Z` };
-};
-
-const FloorPlan = ({ t }) => {
-  const cam = cameraAt(t);
-  return (
-    <svg className="pf-plan" viewBox="-5.7 -1.4 11.4 9.1" aria-hidden="true">
-      <path className="pf-plan__cone" d={cam.cone} />
-      <g className="pf-plan__thin">
-        <path d="M-5.6 -1.1H5.6" strokeDasharray=".18 .14" />
-        <rect x="-3.7" y="1.2" width="4.7" height="3.7" />
-        <path d="M-2.4 3.7h1.7V1.5h1.32v3.45H-2.4z" />
-        <circle cx="-2.15" cy="2.55" r=".58" />
-        <circle cx="-1.45" cy="2" r=".3" />
-        <rect x="-3.45" y=".5" width=".86" height=".8" transform="rotate(-20 -3 .9)" />
-        <rect x="2" y="1.95" width="2.2" height="1.05" />
-        <path d="M2.35 1.5h.4M2.9 1.5h.4M3.45 1.5h.4M2.35 3.45h.4M2.9 3.45h.4M3.45 3.45h.4" />
-        <rect x="-5" y="1.5" width=".28" height="3.4" />
-        <circle cx="-4.15" cy=".95" r=".42" />
-      </g>
-      <path className="pf-plan__glass" d="M-5 0H5" />
-      <path className="pf-plan__wall" d="M-5 0V7.3H5V0" />
-      <path className="pf-plan__path" d={`M${CAM.from[0]} ${-CAM.from[1]}L${CAM.to[0]} ${-CAM.to[1]}`} />
-      <circle className="pf-plan__cam" cx={cam.x} cy={cam.y} r=".2" />
-    </svg>
-  );
-};
-
 // The prerendered HTML must show the first state of every control, or hydration breaks.
 const PRERENDER = typeof navigator !== 'undefined' && navigator.userAgent === 'ReactSnap';
 
-/* One photo, one camera move: the visitor drives it with a plain range input. */
-const CameraWalk = () => {
+/* Before and after: the one photo, and the six-second shot made from it. The film runs only while it is on screen. */
+const PhotoToFilm = () => {
   const video = useRef(null);
-  const frame = useRef(null);
-  const wanted = useRef(0);
-  const raf = useRef(0);
-  const used = useRef(false);
-  const [t, setT] = useState(0);
+  const paused = useRef(false);
+  const [playing, setPlaying] = useState(false);
 
-  const seek = useCallback(() => {
+  const play = useCallback(() => {
     const v = video.current;
-    if (!v || !v.duration || v.seeking) return;
-    const time = wanted.current * (v.duration - 0.05);
-    if (Math.abs(v.currentTime - time) > 0.015) v.currentTime = time;
+    if (v.ended) v.currentTime = 0;
+    v.play().catch(() => {});
   }, []);
 
-  const go = useCallback((value) => {
-    wanted.current = value;
-    setT(value);
-    seek();
-  }, [seek]);
-
   useEffect(() => {
-    const el = frame.current;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const v = video.current;
-    // The film loads only when the visitor gets close to it.
+    if (PRERENDER) return undefined;
+    paused.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let wait = 0;
+    let visible = false;
+    const start = () => { if (visible && !paused.current) play(); };
+    v.addEventListener('canplay', start, { once: true });
     const near = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       v.preload = 'auto';
-      v.src = `${M}/salon-${pickSize([1280, 1920], el.offsetWidth)}.mp4`;
+      v.src = `${M}/salon-film-${pickSize([1280, 1920], v.offsetWidth)}.mp4`;
       near.disconnect();
     }, { rootMargin: '600px' });
-    near.observe(el);
-    // Shows the move once, unless the visitor has already taken the camera over.
-    const demo = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      demo.disconnect();
-      if (reduce || PRERENDER) return;
-      const t0 = performance.now() + 700;
-      const tick = (now) => {
-        if (used.current) return;
-        const k = Math.min(1, Math.max(0, (now - t0) / 6000));
-        go(k);
-        if (k < 1) raf.current = requestAnimationFrame(tick);
-      };
-      raf.current = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    demo.observe(el);
+    near.observe(v);
+    const seen = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (v.readyState > 2) start();
+      if (!visible) {
+        clearTimeout(wait);
+        v.pause();
+      }
+    }, { threshold: 0.4 });
+    seen.observe(v);
+    // The last frame stays for a moment, then the shot starts again.
+    const again = () => {
+      wait = setTimeout(start, 1600);
+    };
+    v.addEventListener('ended', again);
     return () => {
       near.disconnect();
-      demo.disconnect();
-      cancelAnimationFrame(raf.current);
+      seen.disconnect();
+      clearTimeout(wait);
+      v.removeEventListener('ended', again);
+      v.removeEventListener('canplay', start);
     };
-  }, [go]);
+  }, [play]);
 
-  const drive = (event) => {
-    if (!used.current) trackFilmPlay('Nieruchomości: przejazd kamery');
-    used.current = true;
-    go(Number(event.target.value) / 100);
+  const toggle = () => {
+    const v = video.current;
+    trackFilmPlay('Nieruchomości: salon ze zdjęcia');
+    paused.current = playing;
+    if (playing) v.pause();
+    else play();
   };
 
-  const percent = Math.round(t * 100);
   return (
-    <div className="pf-walk">
-      <div className="pf-walk__frame" ref={frame}>
-        <video ref={video} poster={`${M}/salon-1920.jpg`} width="1920" height="1080" muted playsInline preload="none" onSeeked={seek} onLoadedData={seek} aria-label="Salon z kominkiem i przeszkloną ścianą, widok na taras i basen o zmierzchu" />
-        <span className="pf-walk__state" aria-hidden="true">{percent < 2 ? 'Zdjęcie' : 'Film'}</span>
-      </div>
-      <div className="pf-walk__side">
-        <FloorPlan t={t} />
-        <div>
-          <label className="pf-walk__label" htmlFor="pf-camera">Przesuń kamerę</label>
-          <input id="pf-camera" type="range" min="0" max="100" step="1" value={percent} onChange={drive} style={{ '--p': `${percent}%` }} aria-valuetext={`${percent}% przejazdu`} />
-          <p className="pf-walk__ends" aria-hidden="true"><span>wejście</span><span>przy oknie</span></p>
+    <div className="pf-pair">
+      <figure>
+        <img src={`${M}/salon-foto-1920.jpg`} srcSet={`${M}/salon-foto-1280.jpg 1280w, ${M}/salon-foto-1920.jpg 1920w`} sizes="(max-width: 960px) 100vw, 50vw" width="1920" height="1080" loading="lazy" alt="Zdjęcie salonu z sofą, stolikiem i przeszklonym wyjściem na balkon, w głębi jadalnia i kuchnia" />
+        <figcaption><b>Przed</b> jedno zdjęcie</figcaption>
+      </figure>
+      <figure>
+        <div className="pf-pair__film">
+          <video ref={video} poster={`${M}/salon-film-start.jpg`} width="1920" height="1080" muted playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="Film z tego samego zdjęcia: kamera płynie obok sofy w stronę jadalni" />
+          <button type="button" onClick={toggle}>{playing ? 'Zatrzymaj' : 'Odtwórz'}</button>
         </div>
-      </div>
+        <figcaption><b>Po</b> sześć sekund filmu</figcaption>
+      </figure>
     </div>
   );
 };
@@ -266,11 +221,12 @@ const LeadForm = () => {
 };
 
 /*
- * The first screen: scrolling walks the camera from the garden, over the terrace and into the living room.
+ * The first screen: scrolling glides the camera through the show flat, from the living room to the dining table.
+ * The flat is our own 3D scene (render/nieruchomosci/flat.py), rebuilt from the generated photo shown lower on the page.
  * WAY = camera [x, y, angle] along the walk, FOCUS = [progress, % of the picture kept in view on a narrow phone].
  */
-const WAY = [[6.9,13.6,-117.9],[6.71,13.14,-117.6],[6.53,12.69,-117.4],[6.36,12.24,-117.2],[6.17,11.78,-116.9],[5.98,11.31,-116.6],[5.78,10.82,-116.3],[5.55,10.29,-115.9],[5.3,9.73,-115.4],[5.01,9.13,-114.8],[4.71,8.51,-114.1],[4.4,7.88,-113.3],[4.09,7.23,-112.4],[3.78,6.58,-111.5],[3.48,5.94,-110.6],[3.16,5.29,-109.4],[2.83,4.62,-108.0],[2.51,3.94,-106.5],[2.21,3.28,-105.2],[1.95,2.63,-104.3],[1.75,2.0,-104.0],[1.59,1.4,-104.7],[1.43,0.81,-106.5],[1.32,0.24,-109.1],[1.28,-0.3,-112.0],[1.28,-0.81,-116.1],[1.28,-1.29,-122.0],[1.28,-1.76,-129.1],[1.28,-2.22,-136.8],[1.28,-2.7,-144.6],[1.32,-3.21,-153.2],[1.4,-3.75,-162.8],[1.51,-4.26,-172.7],[1.63,-4.69,-182.0],[1.75,-5.02,-190.1],[1.88,-5.28,-197.5],[2.03,-5.51,-204.5],[2.2,-5.71,-211.1],[2.37,-5.9,-217.7],[2.54,-6.09,-224.3],[2.7,-6.3,-231.0]];
-const FOCUS = [[0,42],[.35,45],[.5,52],[.6,50],[.75,60],[1,50]];
+const WAY = [[0.0,0.0,90.0],[0.02,0.08,90.0],[0.08,0.24,90.1],[0.13,0.4,90.1],[0.18,0.57,90.2],[0.23,0.73,90.2],[0.29,0.9,90.3],[0.34,1.06,90.4],[0.4,1.23,90.5],[0.46,1.39,90.6],[0.52,1.55,90.8],[0.59,1.71,91.0],[0.65,1.87,91.2],[0.72,2.03,91.4],[0.79,2.19,91.7],[0.85,2.35,92.1],[0.9,2.5,92.4],[0.95,2.67,92.9],[1.0,2.83,93.4],[1.04,3.0,94.0],[1.07,3.17,94.7],[1.11,3.34,95.6],[1.13,3.51,96.5],[1.15,3.69,97.7],[1.16,3.86,99.0],[1.17,4.03,100.6],[1.16,4.2,102.4],[1.16,4.38,104.5],[1.15,4.55,106.7],[1.14,4.72,108.9],[1.14,4.8,110.0]];
+const FOCUS = [[0,40],[.4,46],[.75,38],[1,42]];
 const BEATS = [
   { from: -1, to: 0.17 },
   { from: 0.25, to: 0.45 },
@@ -291,11 +247,11 @@ const focusAt = (t) => {
 const WAY_LINE = `M${WAY.map(([x, y]) => `${x} ${-y}`).join('L')}`;
 const viewCone = ([x, y, deg]) => {
   const r = (deg * Math.PI) / 180;
-  const ray = (a) => `${(x + Math.cos(a) * 5).toFixed(2)} ${(-(y + Math.sin(a) * 5)).toFixed(2)}`;
-  return `M${x.toFixed(2)} ${(-y).toFixed(2)}L${ray(r + 0.62)}A5 5 0 0 1 ${ray(r - 0.62)}Z`;
+  const ray = (a) => `${(x + Math.cos(a) * 2.4).toFixed(2)} ${(-(y + Math.sin(a) * 2.4)).toFixed(2)}`;
+  return `M${x.toFixed(2)} ${(-y).toFixed(2)}L${ray(r + 0.8)}A2.4 2.4 0 0 1 ${ray(r - 0.8)}Z`;
 };
 
-const HouseWalk = () => {
+const FlatWalk = () => {
   const box = useRef(null);
 
   useEffect(() => {
@@ -350,7 +306,7 @@ const HouseWalk = () => {
 
     // A whole clip is fetched first, so every jump of the scroll is already in memory.
     const load = async (el, width) => {
-      const file = `${M}/spacer-${width}.mp4`;
+      const file = `${M}/mieszkanie-${width}.mp4`;
       let src = file;
       try {
         const res = await fetch(file, { signal });
@@ -394,23 +350,23 @@ const HouseWalk = () => {
 
   const say = (i) => ({ className: 'pf-tour__say', style: i ? { opacity: 0, visibility: 'hidden' } : undefined });
   return (
-    <section className="pf-tour" ref={box} aria-label="Spacer po domu">
+    <section className="pf-tour" ref={box} aria-label="Spacer po mieszkaniu">
       <div className="pf-tour__stage">
-        <img src={`${M}/dom-1920.jpg`} srcSet={`${M}/dom-1280.jpg 1280w, ${M}/dom-1920.jpg 1920w, ${M}/dom-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Parterowy dom z basenem o zmierzchu, za nim las, w środku palą się lampy" fetchPriority="high" />
+        <img src={`${M}/mieszkanie-1920.jpg`} srcSet={`${M}/mieszkanie-1280.jpg 1280w, ${M}/mieszkanie-1920.jpg 1920w, ${M}/mieszkanie-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Jasny salon z sofą, orzechową ścianą i wyjściem na balkon, w głębi jadalnia i kuchnia" fetchPriority="high" />
         <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
         <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
         <div className="pf-tour__dim" />
         <div {...say(0)}>
-          <h1>{nb('Pokaż dom w ruchu. Wystarczą zdjęcia z ogłoszenia.')}</h1>
-          <p>{nb('Dla biur nieruchomości i agentów. Przewiń w dół i wejdź do środka.')}</p>
+          <h1>{nb('Pokaż mieszkanie w ruchu. Wystarczą zdjęcia z ogłoszenia.')}</h1>
+          <p>{nb('Dla biur nieruchomości i agentów. Przewiń w dół i przejdź przez salon.')}</p>
           <div className="pf-tour__act">
             <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
             <span>od 199 zł za film</span>
           </div>
         </div>
         <div {...say(1)}>
-          <h2>{nb('Kupujący widzi, jak się wchodzi z tarasu do domu')}</h2>
-          <p>{nb('Zdjęcia pokazują pomieszczenia osobno. Film prowadzi przez nie po kolei.')}</p>
+          <h2>{nb('Kupujący widzi, jak salon łączy się z jadalnią i kuchnią')}</h2>
+          <p>{nb('Zdjęcia pokazują pomieszczenia osobno. Film pokazuje, jak się przez nie przechodzi.')}</p>
         </div>
         <div {...say(2)}>
           <h2>{nb('Około sześciu ujęć, każde z innego zdjęcia')}</h2>
@@ -423,17 +379,19 @@ const HouseWalk = () => {
             <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
           </div>
         </div>
-        <svg className="pf-tour__plan" viewBox="-9.6 -14.2 19.2 21.8" aria-hidden="true">
+        <svg className="pf-tour__plan" viewBox="-2.4 -9.1 6.7 9.9" aria-hidden="true">
           <path className="pf-tour__cone" d={viewCone(WAY[0])} />
           <g className="pf-tour__thin">
-            <path d="M-9.4 0V-8.9H9.4V0" />
-            <path d="M-6.5 -4.2H6.5V-8.5H-6.5z" />
-            <path d="M-2.4 3.7h1.7V1.5h1.32v3.45H-2.4zM2 1.95h2.2V3H2zM-5 1.5h.3v3.4H-5M-1.7 7.1V6.9H2.5v.2" />
-            <path d="M-5 0H0M2.5 0H5" />
+            <path d="M-1.45 -5.35V-2.5H-.4V-4.15H.3V-5.2H-.4V-5.35z" />
+            <circle cx=".27" cy="-3.02" r=".45" />
+            <path d="M1.7 -4.64H2.1V-2.54H1.7z" />
+            <path d="M-1.02 -7V-6.13H.75V-7z" />
+            <path d="M-1.93 -8.25H2.08" />
           </g>
-          <path className="pf-tour__wall" d="M-5 0V7.3H5V0M-9.2 0H-5M5 0H9.2" />
+          <path className="pf-tour__wall" d="M2.1 .4V-5.18H4.1M4.1 -6.65H2.1V-8.8H-2.1V-7.66M-2.1 -6.28V-3.94M-2.1 -.4V.4" />
+          <path className="pf-tour__glass" d="M-2.1 -7.66V-6.28M-2.1 -3.94V-.4" />
           <path className="pf-tour__way" d={WAY_LINE} />
-          <circle className="pf-tour__cam" cx={WAY[0][0]} cy={-WAY[0][1]} r=".42" />
+          <circle className="pf-tour__cam" cx={WAY[0][0]} cy={-WAY[0][1]} r=".17" />
         </svg>
       </div>
     </section>
@@ -467,23 +425,23 @@ const PropertyFilmPage = () => (
         <span>VisiLogo</span>
       </Link>
       <nav aria-label="Sekcje">
-        <a href="#przejazd">Przejazd</a>
+        <a href="#przejazd">Przed i po</a>
         <a href="#zakres">Zakres i cena</a>
         <a href="#pytania">Pytania</a>
       </nav>
       <a className="pf-nav__tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
     </header>
 
-    <HouseWalk />
+    <FlatWalk />
 
     <section className="pf-band pf-night" id="przejazd">
       <div className="pf-wrap">
         <div className="pf-head">
-          <h2>{nb('Jedno zdjęcie. Kamera wchodzi do środka.')}</h2>
-          <p>{nb('Na zdjęciu widać pokój. W filmie widać, jak się przez niego idzie: co jest za sofą, gdzie jest okno i dokąd prowadzi. Przesuń suwak i sprawdź.')}</p>
+          <h2>{nb('Przed: zdjęcie. Po: film.')}</h2>
+          <p>{nb('Zdjęcie to kadr, jaki trafia do ogłoszenia. Film powstał z tego jednego zdjęcia, bez kamery i bez wizyty na miejscu. Tak samo powstanie film z Twoich zdjęć.')}</p>
         </div>
-        <CameraWalk />
-        <p className="pf-small">{nb('Dom na tej stronie to nasza wizualizacja 3D. Pokazuje rodzaj ruchu kamery i nie jest ofertą sprzedaży ani realizacją dla klienta. W Twoim filmie ruch kamery tworzy AI na podstawie Twoich zdjęć.')}</p>
+        <PhotoToFilm />
+        <p className="pf-small">{nb('To mieszkanie pokazowe. Zdjęcie i ruch kamery w filmie stworzyła AI, a spacer na początku strony to nasza wizualizacja 3D tego samego salonu. Nie jest to oferta sprzedaży ani realizacja dla klienta.')}</p>
       </div>
     </section>
 
@@ -521,11 +479,11 @@ const PropertyFilmPage = () => (
     </section>
 
     <section className="pf-truth">
-      <img src={`${M}/okno-1920.jpg`} alt="" width="1920" height="1080" loading="lazy" />
+      <img src={`${M}/balkon-1920.jpg`} alt="" width="1920" height="1080" loading="lazy" />
       <div className="pf-truth__copy">
-        <h2>{nb('Film ma się zgadzać z domem')}</h2>
+        <h2>{nb('Film ma się zgadzać ze zdjęciem')}</h2>
         <p>{nb('Każde ujęcie porównujemy ze zdjęciem: układ, meble, okna i widok mają się zgadzać. Nie dodajemy mebli i nie poprawiamy wnętrz.')}</p>
-        <p>{nb('Kiedy kamera się przesuwa, odsłania miejsca, których zdjęcie nie pokazało, na przykład podłogę za sofą albo to, co zasłania krzesło. Te fragmenty dorysowuje AI. Wskażemy je przed publikacją, a na filmie będzie napis, że ruch kamery stworzyła AI.')}</p>
+        <p>{nb('Kiedy kamera się przesuwa, odsłania miejsca, których zdjęcie nie pokazało, na przykład podłogę za sofą albo to, co zasłania krzesło. Te fragmenty dorysowuje AI. W filmie z salonu są to drzwi, które pod koniec wyłaniają się zza orzechowej ściany. Takie miejsca wskażemy przed publikacją, a na filmie będzie napis, że ruch kamery stworzyła AI.')}</p>
       </div>
     </section>
 

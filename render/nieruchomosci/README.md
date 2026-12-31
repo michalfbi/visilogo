@@ -27,3 +27,4 @@ Salon z `salon-probny.jpg` odtworzony jako scena 3D: aparat i wymiary odczytane 
 `soft_flat.py f|g|h|i` szyje sofę i pled, `SAVE=/tmp/flat.blend python flat.py walk 0 1 960 40` składa scenę, `python shoot.py /tmp/flat.blend out/x.png 2880 72` liczy klatkę.
 
 Przejazd kamery (300 klatek, stała prędkość): `./mieszkanie.sh` pobiera brakujące skany i składa `flat.blend`, a `GPU=1 Blender -b --python anim.py -- flat.blend out-salon/s- 2880 96 0 299 1` liczy klatki (pomija gotowe). Widok za oknem robi `view_fix.py`.
+`salon_film.py <klatki JPEG> frontend/public/media/nieruchomosci` składa z klatek filmy i zdjęcia na podstronę (30 kl./s, wyrównane światło).
