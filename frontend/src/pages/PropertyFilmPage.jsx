@@ -221,17 +221,21 @@ const LeadForm = () => {
 };
 
 /*
- * The first screen: scrolling glides the camera through the show flat, from the living room to the dining table.
+ * The first screen: each move of the scroll glides the camera through the show flat, from the living room to the dining table.
  * The flat is our own 3D scene (render/nieruchomosci/flat.py), rebuilt from the generated photo shown lower on the page.
  * WAY = camera [x, y, angle] along the walk, FOCUS = [progress, % of the picture kept in view on a narrow phone].
  */
 const WAY = [[0.0,0.0,90.0],[0.02,0.08,90.0],[0.08,0.24,90.1],[0.13,0.4,90.1],[0.18,0.57,90.2],[0.23,0.73,90.2],[0.29,0.9,90.3],[0.34,1.06,90.4],[0.4,1.23,90.5],[0.46,1.39,90.6],[0.52,1.55,90.8],[0.59,1.71,91.0],[0.65,1.87,91.2],[0.72,2.03,91.4],[0.79,2.19,91.7],[0.85,2.35,92.1],[0.9,2.5,92.4],[0.95,2.67,92.9],[1.0,2.83,93.4],[1.04,3.0,94.0],[1.07,3.17,94.7],[1.11,3.34,95.6],[1.13,3.51,96.5],[1.15,3.69,97.7],[1.16,3.86,99.0],[1.17,4.03,100.6],[1.16,4.2,102.4],[1.16,4.38,104.5],[1.15,4.55,106.7],[1.14,4.72,108.9],[1.14,4.8,110.0]];
 const FOCUS = [[0,40],[.4,46],[.75,38],[1,42]];
+// The clip starts and stops softly. Read through this table, every bit of scroll moves the camera the same distance.
+const PACE = [.0,.043,.067,.091,.115,.139,.163,.187,.211,.235,.259,.284,.308,.332,.356,.38,.404,.428,.452,.476,.5,.524,.548,.572,.596,.62,.644,.668,.692,.716,.741,.765,.789,.813,.837,.861,.885,.909,.933,.957,1.0].map((n) => [n]);
+// The camera sets off by itself when the page opens and covers this part of the way.
+const LEAD = 0.1;
 const BEATS = [
-  { from: -1, to: 0.17 },
-  { from: 0.25, to: 0.45 },
-  { from: 0.59, to: 0.78 },
-  { from: 0.89, to: 2 },
+  { from: -1, to: 0.22 },
+  { from: 0.28, to: 0.52 },
+  { from: 0.58, to: 0.82 },
+  { from: 0.88, to: 2 },
 ];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const between = (list, t) => {
@@ -269,32 +273,44 @@ const FlatWalk = () => {
     let video = null;
     let now = 0;
     let last = -1;
+    let lead = 0;
+    let set = 0;
+    let clock = 0;
     let raf = 0;
 
     const draw = (t) => {
       let shade = 0.3;
       says.forEach((el, i) => {
         const { from, to } = BEATS[i];
-        const o = clamp(Math.min((t - from) / 0.045, (to - t) / 0.045), 0, 1);
+        const o = clamp(Math.min((t - from) / 0.05, (to - t) / 0.05), 0, 1);
         el.style.opacity = o;
         el.style.visibility = o ? 'visible' : 'hidden';
-        el.style.transform = `translateY(${(1 - o) * 18}px)`;
+        // In from below, out at the top, with the direction of the scroll.
+        el.style.transform = `translateY(${(1 - o) * (t < (from + to) / 2 ? 72 : -72)}px)`;
         shade = Math.max(shade, o);
       });
       dim.style.opacity = shade;
-      const cam = between(WAY, t);
+      const cam = between(WAY, between(PACE, t)[0]);
       cone.setAttribute('d', viewCone(cam));
       dot.setAttribute('cx', cam[0]);
       dot.setAttribute('cy', -cam[1]);
       stage.style.setProperty('--focus', `${focusAt(t)}%`);
     };
     const place = (v) => {
-      const s = now * (v.duration - 0.03);
+      const s = between(PACE, now)[0] * (v.duration - 0.03);
       if (!v.seeking && Math.abs(v.currentTime - s) > 0.012) v.currentTime = s;
     };
-    const tick = () => {
-      const want = clamp(-root.getBoundingClientRect().top / (root.offsetHeight - window.innerHeight), 0, 1);
-      now += (want - now) * 0.14;
+    const tick = (ms = 0) => {
+      const dt = Math.min(50, ms - clock || 16);
+      clock = ms;
+      if (video && lead < 1) {
+        set = Math.min(1, set + dt / 2600);
+        lead = 1 - (1 - set) ** 3;
+      }
+      const scrolled = clamp(-root.getBoundingClientRect().top / (root.offsetHeight - window.innerHeight), 0, 1);
+      const start = LEAD * lead;
+      const want = start + (1 - start) * scrolled;
+      now += (want - now) * (1 - Math.exp(-dt / 70));
       if (Math.abs(want - now) < 0.0004) now = want;
       if (now !== last) {
         draw(now);
@@ -303,6 +319,117 @@ const FlatWalk = () => {
       if (video) place(video);
       raf = requestAnimationFrame(tick);
     };
+
+    /*
+     * One move of the thumb or the wheel takes the visitor to the next caption (asked for by Michał on 31.12.2026).
+     * The four stops are evenly spaced; a fifth one is the section below. Zooming, the ends of the walk and the rest of the page scroll as usual.
+     */
+    const fly = { on: false, to: 0, k: 0, end: 0 };
+    const top = () => root.getBoundingClientRect().top + window.scrollY;
+    const walk = () => root.offsetHeight - window.innerHeight;
+    const final = BEATS.length - 1;
+    const stopAt = (i) => Math.round(i > final ? top() + root.offsetHeight : top() + (walk() * i) / final);
+    const goTo = (i) => {
+      const from = window.scrollY;
+      const to = stopAt(i);
+      if (Math.abs(to - from) < 2) return;
+      const id = {};
+      Object.assign(fly, { on: true, to: i, k: 0, id });
+      const time = i > final ? 900 : 1250;
+      let t0 = 0;
+      const move = (ms) => {
+        if (signal.aborted || fly.id !== id) return;
+        t0 = t0 || ms;
+        const k = Math.min(1, (ms - t0) / time);
+        fly.k = k;
+        const e = k < 0.5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2;
+        window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+        if (k < 1) requestAnimationFrame(move);
+        else Object.assign(fly, { on: false, end: performance.now() });
+      };
+      requestAnimationFrame(move);
+    };
+    // Where one move leads from here; null leaves the scroll to the browser.
+    const next = (dir) => {
+      const y = window.scrollY;
+      if (y < top() - 2 || y > stopAt(final) + 2) return null;
+      const at = ((y - top()) / walk()) * final;
+      const i = dir > 0 ? Math.floor(at + 0.02) + 1 : Math.ceil(at - 0.02) - 1;
+      return i < 0 ? null : i;
+    };
+    const step = (dir) => {
+      if (fly.on) {
+        // A second quick move goes one further, once the first is nearly done.
+        if (fly.k > 0.6 && fly.to + dir >= 0 && fly.to + dir <= final) goTo(fly.to + dir);
+        return true;
+      }
+      const i = next(dir);
+      if (i === null) return false;
+      goTo(i);
+      return true;
+    };
+    const zoomed = () => window.visualViewport && window.visualViewport.scale > 1.02;
+
+    const wheel = { at: 0, size: 0 };
+    const onWheel = (e) => {
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaX) > Math.abs(e.deltaY) || zoomed()) return;
+      const t = performance.now();
+      const size = Math.abs(e.deltaY) * (e.deltaMode ? 33 : 1);
+      const dir = Math.sign(e.deltaY);
+      // A trackpad keeps sending ever smaller events after the fingers are gone: those belong to the same move.
+      const fresh = t - wheel.at > 160 || (!fly.on && t - fly.end > 200 && (size > wheel.size * 1.8 + 8 || (size >= 50 && size >= wheel.size)));
+      wheel.at = t;
+      wheel.size = size;
+      const edge = stopAt(final);
+      if (!fly.on && dir < 0 && window.scrollY > edge + 2 && window.scrollY - size < edge) {
+        e.preventDefault();
+        goTo(final);
+        return;
+      }
+      if (!fly.on && next(dir) === null) return;
+      e.preventDefault();
+      if (fresh) step(dir);
+    };
+    const touch = { y: null, done: false, held: false };
+    const onTouchStart = (e) => {
+      Object.assign(touch, { y: e.touches.length === 1 && !zoomed() ? e.touches[0].clientY : null, x: e.touches[0].clientX, done: false, held: false });
+    };
+    const onTouchMove = (e) => {
+      if (touch.y === null || e.touches.length > 1) return;
+      const move = touch.y - e.touches[0].clientY;
+      if (!move) return;
+      if (!touch.held && !fly.on && next(Math.sign(move)) === null) {
+        touch.y = null;
+        return;
+      }
+      touch.held = true;
+      if (e.cancelable) e.preventDefault();
+      if (!touch.done && Math.abs(move) > 22 && Math.abs(move) > Math.abs(touch.x - e.touches[0].clientX)) {
+        touch.done = true;
+        step(Math.sign(move));
+      }
+    };
+    const onKey = (e) => {
+      const dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1, ' ': e.shiftKey ? -1 : 1 }[e.key];
+      if (!dir || e.altKey || e.ctrlKey || e.metaKey || e.target.closest('input, textarea, select, [role="dialog"]') || (e.key === ' ' && e.target.closest('a, button, summary'))) return;
+      if (step(dir)) e.preventDefault();
+    };
+    // Left between two captions, for example by the scroll bar or a fling from below: settle on the nearest one.
+    let rest = 0;
+    const onScroll = () => {
+      clearTimeout(rest);
+      if (fly.on) return;
+      rest = setTimeout(() => {
+        const at = ((window.scrollY - top()) / walk()) * final;
+        if (!fly.on && touch.y === null && at > 0 && at < final && Math.abs(at - Math.round(at)) > 0.01) goTo(Math.round(at));
+      }, 260);
+    };
+    window.addEventListener('wheel', onWheel, { passive: false, signal });
+    window.addEventListener('touchstart', onTouchStart, { passive: true, signal });
+    window.addEventListener('touchmove', onTouchMove, { passive: false, signal });
+    ['touchend', 'touchcancel'].forEach((n) => window.addEventListener(n, () => { touch.y = null; onScroll(); }, { passive: true, signal }));
+    window.addEventListener('keydown', onKey, { signal });
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
 
     // A whole clip is fetched first, so every jump of the scroll is already in memory.
     const load = async (el, width) => {
@@ -329,7 +456,7 @@ const FlatWalk = () => {
       if (now > 0.01) {
         await new Promise((done) => {
           el.addEventListener('seeked', done, { once: true, signal });
-          el.currentTime = now * (el.duration - 0.03);
+          el.currentTime = between(PACE, now)[0] * (el.duration - 0.03);
         });
       }
       video = el;
@@ -343,6 +470,7 @@ const FlatWalk = () => {
     tick();
     return () => {
       stop.abort();
+      clearTimeout(rest);
       cancelAnimationFrame(raf);
       urls.forEach((u) => URL.revokeObjectURL(u));
     };
