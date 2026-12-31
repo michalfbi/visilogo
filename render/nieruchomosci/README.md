@@ -13,3 +13,10 @@ Zmienne: GPU=1 (Metal), WAVE i FIRE (ruch wody i ognia na klatkę). `post.py` do
     Blender -b --python walk.py -- in 0 71 1920 96 71 1 skip       # suwak w salonie, ta sama poprawiona scena
 
 `walk.py` to ta sama scena z trzecią kamerą i poprawioną szybą. Od 31.12 ma też las i wzgórza z mgiełką, regał, lampy i nowe poduszki. Jeśli nie ma jeszcze `lawn.blend`, pierwszą klatkę policzyć dwa razy: pierwszy raz tworzy trawnik i inaczej losuje rośliny.
+
+## Wersja „jak zdjęcie” (real.py)
+
+- `soft.py a|b|c|d|e` szyje poduszki, siedziska, oparcia i pled symulacją tkaniny i zapisuje `soft_*.blend` (uruchomić raz).
+- `real.py` to `walk.py` z prawdziwymi oprawami zamiast niewidocznych paneli, balansem bieli, szwami, falującym szkłem i drobiazgami.
+- `SAVE=/tmp/s.blend python real.py walk 0 1 960 40 241` zapisuje scenę z całą trasą kamery, a `F=150 python shoot.py /tmp/s.blend out/x.png 2880 110 "V.exposure+=.42"` liczy z niej jedną klatkę.
+- Dodatkowe modele: `python3 phget.py get tea_set_01:2k wicker_basket_01:2k brass_candleholders:2k round_spectacles:1k`.
