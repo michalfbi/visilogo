@@ -412,6 +412,7 @@ for x in(6.3,8.0):
     box(x-.045,x+.045,.014,.085,1.62,1.98,black,.004)
     for z,r in((1.99,math.pi),(1.61,0)):
         l=bpy.data.lights.new('s','SPOT'); l.energy=16; l.color=WARM; l.spot_size=1.35; l.spot_blend=.6; l.shadow_soft_size=.02; o=bpy.data.objects.new('s',l); o.location=(x,.07,z); o.rotation_euler=(r,0,0); C.objects.link(o)
+box(-9.23,-9.105,-.26,.07,-.02,3.2,black,.003)      # corner trim closing the slatted wing
 # roof edge: metal flashing, and a chimney
 box(-9.46,9.46,-7.62,2.35,3.6,3.625,black,.004); box(-5.6,-4.7,-3.9,-2.5,3.6,4.5,trav,.01); box(-5.66,-4.64,-3.96,-2.44,4.5,4.56,black,.006)
 # the sliding leaf that stands open, parked behind its neighbour, with a handle
