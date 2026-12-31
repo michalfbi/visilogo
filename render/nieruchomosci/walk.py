@@ -283,7 +283,7 @@ PA=grab('pachira_aquatica_01',['pachira_aquatica_01_leaves_d','pachira_aquatica_
 put(PA,(-4.15,-.95,.36),1.12,.6); lathe(-4.15,-.95,0,[(0,0),(.17,0),(.24,.22),(.25,.42),(.22,.42),(.2,.36),(0,.36)],ceram)
 SH4=grab('shrub_04',['shrub_04_d_LOD0','shrub_04_c_LOD0','shrub_04_b_LOD0'])
 for k in range(5): inst(SH4[k%3],(3.1+random.uniform(-.02,.02),-2.45+random.uniform(-.02,.02),.95),random.uniform(1.4,1.9),k*1.3).rotation_euler[0]=random.uniform(-.25,.25)
-far=cam_name!='in'
+far=True
 TS=grab('tree_small_02',['tree_small_02_LOD1'])
 FT=[grab('fir_tree_01',[f'fir_tree_01_{k}']) for k in('a_LOD1','b_LOD1')]
 JT=grab('jacaranda_tree',['jacaranda_tree_LOD1'])
@@ -375,7 +375,7 @@ for x0,x1 in((6.95,9.2),(-9.2,-6.95)):
         for u in range(3): put(SL[(k+u)%3],(xm+(u-1)*.75+random.uniform(-.2,.2),y+random.uniform(-.4,.4),-.02),random.uniform(.55,.9),random.random()*6)
     for _ in range(420):
         x,y=random.uniform(x0+.08,x1-.08),random.uniform(4.6,8.2); inst(random.choice(G2+G1[8:]+G1[:3]),(x,y,-.02),random.uniform(1.0,1.9),random.random()*6)
-if cam_name!='in':
+if True:
     BG=grab('grass_bermuda_01',[f'grass_bermuda_01_{k}' for k in('medium_a','medium_b','medium_c','medium_d','medium_e','medium_f','seedling_a','seedling_b','seedling_c','single_a')])
     def patch(q):
         ps=[]
@@ -458,7 +458,7 @@ for x in(-3.2,0,3.2): area(x,-3.6,3.12,1.6,4.6,64,(1,.84,.68))
 box(-4.98,-4.9,-7.2,-.1,3.12,3.16,slot); area(-4.85,-3.6,3.1,.12,7,40,WARM)
 for x in(-7.4,7.2): area(x,1.0,3.1,2,.5,26,WARM)
 # world: blue hour
-if cam_name=='in':
+if False:
     with bpy.data.libraries.load(B+'/lawn.blend') as (a_,b_): b_.meshes=list(a_.meshes)
     for i in range(-20,18):
         for j in range(12): inst(random.choice(b_.meshes),(i+.5,9.4+j,-.03),(1.03,1.03,random.uniform(.85,1.1)),random.randrange(4)*math.pi/2)
