@@ -62,7 +62,7 @@ Odśwież stronę i otwórz plik \`wp-content/debug.log\`. Linia z „PHP Fatal 
 ## Czego nie robić
 
 - Nie przywracaj starej kopii całej strony, zanim nie sprawdzisz, co stracisz. W sklepie to mogą być zamówienia z ostatnich dni.
-- Nie aktualizuj wszystkiego naraz „może pomoże”. Trudniej wtedy znaleźć przyczynę.
+- Nie aktualizuj wszystkiego naraz „może pomoże”. Trudniej wtedy znaleźć przyczynę. Bezpieczną kolejność opisujemy w poradniku o [aktualizacji WordPressa](/blog/aktualizacja-wordpress).
 - Nie usuwaj wtyczki, jeśli nie wiesz, co robi. Zmiana nazwy folderu wystarczy i da się ją cofnąć.
 
 ## Kiedy oddać to komuś
