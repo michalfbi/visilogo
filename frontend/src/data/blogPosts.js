@@ -5,6 +5,92 @@ import { guides } from './guides';
 // Fields are the same as in guides.js.
 export const fallbackBlogPosts = [
   {
+    _id: 'aktualizacja-wordpress',
+    slug: 'aktualizacja-wordpress',
+    title: 'Aktualizacja WordPressa krok po kroku: jak nie zepsuć strony i ile to kosztuje',
+    seoTitle: 'Aktualizacja WordPressa krok po kroku i cena | VisiLogo',
+    excerpt:
+      'Kopia, wtyczki, WordPress, test formularza. Pokazujemy kolejność, ręczną aktualizację przez FTP, zmianę wersji PHP i to, co zrobić, gdy strona po aktualizacji przestała działać.',
+    category: 'Opieka',
+    date: '2026-12-31',
+    related: ['wordpress-wystapil-blad-krytyczny', 'opieka-nad-strona-wordpress', 'usuwanie-wirusow-wordpress'],
+    form: {
+      title: 'Boisz się kliknąć „Aktualizuj”?',
+      text: 'Podaj adres strony. Sprawdzimy ją bezpłatnie i podamy cenę aktualizacji, zanim cokolwiek zmienimy. Jeśli strona już nie działa po aktualizacji, naprawiamy ją od 490 zł netto. Haseł na razie nie wysyłaj.',
+      need: 'Aktualizacja WordPressa',
+      labels: {
+        message: 'Kiedy strona była ostatnio aktualizowana?',
+        messageHint: 'np. Chyba dwa lata temu. Panel pokazuje 14 aktualizacji, a strona ma sklep.',
+        send: 'Poproś o sprawdzenie',
+        done: 'Sprawdzimy stronę i odpowiemy w ciągu jednego dnia roboczego. Jeśli strona właśnie nie działa, zadzwoń od razu.',
+      },
+    },
+    content: `Aktualizacja WordPressa to zwykle kilka kliknięć. Psuje się wtedy, gdy strona długo leżała odłogiem albo gdy nikt nie zrobił kopii. Najnowsza wersja to [7.2 z 8 grudnia 2026](https://wordpress.org/download/releases/) i tylko ona jest w pełni wspierana.
+
+## Zanim klikniesz: 4 rzeczy
+
+1. **Kopia plików i bazy danych.** Pobierz ją na komputer albo do chmury. Kopia w hostingu też jest dobra, jeśli wiesz, jak z niej przywrócić stronę.
+2. **Wersja PHP.** WordPress [zaleca PHP 8.3 lub nowsze](https://wordpress.org/about/requirements/). Uruchomi się też na 7.4, ale ta wersja nie dostaje już poprawek bezpieczeństwa. Swoją sprawdzisz w panelu: Narzędzia, Stan witryny, Informacje, Serwer.
+3. **Zmiany w plikach.** Jeśli ktoś dopisywał kod bezpośrednio w plikach WordPressa, aktualizacja go usunie. To samo dotyczy motywu zmienianego bez tak zwanego motywu potomnego. Nie wiesz? Zapytaj wykonawcę strony.
+4. **Spokojna pora.** Rano w dzień roboczy, nie w piątek wieczorem i nie w środku kampanii reklamowej.
+
+## Aktualizacja z panelu
+
+1. Wejdź w Kokpit, Aktualizacje.
+2. Zaktualizuj wtyczki, najlepiej po jednej. Po każdej ważnej, na przykład od sklepu lub formularza, otwórz stronę i sprawdź, czy działa.
+3. Zaktualizuj WordPressa. Nie zamykaj karty, dopóki nie zobaczysz potwierdzenia.
+4. Zaktualizuj motyw i wtyczki, które dopiero teraz pokazały nową wersję.
+5. Wyczyść pamięć podręczną, jeśli strona jej używa.
+
+Jednej kolejności dobrej dla każdej strony nie ma. [Dokumentacja WordPressa](https://wordpress.org/documentation/article/updating-wordpress/) mówi to wprost: część wtyczek trzeba podnieść przed WordPressem, a część wymaga jego nowej wersji. Przy sklepie przeczytaj opis zmian wtyczki, zanim zaczniesz.
+
+Jeśli aktualizacja ma przeskoczyć kilka dużych wersji, zrób ją najpierw na kopii testowej. Wiele hostingów tworzy taką kopię w panelu.
+
+## Co sprawdzić po aktualizacji
+
+- Strona główna i dwie podstrony, na telefonie i na komputerze.
+- Formularz: wyślij wiadomość i upewnij się, że doszła.
+- W sklepie: koszyk i zamówienie testowe.
+- Logowanie do panelu.
+
+Formularz psuje się najciszej. Strona wygląda dobrze, a zapytania nie dochodzą. Co wtedy zrobić, opisujemy w poradniku [formularz WordPress nie wysyła wiadomości](/blog/formularz-kontaktowy-wordpress-nie-dziala).
+
+## Ręczna aktualizacja przez FTP
+
+Potrzebna, gdy przycisk w panelu nie działa.
+
+1. Zrób kopię i wyłącz wtyczki.
+2. Pobierz paczkę z wordpress.org i rozpakuj ją na komputerze.
+3. Usuń z serwera foldery \`wp-admin\` i \`wp-includes\` i wgraj nowe.
+4. Z nowego folderu \`wp-content\` wgraj tylko pliki, nadpisując stare. **Nie usuwaj swojego \`wp-content\`**, bo są tam zdjęcia, motyw i wtyczki.
+5. Wgraj pozostałe pliki z głównego folderu paczki. Twój \`wp-config.php\` zostaje bez zmian.
+6. Wejdź na \`/wp-admin\`. Jeśli WordPress poprosi o aktualizację bazy danych, potwierdź.
+7. Włącz wtyczki.
+
+## Aktualizacja PHP
+
+PHP zmienia się na hostingu, a nie w WordPressie. Najpierw zaktualizuj WordPressa, motyw i wtyczki, dopiero potem podnieś PHP. Przejdź o jedną wersję, sprawdź stronę i idź dalej. Gdy coś przestanie działać, wróć w panelu hostingu do poprzedniej wersji i poszukaj wtyczki, która nie nadąża.
+
+## Strona nie działa po aktualizacji
+
+- **Napis o przerwie technicznej nie znika.** Aktualizacja została przerwana. Upewnij się, że już nie trwa, i usuń plik \`.maintenance\` z głównego folderu strony. Plik jest ukryty, więc włącz w menedżerze plików pokazywanie ukrytych.
+- **„W witrynie wystąpił błąd krytyczny”.** Zwykle zawiodła jedna wtyczka lub motyw. Kroki są w poradniku o [błędzie krytycznym](/blog/wordpress-wystapil-blad-krytyczny).
+- **Strona się rozjechała.** Wyczyść pamięć podręczną strony i przeglądarki. Jeśli to nie pomoże, sprawdź, czy aktualizacja motywu nie nadpisała czyichś zmian.
+- **Nic nie pomaga.** Przywróć kopię sprzed aktualizacji. W sklepie najpierw spisz zamówienia, które przyszły później, bo kopia je skasuje.
+
+## Czy można włączyć automatyczne aktualizacje
+
+Małe poprawki bezpieczeństwa WordPress instaluje sam. Dla wtyczek automat włącza się osobno przy każdej, na liście wtyczek. To rozsądne przy prostych dodatkach. Przy sklepie, rezerwacjach i formularzach lepiej, żeby ktoś zobaczył stronę zaraz po zmianie.
+
+## Ile kosztuje aktualizacja WordPressa
+
+- **Jednorazowo:** godzina prac kosztuje u nas 150 zł netto, rozliczana co 15 minut. Ile czasu potrzeba, mówimy po bezpłatnym sprawdzeniu strony. Zależy to od liczby wtyczek i od tego, jak stara jest strona.
+- **Co miesiąc:** [opieka nad stroną](/opieka-nad-strona) od 249 zł netto miesięcznie. W cenie są aktualizacje, kopie zapasowe, monitoring i 30 minut zmian w treści.
+- **Gdy strona już nie działa:** [naprawa](/naprawa-stron-internetowych) od 490 zł netto.
+
+Zrób to samodzielnie, jeśli strona jest prosta, masz kopię i ostatnie aktualizacje były kilka tygodni temu. Oddaj komuś, jeśli to sklep, jeśli aktualizacji nie było od lat albo jeśli nie wiesz, jak przywrócić kopię.`,
+  },
+  {
     _id: 'strona-wizytowka-cena',
     slug: 'strona-wizytowka-cena',
     title: 'Strona wizytówka: cena, co zawiera i kiedy firmie wystarczy',
@@ -167,7 +253,7 @@ Dla porównania: u nas usunięcie jednej usterki kosztuje od 199 zł netto, a [o
 Przy prostej wizytówce, która zmienia się raz na dwa lata i nie jest głównym źródłem klientów, abonament to za dużo. Wystarczy godzina w miesiącu:
 
 1. Zrób kopię plików i bazy i pobierz ją na swój komputer albo do chmury.
-2. Zaktualizuj wtyczki, motyw i WordPressa. Najlepiej rano w dzień roboczy, nie w piątek po południu.
+2. [Zaktualizuj wtyczki, motyw i WordPressa](/blog/aktualizacja-wordpress). Najlepiej rano w dzień roboczy, nie w piątek po południu.
 3. Otwórz stronę na telefonie i wyślij do siebie wiadomość przez formularz.
 4. Usuń wtyczki, których nie używasz.
 5. Sprawdź datę ważności domeny i certyfikatu.
