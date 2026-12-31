@@ -20,3 +20,8 @@ Zmienne: GPU=1 (Metal), WAVE i FIRE (ruch wody i ognia na klatkę). `post.py` do
 - `real.py` to `walk.py` z prawdziwymi oprawami zamiast niewidocznych paneli, balansem bieli, szwami, falującym szkłem i drobiazgami.
 - `SAVE=/tmp/s.blend python real.py walk 0 1 960 40 241` zapisuje scenę z całą trasą kamery, a `F=150 python shoot.py /tmp/s.blend out/x.png 2880 110 "V.exposure+=.42"` liczy z niej jedną klatkę.
 - Dodatkowe modele: `python3 phget.py get tea_set_01:2k wicker_basket_01:2k brass_candleholders:2k round_spectacles:1k`.
+
+## Mieszkanie pokazowe w 3D (flat.py)
+
+Salon z `salon-probny.jpg` odtworzony jako scena 3D: aparat i wymiary odczytane z punktu zbiegu, orzech, dywan, splot sofy i widok z balkonu wzięte z naszych wygenerowanych zdjęć (pliki w /mnt/project-files/film-nieruchomosci/mieszkanie-3d/tex).
+`soft_flat.py f|g|h|i` szyje sofę i pled, `SAVE=/tmp/flat.blend python flat.py walk 0 1 960 40` składa scenę, `python shoot.py /tmp/flat.blend out/x.png 2880 72` liczy klatkę.
