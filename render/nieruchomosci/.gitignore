@@ -4,3 +4,4 @@ hdr/
 out/
 *.blend
 __pycache__/
+!mieszkanie/*.blend

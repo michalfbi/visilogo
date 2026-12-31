@@ -47,8 +47,8 @@ box(-1.83,4.2,-1.5,9.3,CZ,CZ+.2,ceilw); box(-2.4,-1.83,-1.5,9.3,CZ+.11,CZ+.25,ce
 D1,D2=(2.18,3.94),(6.28,7.66)
 for y0,y1 in((-1.5,.40),(D1[1],D2[0]),(D2[1],9.3)): box(-2.42,WI,y0,y1,0,CZ+.12,wall)
 for y0,y1 in((.4,D1[1]),D2): box(-2.42,WI,y0,y1,2.54,CZ+.12,wall)
-box(RX,RX+.2,2.31,5.18,0,CZ,wallR); box(RX,4.2,2.115,2.309,0,CZ,wallR); box(RX+.01,4.2,2.10,2.116,0,.095,white,.003)
-box(2.08,4.2,6.65,6.8,0,CZ,wall); box(2.08,2.2,6.801,9.3,0,CZ,wall); box(2.066,4.2,6.636,6.649,0,.09,white,.003); box(2.066,2.079,6.65,8.3,0,.09,white,.003); box(-2.4,4.2,8.9,9.3,0,CZ,wall); box(4.1,4.2,-1.5,9,0,CZ,wall); box(-2.4,4.2,-1.6,-1.5,0,CZ,wall)
+box(RX,4.2,2.115,5.18,0,CZ,wallR); box(RX+.01,4.2,2.10,2.116,0,.095,white,.003)
+box(2.08,4.2,6.65,9.3,0,CZ,wall); box(2.066,4.2,6.636,6.649,0,.09,white,.003); box(2.066,2.079,6.65,8.3,0,.09,white,.003); box(-2.4,4.2,8.9,9.3,0,CZ,wall); box(4.1,4.2,-1.5,9,0,CZ,wall); box(-2.4,4.2,-1.6,-1.5,0,CZ,wall)
 # windows
 def leaf(y0,y1,handle=None):
     for a,b in((y0,y0+.075),(y1-.075,y1)): box(WX-.045,WX+.045,a,b,.0955,2.4495,anth,.003)
@@ -112,16 +112,22 @@ for x in(1.60,1.68): box(x-.038,x+.038,8.872,8.886,1.04,1.115,white,.003)
 # ---- dining
 box(-1.02,.75,6.13,7.0,.715,.76,walD,.004); [box(x,x+.085,y,y+.085,0,.715,walD,.003) for x in(-1.0,.645) for y in(6.15,6.895)]; box(-.92,.65,6.19,6.21,.63,.715,walD); box(-.92,.65,6.92,6.94,.63,.715,walD)
 def chair(x,y,r):
-    n=26; v=[]; f=[]; T=Matrix.Translation((x,y,0))@Matrix.Rotation(r,4,'Z')
-    pr=[(0,.60),(.012,.585),(.045,.578),(.075,.60),(.085,.70),(.078,.79),(.05,.822),(.018,.815),(0,.78)]
-    for i in range(n+1):
-        a=math.radians(-168+156*i/n); e=min(1,min(i,n-i)/3+.25)
-        for d,z in pr: R_=.205+d; v.append((R_*1.12*math.cos(a),R_*1.02*math.sin(a),.70+(z-.70)*(.45+.55*e**.5)))
-    q=len(pr)
-    for i in range(n):
-        for j in range(q): f.append((i*q+j,i*q+(j+1)%q,(i+1)*q+(j+1)%q,(i+1)*q+j))
-    f+=[tuple(range(q)),tuple(range(n*q,n*q+q))[::-1]]; o=obj('cb',v,f,bouc,True); o.matrix_world=T; o.modifiers.new('s','SUBSURF').render_levels=2
-    s=cushion(0,0,0,.50,.48,.12,bouc,puff=.10); s.matrix_world=T@Matrix.Translation((0,.02,.46))
+    T=Matrix.Translation((x,y,0))@Matrix.Rotation(r,4,'Z'); v=[]; f=[]; q=40
+    def se(a,p): c,s=math.cos(a),math.sin(a); return math.copysign(abs(c)**(2/p),c),math.copysign(abs(s)**(2/p),s)
+    # backrest: one padded roll bent round the sitter, its ends domed
+    st=[.5-.5*math.cos(math.pi*i/90) for i in range(91)]
+    for s_ in st:
+        k=min(1,min(s_,1-s_)/.13); e=max(.004,(1-(1-k)**2.3)**(1/2.3)); a=math.radians(-168+156*s_)
+        for j in range(q):
+            c,s=se(2*math.pi*j/q,2.5); R_=.205+.043+c*.043*e**.8; z=.70+s*.121*e+.004*noise.noise(Vector((a*3,s*2,x*5+y))); v.append((R_*1.12*math.cos(a),R_*1.02*math.sin(a),z))
+    n=90; f=[(i*q+j,i*q+(j+1)%q,(i+1)*q+(j+1)%q,(i+1)*q+j) for i in range(n) for j in range(q)]+[tuple(range(q)),tuple(range(n*q,n*q+q))[::-1]]
+    o=obj('cb',v,f,bouc,True); o.matrix_world=T
+    # seat: squircle pad with a soft edge and a slight crown
+    pr=[(0,-.05),(.6,-.05)]+[(1-.12+.12*math.sin(t_),-.012-.038*math.cos(t_)) for t_ in [math.pi/2*u/6 for u in range(7)]]+[(1-.16+.16*math.cos(t_),.006+.044*math.sin(t_)) for t_ in [math.pi/2*u/8 for u in range(9)]]+[(.68,.0545),(.5,.059),(.3,.0625),(.12,.064),(0,.0645)]
+    v=[]; q=96
+    for d,z in pr:
+        for j in range(q): c,s=se(2*math.pi*j/q,3.6); d_=max(d,1e-4); w1=.0035*noise.noise(Vector((c*d_*2.2+x*7,s*d_*2.2+y*3,1))) if z>.03 else 0; v.append((c*d_*.25,.02+s*d_*.24,.46+z+w1))
+    o=obj('seat',v,[(i*q+j,i*q+(j+1)%q,(i+1)*q+(j+1)%q,(i+1)*q+j) for i in range(len(pr)-1) for j in range(q)],bouc,True); o.matrix_world=T
     for sx in(-1,1):
         for y0,y1,z1 in((.17,.22,.42),(-.17,-.23,.64)):
             c=D.curves.new('leg','CURVE'); c.dimensions='3D'; c.bevel_depth=.009; p=c.splines.new('POLY'); p.points.add(1); p.points[0].co=(sx*.19,y0,z1,1); p.points[1].co=(sx*.215,y1,0,1); c.materials.append(blk); o=D.objects.new('leg',c); o.matrix_world=T; C.objects.link(o)
@@ -163,5 +169,24 @@ cam=D.cameras.new('c'); co=D.objects.new('c',cam); C.objects.link(co); S.camera=
 cam.dof.use_dof=True; cam.dof.focus_distance=3.6; cam.dof.aperture_fstop=8; cam.dof.aperture_blades=7
 S.render.engine='CYCLES'; c=S.cycles; c.device='CPU'; c.samples=SPP; c.use_adaptive_sampling=True; c.adaptive_threshold=.02; c.use_denoising=True; c.denoiser='OPENIMAGEDENOISE'; c.denoising_prefilter='ACCURATE'
 c.max_bounces=12; c.diffuse_bounces=7; c.glossy_bounces=4; c.transmission_bounces=8; c.transparent_max_bounces=24; c.sample_clamp_indirect=8; c.caustics_reflective=False; c.caustics_refractive=False
-S.render.resolution_x=W; S.render.resolution_y=H; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast'; S['expo']=[1.45]; S.render.image_settings.file_format='PNG'; S.render.image_settings.color_depth='16'; S.frame_start=S.frame_end=0
+S.render.resolution_x=W; S.render.resolution_y=H; S.view_settings.view_transform='AgX'; S.view_settings.look='AgX - Medium High Contrast';  S.render.image_settings.file_format='PNG'; S.render.image_settings.color_depth='16'; 
+# ---- the glide: constant speed along a curve past the coffee table to the dining side, the eye level never changes
+N=int(argv[5]) if len(argv)>5 else 1
+KEYS=[(0,0,90),(.42,1.3,90.5),(.98,2.75,93),(1.17,3.9,99),(1.14,4.8,110)]
+def pch(T,Y,u):
+    n=len(T); i=min(n-2,max(0,sum(t<=u for t in T)-1)); h=[T[j+1]-T[j] for j in range(n-1)]; m=[(Y[j+1]-Y[j])/h[j] for j in range(n-1)]; g=[m[0]]
+    for j in range(1,n-1): g.append(0 if m[j-1]*m[j]<=0 else (3*(h[j]+h[j-1]))/((2*h[j]+h[j-1])/m[j-1]+(h[j]+2*h[j-1])/m[j]))
+    g.append(m[-1]); q=(u-T[i])/h[i]; q2=q*q; q3=q2*q
+    return Y[i]*(2*q3-3*q2+1)+h[i]*g[i]*(q3-2*q2+q)+Y[i+1]*(3*q2-2*q3)+h[i]*g[i+1]*(q3-q2)
+import numpy as np
+Ty=[k[1] for k in KEYS]; ys=np.linspace(0,Ty[-1],4000); xs=np.array([pch(Ty,[k[0] for k in KEYS],y) for y in ys]); an=np.array([pch(Ty,[k[2] for k in KEYS],y) for y in ys])
+def sm(a,k): p=np.pad(a,(k,k),mode='reflect',reflect_type='odd'); c=np.exp(-np.linspace(-2.5,2.5,2*k+1)**2/2); return np.convolve(p,c/c.sum(),'valid')
+xs=sm(xs,450); an=sm(an,600); d=np.concatenate(([0],np.cumsum(np.hypot(np.diff(xs),np.diff(ys))))); sp=np.linspace(0,1,N) if N>1 else np.zeros(1)
+if N>1: # half a second of soft start and stop
+    vq=np.minimum(1,np.minimum(np.arange(N)+4,np.arange(N)[::-1]+4)/19.); vq=vq*vq*(3-2*vq); sp=np.concatenate(([0],np.cumsum((vq[1:]+vq[:-1])/2))); sp/=sp[-1]
+print('path length',round(float(d[-1]),2),'m')
+for i,q in enumerate(sp):
+    y=float(np.interp(q*d[-1],d,ys)); co.location=(float(np.interp(y,ys,xs)),y,EYE); co.rotation_euler=(math.pi/2,0,math.radians(float(np.interp(y,ys,an))-90))
+    if N>1: co.keyframe_insert('location',frame=i); co.keyframe_insert('rotation_euler',frame=i)
+S['expo']=[1.45+.38*(lambda k:k*k*(3-2*k))(min(1,max(0,(i/max(1,N-1)-.25)/.6))) for i in range(N)]; S.frame_start=0; S.frame_end=N-1
 bpy.ops.wm.save_as_mainfile(filepath=os.environ['SAVE'],compress=False)
