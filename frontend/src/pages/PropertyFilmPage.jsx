@@ -265,46 +265,177 @@ const LeadForm = () => {
   );
 };
 
-const Hero = () => {
-  const video = useRef(null);
-  const [playing, setPlaying] = useState(false);
+/*
+ * The first screen: scrolling walks the camera from the garden, over the terrace and into the living room.
+ * WAY = camera [x, y, angle] along the walk, FOCUS = [progress, % of the picture kept in view on a narrow phone].
+ */
+const WAY = [[6.9,13.6,-117.9],[6.71,13.14,-117.6],[6.53,12.69,-117.4],[6.36,12.24,-117.2],[6.17,11.78,-116.9],[5.98,11.31,-116.6],[5.78,10.82,-116.3],[5.55,10.29,-115.9],[5.3,9.73,-115.4],[5.01,9.13,-114.8],[4.71,8.51,-114.1],[4.4,7.88,-113.3],[4.09,7.23,-112.4],[3.78,6.58,-111.5],[3.48,5.94,-110.6],[3.16,5.29,-109.4],[2.83,4.62,-108.0],[2.51,3.94,-106.5],[2.21,3.28,-105.2],[1.95,2.63,-104.3],[1.75,2.0,-104.0],[1.59,1.4,-104.7],[1.43,0.81,-106.5],[1.32,0.24,-109.1],[1.28,-0.3,-112.0],[1.28,-0.81,-116.1],[1.28,-1.29,-122.0],[1.28,-1.76,-129.1],[1.28,-2.22,-136.8],[1.28,-2.7,-144.6],[1.32,-3.21,-153.2],[1.4,-3.75,-162.8],[1.51,-4.26,-172.7],[1.63,-4.69,-182.0],[1.75,-5.02,-190.1],[1.88,-5.28,-197.5],[2.03,-5.51,-204.5],[2.2,-5.71,-211.1],[2.37,-5.9,-217.7],[2.54,-6.09,-224.3],[2.7,-6.3,-231.0]];
+const FOCUS = [[0,42],[.35,45],[.5,52],[.6,50],[.75,60],[1,50]];
+const BEATS = [
+  { from: -1, to: 0.17 },
+  { from: 0.25, to: 0.45 },
+  { from: 0.59, to: 0.78 },
+  { from: 0.89, to: 2 },
+];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const between = (list, t) => {
+  const f = clamp(t, 0, 1) * (list.length - 1);
+  const i = Math.min(list.length - 2, Math.floor(f));
+  return list[i].map((n, k) => n + (list[i + 1][k] - n) * (f - i));
+};
+const focusAt = (t) => {
+  const i = Math.max(1, FOCUS.findIndex(([at]) => t <= at));
+  const [a, b] = [FOCUS[i - 1], FOCUS[i]];
+  return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]);
+};
+const WAY_LINE = `M${WAY.map(([x, y]) => `${x} ${-y}`).join('L')}`;
+const viewCone = ([x, y, deg]) => {
+  const r = (deg * Math.PI) / 180;
+  const ray = (a) => `${(x + Math.cos(a) * 5).toFixed(2)} ${(-(y + Math.sin(a) * 5)).toFixed(2)}`;
+  return `M${x.toFixed(2)} ${(-y).toFixed(2)}L${ray(r + 0.62)}A5 5 0 0 1 ${ray(r - 0.62)}Z`;
+};
+
+const HouseWalk = () => {
+  const box = useRef(null);
 
   useEffect(() => {
-    const v = video.current;
-    // React does not always write the muted attribute, and browsers only autoplay muted video.
-    v.muted = true;
-    if (PRERENDER) return;
-    // The film covers the screen, so on tall phones its width follows from the height.
-    const box = v.parentElement;
-    v.src = `${M}/dom-${pickSize([1280, 1920, 2880], Math.max(box.offsetWidth, (box.offsetHeight * 16) / 9))}.mp4`;
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) v.play().catch(() => {});
+    const root = box.current;
+    if (PRERENDER || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    const stage = root.querySelector('.pf-tour__stage');
+    const says = [...root.querySelectorAll('.pf-tour__say')];
+    const dim = root.querySelector('.pf-tour__dim');
+    const cone = root.querySelector('.pf-tour__cone');
+    const dot = root.querySelector('.pf-tour__cam');
+    const [small, large] = root.querySelectorAll('video');
+    const stop = new AbortController();
+    const { signal } = stop;
+    const urls = [];
+    let video = null;
+    let now = 0;
+    let last = -1;
+    let raf = 0;
+
+    const draw = (t) => {
+      let shade = 0.3;
+      says.forEach((el, i) => {
+        const { from, to } = BEATS[i];
+        const o = clamp(Math.min((t - from) / 0.045, (to - t) / 0.045), 0, 1);
+        el.style.opacity = o;
+        el.style.visibility = o ? 'visible' : 'hidden';
+        el.style.transform = `translateY(${(1 - o) * 18}px)`;
+        shade = Math.max(shade, o);
+      });
+      dim.style.opacity = shade;
+      const cam = between(WAY, t);
+      cone.setAttribute('d', viewCone(cam));
+      dot.setAttribute('cx', cam[0]);
+      dot.setAttribute('cy', -cam[1]);
+      stage.style.setProperty('--focus', `${focusAt(t)}%`);
+    };
+    const place = (v) => {
+      const s = now * (v.duration - 0.03);
+      if (!v.seeking && Math.abs(v.currentTime - s) > 0.012) v.currentTime = s;
+    };
+    const tick = () => {
+      const want = clamp(-root.getBoundingClientRect().top / (root.offsetHeight - window.innerHeight), 0, 1);
+      now += (want - now) * 0.14;
+      if (Math.abs(want - now) < 0.0004) now = want;
+      if (now !== last) {
+        draw(now);
+        last = now;
+      }
+      if (video) place(video);
+      raf = requestAnimationFrame(tick);
+    };
+
+    // A whole clip is fetched first, so every jump of the scroll is already in memory.
+    const load = async (el, width) => {
+      const file = `${M}/spacer-${width}.mp4`;
+      let src = file;
+      try {
+        const res = await fetch(file, { signal });
+        if (!res.ok) throw new Error(String(res.status));
+        src = URL.createObjectURL(new Blob([await res.blob()], { type: 'video/mp4' }));
+        urls.push(src);
+      } catch (err) {
+        if (signal.aborted) return;
+      }
+      await new Promise((done) => {
+        el.addEventListener('loadeddata', done, { once: true, signal });
+        el.muted = true;
+        el.preload = 'auto';
+        el.src = src;
+        el.load();
+        // iOS decodes frames only after a first play.
+        window.addEventListener('touchstart', () => el.play().then(() => el.pause()).catch(() => {}), { once: true, passive: true, signal });
+      });
+      // Move to the current spot before it is shown, so the sharper clip takes over without a jump.
+      if (now > 0.01) {
+        await new Promise((done) => {
+          el.addEventListener('seeked', done, { once: true, signal });
+          el.currentTime = now * (el.duration - 0.03);
+        });
+      }
+      video = el;
+      el.style.opacity = 1;
+    };
+    const shown = Math.max(stage.offsetWidth, (stage.offsetHeight * 16) / 9);
+    const width = window.innerWidth < 760 ? 1280 : pickSize([1920, 2880], shown);
+    load(small, 1280).then(() => {
+      if (width > 1280 && !signal.aborted) load(large, width);
+    });
+    tick();
+    return () => {
+      stop.abort();
+      cancelAnimationFrame(raf);
+      urls.forEach((u) => URL.revokeObjectURL(u));
+    };
   }, []);
 
-  const toggle = () => {
-    const v = video.current;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
-  };
-
+  const say = (i) => ({ className: 'pf-tour__say', style: i ? { opacity: 0, visibility: 'hidden' } : undefined });
   return (
-    <section className="pf-hero">
-      <img className="pf-hero__film" src={`${M}/dom-1920.jpg`} srcSet={`${M}/dom-1280.jpg 1280w, ${M}/dom-1920.jpg 1920w, ${M}/dom-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="" fetchPriority="high" />
-      <video ref={video} className="pf-hero__film" muted loop playsInline preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-hidden="true" tabIndex={-1} />
-      <div className="pf-hero__copy">
-        <h1>
-          <span>{nb('Pokaż dom w ruchu.')}</span> <span>{nb('Wystarczą zdjęcia z ogłoszenia.')}</span>
-        </h1>
-        <div className="pf-hero__row">
-          <p>{nb('Dla biur nieruchomości i agentów. Ze zdjęć, które już masz, robimy półminutowy film z płynnym przejazdem kamery przez wnętrza.')}</p>
-          <div className="pf-hero__act">
+    <section className="pf-tour" ref={box} aria-label="Spacer po domu">
+      <div className="pf-tour__stage">
+        <img src={`${M}/dom-1920.jpg`} srcSet={`${M}/dom-1280.jpg 1280w, ${M}/dom-1920.jpg 1920w, ${M}/dom-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Parterowy dom z basenem o zmierzchu, za nim las, w środku palą się lampy" fetchPriority="high" />
+        <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+        <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+        <div className="pf-tour__dim" />
+        <div {...say(0)}>
+          <h1>{nb('Pokaż dom w ruchu. Wystarczą zdjęcia z ogłoszenia.')}</h1>
+          <p>{nb('Dla biur nieruchomości i agentów. Przewiń w dół i wejdź do środka.')}</p>
+          <div className="pf-tour__act">
             <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
             <span>od 199 zł za film</span>
           </div>
         </div>
+        <div {...say(1)}>
+          <h2>{nb('Kupujący widzi, jak się wchodzi z tarasu do domu')}</h2>
+          <p>{nb('Zdjęcia pokazują pomieszczenia osobno. Film prowadzi przez nie po kolei.')}</p>
+        </div>
+        <div {...say(2)}>
+          <h2>{nb('Około sześciu ujęć, każde z innego zdjęcia')}</h2>
+          <p>{nb('Razem ok. 30 sekund, z muzyką i logo biura w cenie.')}</p>
+        </div>
+        <div {...say(3)}>
+          <h2 className="pf-tour__price"><small>od</small> 199 zł</h2>
+          <p>{nb('za film jednej nieruchomości, domu albo mieszkania')}</p>
+          <div className="pf-tour__act">
+            <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
+          </div>
+        </div>
+        <svg className="pf-tour__plan" viewBox="-9.6 -14.2 19.2 21.8" aria-hidden="true">
+          <path className="pf-tour__cone" d={viewCone(WAY[0])} />
+          <g className="pf-tour__thin">
+            <path d="M-9.4 0V-8.9H9.4V0" />
+            <path d="M-6.5 -4.2H6.5V-8.5H-6.5z" />
+            <path d="M-2.4 3.7h1.7V1.5h1.32v3.45H-2.4zM2 1.95h2.2V3H2zM-5 1.5h.3v3.4H-5M-1.7 7.1V6.9H2.5v.2" />
+            <path d="M-5 0H0M2.5 0H5" />
+          </g>
+          <path className="pf-tour__wall" d="M-5 0V7.3H5V0M-9.2 0H-5M5 0H9.2" />
+          <path className="pf-tour__way" d={WAY_LINE} />
+          <circle className="pf-tour__cam" cx={WAY[0][0]} cy={-WAY[0][1]} r=".42" />
+        </svg>
       </div>
-      <button type="button" className="pf-hero__pause" onClick={toggle} aria-label={playing ? 'Zatrzymaj film w tle' : 'Odtwórz film w tle'}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">{playing ? <path d="M8 5v14M16 5v14" /> : <path d="M8 5l11 7-11 7z" />}</svg>
-      </button>
     </section>
   );
 };
@@ -343,7 +474,7 @@ const PropertyFilmPage = () => (
       <a className="pf-nav__tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
     </header>
 
-    <Hero />
+    <HouseWalk />
 
     <section className="pf-band pf-night" id="przejazd">
       <div className="pf-wrap">
