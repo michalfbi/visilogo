@@ -43,3 +43,5 @@ Strona odtwarza gotowe ruchy kamery, zamiast przeskakiwać po klatkach. `plynnie
 3. `python plynnie.py frames K 4` dla K = 0…3 równolegle, potem `python plynnie.py encode KATALOG`.
 
 Czasy ruchów są też wpisane w `MOVES` w `PropertyFilmPage.jsx`. Przy zmianie `OPEN`, `MOVE` lub `HOLD` zmienić oba miejsca. Potrzebne: bpy, opencv, OpenEXR, ffmpeg.
+
+Telefon dostaje własny plik `przejazd-telefon.mp4` (pionowy wycinek 1360 × 1620 z klatek 2880 px, od x = 364) i zdjęcie startowe `mieszkanie-tel.jpg` z tego samego wycinka; w CSS odpowiada mu `object-position: 24%`. `kadr-*-tel.jpg` to wycinki 4:5 ze zdjęć mieszkania do galerii na telefonie.

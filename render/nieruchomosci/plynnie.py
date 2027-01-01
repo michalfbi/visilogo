@@ -43,7 +43,7 @@ if __name__=='__main__':
         def enc(name,lst,vf,crf,pre): job.append((name,['ffmpeg','-v','error','-y','-r',str(FPS),'-f','concat','-safe','0','-i',lst,'-vf',vf+',format=yuv420p','-r',str(FPS),'-c:v','libx264','-preset',pre,'-crf',str(crf),'-g','30','-bf','2','-force_key_frames',keys if 'moves' in lst else '0','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-an','-movflags','+faststart',f'{D}/{name}.mp4']))
         sc=lambda w:f'scale={w}:-2:flags=lanczos:out_color_matrix=bt709:out_range=tv'
         for w,c in((1280,24),(1920,24),(2880,25)): enc(f'przejazd-{w}','/tmp/moves.txt',sc(w),c,'medium')
-        enc('przejazd-telefon','/tmp/moves.txt',f'crop=ih*0.95:ih:(iw-ih*0.95)*0.42:0,scale=1026:1080:flags=lanczos:out_color_matrix=bt709:out_range=tv',25,'medium')
+        enc('przejazd-telefon','/tmp/moves.txt',f'crop=1360:1620:364:0,scale=out_color_matrix=bt709:out_range=tv',25,'medium')
         for w in(1280,1920): enc(f'mieszkanie-{w}','/tmp/line.txt',sc(w),25,'medium')
         for n,c in job:
             if len(sys.argv)<4 or n in sys.argv[3:]: subprocess.run(c,check=True); print(n,os.path.getsize(f'{D}/{n}.mp4')//1024,'KB',flush=True)

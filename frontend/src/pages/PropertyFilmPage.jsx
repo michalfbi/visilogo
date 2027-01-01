@@ -64,6 +64,48 @@ const Mark = () => (
   </svg>
 );
 
+const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9 3a1 1 0 0 1 1.1.6l1.2 2.9a1 1 0 0 1-.3 1.2L9.4 9a12 12 0 0 0 5.6 5.6l1.3-1.6a1 1 0 0 1 1.2-.3l2.9 1.2a1 1 0 0 1 .6 1.1l-.5 2.4a2 2 0 0 1-2 1.6A15 15 0 0 1 5 5.5a2 2 0 0 1 1.6-2z" /></svg>
+);
+
+/* On a phone the one action stays under the thumb: from the end of the glide until the form comes into view. */
+const ThumbBar = () => {
+  const bar = useRef(null);
+  useEffect(() => {
+    const tour = document.querySelector('.pf-tour');
+    const form = document.querySelector('#zamow');
+    const at = { tour: true, form: false };
+    const see = new IntersectionObserver((list) => {
+      list.forEach((e) => { at[e.target === tour ? 'tour' : 'form'] = e.isIntersecting; });
+      const on = !at.tour && !at.form;
+      bar.current.classList.toggle('is-on', on);
+      bar.current.inert = !on;
+    }, { rootMargin: '0px 0px -20% 0px' });
+    see.observe(tour);
+    see.observe(form);
+    // The header makes room while reading on and comes back with the first move up.
+    const nav = document.querySelector('.pf-nav');
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      nav.classList.toggle('is-away', y > last && !at.tour);
+      last = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      see.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+  return (
+    <div className="pf-thumb" ref={bar}>
+      <p><b>od 199 zł</b> za film</p>
+      <a className="pf-btn" href="#zamow">Zapytaj o film</a>
+    </div>
+  );
+};
+
 /* The sharpest file the screen can show, and no bigger: the width counts real pixels, so retina screens get more. */
 const pickSize = (sizes, cssWidth) => {
   const need = cssWidth * Math.min(window.devicePixelRatio || 1, 2) * 0.8;
@@ -78,6 +120,8 @@ const PhotoToFilm = () => {
   const video = useRef(null);
   const paused = useRef(false);
   const [playing, setPlaying] = useState(false);
+  // On a phone the two share one frame and this switch decides which is on top.
+  const [side, setSide] = useState('film');
 
   const play = useCallback(() => {
     const v = video.current;
@@ -132,12 +176,16 @@ const PhotoToFilm = () => {
   };
 
   return (
-    <div className="pf-pair">
-      <figure>
+    <div className="pf-pair" data-side={side}>
+      <div className="pf-switch" role="group" aria-label="Porównanie">
+        <button type="button" aria-pressed={side === 'foto'} onClick={() => setSide('foto')}>Zdjęcie</button>
+        <button type="button" aria-pressed={side === 'film'} onClick={() => setSide('film')}>Film</button>
+      </div>
+      <figure className="pf-pair__foto">
         <img src={`${M}/salon-foto-1920.jpg`} srcSet={`${M}/salon-foto-1280.jpg 1280w, ${M}/salon-foto-1920.jpg 1920w`} sizes="(max-width: 960px) 100vw, 50vw" width="1920" height="1080" loading="lazy" alt="Zdjęcie salonu z sofą, stolikiem i przeszklonym wyjściem na balkon, w głębi jadalnia i kuchnia" />
         <figcaption><b>Przed</b> jedno zdjęcie</figcaption>
       </figure>
-      <figure>
+      <figure className="pf-pair__po">
         <div className="pf-film">
           <video ref={video} poster={`${M}/salon-film-start.jpg`} width="1920" height="1080" muted playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="Film z tego samego zdjęcia: kamera płynie obok sofy w stronę jadalni" />
           <button type="button" onClick={toggle}>{playing ? 'Zatrzymaj' : 'Odtwórz'}</button>
@@ -340,8 +388,10 @@ const FlatWalk = () => {
      * One move of the thumb or the wheel takes the visitor to the next caption (asked for by Michał on 31.12.2026).
      * The four stops are evenly spaced; a fifth one is the section below. Zooming, the ends of the walk and the rest of the page scroll as usual.
      */
-    let bar = nav.offsetHeight;
-    const sizes = new ResizeObserver(() => { bar = nav.offsetHeight; });
+    // On a phone the header floats over the picture and takes no room.
+    const room = () => (getComputedStyle(nav).position === 'sticky' ? nav.offsetHeight : 0);
+    let bar = room();
+    const sizes = new ResizeObserver(() => { bar = room(); });
     sizes.observe(nav);
     const walk = () => root.offsetHeight - window.innerHeight + bar;
     const fly = { on: false, to: 0, k: 0, end: 0 };
@@ -505,7 +555,10 @@ const FlatWalk = () => {
     <section className="pf-tour" ref={box} aria-label="Przejazd przez mieszkanie pokazowe">
       <div className="pf-tour__stage">
         <div className="pf-tour__view">
-          <img src={`${M}/mieszkanie-1920.jpg`} srcSet={`${M}/mieszkanie-1280.jpg 1280w, ${M}/mieszkanie-1920.jpg 1920w, ${M}/mieszkanie-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Jasny salon z sofą, orzechową ścianą i wyjściem na balkon, w głębi jadalnia i kuchnia" fetchPriority="high" />
+<picture>
+            <source media="(max-width: 760px)" srcSet={`${M}/mieszkanie-tel.jpg`} />
+            <img src={`${M}/mieszkanie-1920.jpg`} srcSet={`${M}/mieszkanie-1280.jpg 1280w, ${M}/mieszkanie-1920.jpg 1920w, ${M}/mieszkanie-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Jasny salon z sofą, orzechową ścianą i wyjściem na balkon, w głębi jadalnia i kuchnia" fetchPriority="high" />
+          </picture>
           <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
           <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
         </div>
@@ -542,9 +595,9 @@ const FlatWalk = () => {
 
 /* The same flat cut open and seen from above: the camera on its route, in step with what it sees. */
 const STOPS = [
-  { at: 0, name: 'Przy wejściu do salonu' },
+  { at: 0, name: 'Przy wejściu' },
   { at: 0.36, name: 'Przy stoliku' },
-  { at: 0.7, name: 'Między salonem a jadalnią' },
+  { at: 0.7, name: 'Przed jadalnią' },
   { at: 1, name: 'Przy stole' },
 ];
 const points = (row) => row.map((n, i) => `${i % 2 ? ',' : ' '}${Math.round(n)}`).join('').trim();
@@ -678,7 +731,7 @@ const PropertyFilmPage = () => (
         <a href="#pytania">Pytania</a>
       </nav>
       <div className="pf-nav__act">
-        <a className="pf-nav__tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+        <a className="pf-nav__tel" href={PHONE_HREF}><PhoneIcon />{PHONE_DISPLAY}</a>
         <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
       </div>
     </header>
@@ -705,7 +758,10 @@ const PropertyFilmPage = () => (
         <ol className="pf-shots">
           {SHOTS.map((s, i) => (
             <li key={s.file}>
-              <img src={`${M}/kadr-${s.file}-1280.jpg`} srcSet={`${M}/kadr-${s.file}-640.jpg 640w, ${M}/kadr-${s.file}-1280.jpg 1280w`} sizes="(max-width: 760px) 50vw, 32vw" width="1280" height="720" loading="lazy" alt="" />
+              <picture>
+                <source media="(max-width: 760px)" srcSet={`${M}/kadr-${s.file}-tel.jpg`} />
+                <img src={`${M}/kadr-${s.file}-1280.jpg`} srcSet={`${M}/kadr-${s.file}-640.jpg 640w, ${M}/kadr-${s.file}-1280.jpg 1280w`} sizes="(max-width: 760px) 50vw, 32vw" width="1280" height="720" loading="lazy" alt="" />
+              </picture>
               <h3><span>{`0:${String(i * 5).padStart(2, '0')}`}</span>{s.room}</h3>
               <p>{nb(s.text)}</p>
             </li>
@@ -735,7 +791,7 @@ const PropertyFilmPage = () => (
         </div>
         <dl className="pf-facts">
           {FACTS.map(([k, v]) => (
-            <div key={k}>
+            <div key={k} className={v.length < 24 ? 'is-short' : undefined}>
               <dt>{k}</dt>
               <dd>{nb(v)}</dd>
             </div>
@@ -801,6 +857,8 @@ const PropertyFilmPage = () => (
         <LeadForm />
       </div>
     </section>
+
+    <ThumbBar />
 
     <footer className="pf-foot">
       <span>VisiLogo, Kielce. Pracujemy zdalnie w całej Polsce.</span>

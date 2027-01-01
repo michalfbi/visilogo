@@ -69,6 +69,8 @@
 .pf-tour__price small { font-size: .34em; letter-spacing: -.01em; }
 .pf-tour__act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 24px; }
 
+.pf-nav__tel svg, .pf-switch, .pf-thumb { display: none; }
+
 .pf-head { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 4.5vw, 64px); }
 .pf-head p { color: var(--ink-2); }
 .pf-night .pf-head p, .pf-end p { color: #c3cfd9; }
@@ -172,29 +174,142 @@
   .pf-head, .pf-sheet, .pf-end, .pf-truth, .pf-faq, .pf-cut { grid-template-columns: 1fr; }
   .pf-cut__flat { margin-left: 0; }
 }
+
+/*
+ * Phone: its own layout, not a narrowed desktop. The render fills the screen and melts into the words, the header floats,
+ * rooms are swiped sideways, long tables become cards, and the one action stays under the thumb.
+ */
 @media (max-width: 760px) {
-  .pf { --bar: 64px; }
-  .pf-nav .pf-btn { min-height: 44px; padding: 0 16px; }
-  .pf-nav__tel { display: none !important; }
-  /* Picture above, words below: nothing covers the render. */
-  .pf-tour__stage { display: flex; flex-direction: column; }
-  .pf-tour__view { position: relative; inset: auto; flex: 1; }
-  .pf-tour__panel { position: relative; right: auto; width: 100%; padding: 18px 20px 24px; }
-  .pf-tour__bar { margin-bottom: 18px; }
-  .pf-tour__say p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
-  .pf-tour__act { margin-top: 16px; }
-  .pf-tour__act .pf-btn { min-height: 50px; padding: 0 24px; }
-    .pf-shots { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
-  .pf-shots h3 { margin-top: 10px; font-size: 17px; }
-  .pf-shots h3 span { display: block; font-size: 15px; }
-  .pf-shots p { font-size: 15px; line-height: 1.45; }
-}
-@media (max-width: 560px) {
-  .pf-pair img, .pf-pair .pf-film, .pf-cut__flat { width: auto; margin-inline: calc(-1 * max(5vw, 20px)); }
-  .pf-pair img { width: calc(100% + 2 * max(5vw, 20px)); max-width: none; }
-  .pf-steps { grid-template-columns: 1fr; gap: 30px; }
-  .pf-steps li::before { margin-bottom: 14px; padding-bottom: 10px; font-size: 26px; }
-  .pf-facts div { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
+  .pf { --bar: 88px; --side: 20px; --r: 22px; --paper: #fff; background: #eef1f3; font-size: 17px; line-height: 1.5; }
+  .pf h2 { font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
+  .pf-band { padding: 76px var(--side); }
+  .pf section[id] { scroll-margin-top: 0; }
+  .pf-band--join { padding-top: 0; }
+  .pf-btn { min-height: 56px; border-radius: 28px; font-weight: 600; }
+  .pf-btn--lamp { background: var(--white); }
+  .pf-btn--lamp:hover { background: var(--white); }
+  .pf-btn:active { transform: scale(.98); }
+
+  .pf-nav { position: fixed; top: 10px; left: 12px; right: 12px; height: 54px; padding: 0 6px 0 12px; border-radius: 27px; background: rgba(250, 251, 252, .94); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: var(--ink); transition: transform .4s cubic-bezier(.2, .8, .2, 1); box-shadow: 0 6px 24px rgba(17, 26, 36, .14); }
+  .pf-nav.is-away:not(:focus-within) { transform: translateY(-80px); }
+  .pf-logo { font-size: 19px; gap: 9px; }
+  .pf-logo svg { width: 30px; height: 30px; }
+  .pf-nav .pf-btn { display: none; }
+  .pf-nav__tel { gap: 8px; min-height: 42px; padding: 0 16px 0 13px; border-radius: 21px; background: var(--ink); color: var(--white) !important; font-weight: 500; font-size: 15px; }
+  .pf-nav__tel svg { display: block; width: 17px; height: 17px; fill: currentColor; }
+
+  .pf-tour__stage { top: 0; height: 100vh; height: 100svh; background: var(--night); }
+  .pf-tour__view { inset: 0 0 auto; height: 78%; -webkit-mask-image: linear-gradient(180deg, #000 48%, rgba(0, 0, 0, .5) 72%, transparent 97%); mask-image: linear-gradient(180deg, #000 48%, rgba(0, 0, 0, .5) 72%, transparent 97%); }
+  .pf-tour__view img, .pf-tour__view video { object-position: 24% 50%; }
+  .pf-tour__panel { inset: auto 0 0; right: 0; width: auto; align-content: end; padding: 84px var(--side) max(22px, env(safe-area-inset-bottom)); background: linear-gradient(transparent, rgba(17, 26, 36, .62) 120px); }
+  .pf-tour__bar { grid-row: 3; gap: 5px; margin: 24px 0 0; }
+  .pf-tour__bar span { height: 3px; border-radius: 2px; overflow: hidden; background: rgba(255, 255, 255, .22); }
+  .pf-tour__bar i { background: var(--white); }
+  .pf-tour__say { align-self: end; }
+  .pf .pf-tour__say h1, .pf .pf-tour__say h2 { font-size: clamp(29px, 8.9vw, 39px); line-height: 1.06; letter-spacing: -.04em; }
+  .pf .pf-tour__say .pf-tour__price { font-size: clamp(64px, 19vw, 84px); }
+  .pf-tour__say p { margin-top: 12px; font-size: 17px; line-height: 1.45; color: #d5dde4; }
+  .pf-tour__act { display: grid; gap: 12px; margin-top: 20px; text-align: center; }
+  .pf-tour__act span { color: #d5dde4; font-size: 15px; }
+
+  .pf-head { gap: 14px; margin-bottom: 28px; }
+  .pf .pf-small { margin-top: 20px; font-size: 14px; line-height: 1.5; }
+
+  /* One frame, two states. */
+  .pf-pair { grid-template-columns: 1fr; gap: 14px; }
+  .pf-switch { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 26px; background: #22303d; }
+  .pf-switch button { min-height: 44px; border: 0; border-radius: 22px; background: none; color: #c3cfd9; font: 500 16px/1 var(--head); transition: background-color .25s, color .25s; }
+  .pf-switch button[aria-pressed="true"] { background: var(--white); color: var(--ink); }
+  .pf-pair figure { grid-area: 2 / 1; margin-inline: -8px; transition: opacity .45s; }
+  .pf-pair img, .pf-pair .pf-film { border-radius: var(--r); overflow: hidden; }
+  .pf-pair img, .pf-pair video { aspect-ratio: 4 / 5; }
+  .pf-pair figcaption { display: none; }
+  .pf-pair[data-side="film"] .pf-pair__foto, .pf-pair[data-side="foto"] .pf-pair__po { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .45s, visibility 0s .45s; }
+  .pf-film button { left: 12px; bottom: 12px; border-radius: 22px; background: rgba(17, 26, 36, .72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+  /* Rooms, swiped sideways. */
+  .pf .pf-shots { display: flex; gap: 12px; margin-inline: calc(-1 * var(--side)); padding: 0 var(--side); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--side); scrollbar-width: none; }
+  .pf-shots::-webkit-scrollbar { display: none; }
+  .pf-shots li { position: relative; flex: 0 0 78%; scroll-snap-align: start; border-radius: var(--r); overflow: hidden; color: var(--white); }
+  .pf-shots img { aspect-ratio: 4 / 5; }
+  .pf-shots li::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(17, 26, 36, .88) 82%); }
+  .pf-shots h3, .pf-shots p { position: absolute; z-index: 1; left: 20px; right: 20px; margin: 0; }
+  .pf-shots h3 { bottom: 66px; font-size: 22px; }
+  .pf-shots h3 span { position: absolute; right: 0; bottom: 2px; margin: 0; font-size: 16px; color: #dbe3ea; }
+  .pf-shots p { bottom: 18px; min-height: 42px; font-size: 15px; line-height: 1.4; color: #dbe3ea; }
+
+  .pf-plan { background: #dde4e9; }
+  .pf-cut { gap: 8px; }
+  .pf-cut__flat { margin-inline: -14px; }
+  .pf-cut .pf-film { border-radius: var(--r); overflow: hidden; }
+  .pf-cut__way { stroke-width: 8; stroke-dasharray: 20 15; }
+  .pf-cut__cam circle:first-child { r: 38px; }
+  .pf-cut__cam circle:last-child { r: 19px; }
+  .pf-cut__stops { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .pf-cut__stops button { min-height: 52px; padding: 8px 14px; border: 0; border-radius: 16px; background: rgba(255, 255, 255, .55); font-size: 15px; line-height: 1.25; text-align: center; }
+  .pf-cut__stops button::before { display: none; }
+  .pf-cut__stops button[aria-pressed="true"] { background: var(--ink); color: var(--white); }
+
+  /* Price and what is in it: one card. */
+  .pf-sheet { gap: 0; }
+  .pf-sheet__price { display: grid; }
+  .pf-sheet__price h2 { margin-bottom: 26px; }
+  .pf-price { order: 1; margin: 0 !important; padding: 28px 24px 0; border-radius: var(--r) var(--r) 0 0; background: var(--paper); }
+  .pf-price span { font-size: 76px; }
+  .pf-price small { font-size: 22px; }
+  .pf-sheet__price p:not(.pf-price) { order: 2; max-width: none; padding: 10px 24px 0; background: var(--paper); color: var(--ink-2); font-size: 16px; }
+  .pf-sheet__price .pf-btn { display: none; }
+  .pf-facts { padding: 18px 24px 10px; border: 0; border-radius: 0 0 var(--r) var(--r); background: var(--paper); }
+  .pf-facts div { grid-template-columns: 1fr; gap: 1px; padding: 13px 0; border-top: 1px solid #e1e7eb; border-bottom: 0; }
+  .pf-facts .is-short { grid-template-columns: 1fr auto; align-items: baseline; gap: 16px; }
+  .pf-facts dt { font-size: 15px; }
+  .pf-facts dd { font-size: 16px; line-height: 1.4; }
+
+  /* Steps on one line, like a route. */
+  .pf-steps { grid-template-columns: 1fr; gap: 0; margin-top: 28px !important; }
+  .pf-steps li { position: relative; padding: 0 0 28px 58px; }
+  .pf-steps li::before { position: absolute; left: 0; top: -4px; display: grid; place-items: center; width: 38px; height: 38px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 17px; }
+  .pf-steps li::after { content: ""; position: absolute; left: 18.5px; top: 40px; bottom: 10px; width: 1px; background: #b6c2cc; }
+  .pf-steps li:last-child { padding-bottom: 0; }
+  .pf-steps li:last-child::after { display: none; }
+  .pf-steps h3 { font-size: 20px; }
+  .pf-steps p { margin-top: 6px; font-size: 16px; }
+
+  .pf-truth { gap: 30px; }
+  .pf-truth figure { margin-inline: -8px; }
+  .pf-truth__frame { border-radius: var(--r); overflow: hidden; }
+  .pf-truth__frame span { border-radius: 5px; }
+  .pf-truth figcaption { margin: 12px 8px 0; font-size: 14px; }
+  .pf-truth h2 { font-size: 32px; }
+  .pf-truth p { margin-top: 16px; font-size: 16px; }
+
+  .pf-faq { gap: 24px; }
+  .pf-faq > div { padding: 6px 20px; border-radius: var(--r); background: var(--paper); }
+  .pf-faq details:first-child { border-top: 0; }
+  .pf-faq details:last-child { border-bottom: 0; }
+  .pf-faq details { border-color: #e1e7eb; }
+  .pf-faq summary { padding: 18px 34px 18px 0; font-size: 17px; }
+  .pf-faq summary::before, .pf-faq summary::after { top: 29px; right: 0; width: 14px; }
+  .pf-faq details p { padding: 0 8px 20px 0; font-size: 16px; }
+
+  .pf-end { gap: 28px; }
+  .pf-end > div > p { margin-top: 14px; }
+  .pf-end > div > p:last-child { display: none; }
+  .pf-form { gap: 16px; margin-inline: -8px; padding: 24px 20px; border-radius: 26px; background: var(--paper); color: var(--ink); }
+  .pf-field { gap: 6px; font-size: 15px; font-weight: 500; }
+  .pf-field small, .pf-form .note, .pf-form .check { color: var(--ink-2); font-weight: 400; }
+  .pf-form .check, .pf-form .note { font-size: 13px; }
+  .pf-field input { height: 54px; border-color: #c5cfd7; border-radius: 14px; background: #f4f6f8; color: var(--ink); }
+  .pf-field input:focus { outline-color: var(--ink); border-color: var(--ink); }
+  .pf-form .pf-btn { width: 100%; background: var(--ink); color: var(--white) !important; }
+  .pf-form__alert { border-radius: 12px; border-left: 0; background: #fbe9d8; color: var(--ink) !important; }
+  .pf-form--done p { color: var(--ink-2); }
+  .pf-foot { padding: 26px var(--side) max(30px, env(safe-area-inset-bottom)); }
+
+  .pf-thumb { position: fixed; z-index: 4; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; padding: 6px 6px 6px 22px; border-radius: 32px; background: rgba(17, 26, 36, .92); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); color: #c3cfd9; font-size: 15px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 10px 30px rgba(17, 26, 36, .28); transform: translateY(calc(100% + 30px)); visibility: hidden; transition: transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .45s; }
+  .pf-thumb.is-on { transform: none; visibility: visible; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
+  .pf-thumb b { color: var(--white); font-weight: 600; font-size: 17px; }
+  .pf-thumb .pf-btn { min-height: 50px; padding: 0 22px; background: var(--white); color: var(--ink) !important; font-size: 16px; }
 }
 
 /* Very wide screens (Michał works on ~3400 px): type grows with the wider column. */
