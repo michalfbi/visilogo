@@ -287,7 +287,7 @@ const Layout = ({ children }) => {
           </p>
 
           <div className="footer__legal label">
-            <span>© 2026 VisiLogo, Kielce. Wszystkie prawa zastrzeżone.</span>
+            <span suppressHydrationWarning>{`© ${new Date().getFullYear()} VisiLogo, Kielce. Wszystkie prawa zastrzeżone.`}</span>
             <span className="footer__legal-links">
               {HAS_TRACKING && (
                 <button type="button" className="footer__cookie" onClick={openConsentSettings}>

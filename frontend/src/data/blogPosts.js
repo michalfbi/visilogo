@@ -94,7 +94,7 @@ Zrób to samodzielnie, jeśli strona jest prosta, masz kopię i ostatnie aktuali
     _id: 'strona-wizytowka-cena',
     slug: 'strona-wizytowka-cena',
     title: 'Strona wizytówka: cena, co zawiera i kiedy firmie wystarczy',
-    seoTitle: 'Strona wizytówka: cena i zakres 2026 | VisiLogo',
+    seoTitle: 'Strona wizytówka: cena i zakres 2027 | VisiLogo',
     excerpt:
       'U nas strona wizytówka kosztuje od 1 900 zł netto i powstaje w 7–10 dni roboczych. Zobacz, co jest w tej kwocie, ile zapłacisz razem za pierwszy rok i kiedy lepiej wybrać coś innego.',
     category: 'Ceny',
@@ -183,7 +183,7 @@ Nazwę i opis firmy, listę usług z cenami, 5–10 zdjęć, telefon, adres i go
     _id: 'opieka-nad-strona-wordpress',
     slug: 'opieka-nad-strona-wordpress',
     title: 'Opieka nad stroną WordPress: co obejmuje, ile kosztuje i kiedy jej nie potrzebujesz',
-    seoTitle: 'Opieka nad stroną WordPress: zakres i cena 2026 | VisiLogo',
+    seoTitle: 'Opieka nad stroną WordPress: zakres i cena 2027 | VisiLogo',
     excerpt:
       'U nas opieka kosztuje od 249 zł netto miesięcznie. Zobacz, co powinno być w takiej kwocie, o co zapytać wykonawcę przed podpisaniem umowy i co zrobić samemu, jeśli abonament się nie opłaca.',
     category: 'Opieka',
@@ -217,7 +217,7 @@ Częściowo. Małe poprawki bezpieczeństwa samego WordPressa domyślnie instalu
 
 Automat nie sprawdzi też, czy po aktualizacji działa formularz. Strona może wyglądać dobrze i przez miesiąc nie wysłać ani jednego zapytania.
 
-Jest jeszcze PHP, czyli język, w którym działa WordPress. Jego wersję zmienia się na hostingu, nie w panelu strony. Wersja 8.2 przestaje dostawać poprawki bezpieczeństwa [z końcem 2026 roku](https://www.php.net/supported-versions.php), a starsze już ich nie mają. Swoją sprawdzisz w panelu WordPressa: Narzędzia, Stan witryny, zakładka Informacje, sekcja Serwer.
+Jest jeszcze PHP, czyli język, w którym działa WordPress. Jego wersję zmienia się na hostingu, nie w panelu strony. Wersja 8.2 i starsze [nie dostają już poprawek bezpieczeństwa](https://www.php.net/supported-versions.php). Swoją sprawdzisz w panelu WordPressa: Narzędzia, Stan witryny, zakładka Informacje, sekcja Serwer.
 
 ## Ile kosztuje opieka u nas
 
@@ -359,8 +359,8 @@ Samodzielne czyszczenie ma sens przy prostej wizytówce i dostępie do hostingu.
   {
     _id: 'ile-kosztuje-strona-internetowa',
     slug: 'ile-kosztuje-strona-internetowa',
-    title: 'Ile kosztuje strona internetowa dla firmy w 2026 roku',
-    seoTitle: 'Ile kosztuje strona internetowa dla firmy? 2026 | VisiLogo',
+    title: 'Ile kosztuje strona internetowa dla firmy w 2027 roku',
+    seoTitle: 'Ile kosztuje strona internetowa dla firmy? 2027 | VisiLogo',
     excerpt:
       'U nas strona wizytówka kosztuje od 1 900 zł netto, strona firmowa z podstronami od 3 490 zł, a rozbudowana od 6 900 zł. Zobacz, co jest w tych kwotach, co płaci się osobno i jak porównać oferty.',
     category: 'Ceny',

@@ -249,8 +249,8 @@ Nikt nie może zagwarantować pierwszego miejsca w Google. Jeśli ktoś dzwoni z
   {
     _id: 'ile-kosztuje-utrzymanie-strony-internetowej',
     slug: 'ile-kosztuje-utrzymanie-strony-internetowej',
-    title: 'Ile kosztuje utrzymanie strony internetowej rocznie? Liczby z cenników, 2026',
-    seoTitle: 'Ile kosztuje utrzymanie strony internetowej? 2026 | VisiLogo',
+    title: 'Ile kosztuje utrzymanie strony internetowej rocznie? Liczby z cenników',
+    seoTitle: 'Ile kosztuje utrzymanie strony internetowej? | VisiLogo',
     excerpt:
       'Prosta strona firmowa to zwykle od około 190 do 650 zł netto rocznie za domenę i hosting. Sama domena potrafi w drugim roku kosztować 20 razy więcej niż w pierwszym. Pokazujemy, skąd bierze się różnica.',
     category: 'Ceny',

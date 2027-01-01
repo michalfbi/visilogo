@@ -147,7 +147,7 @@ const EnglishLayout = ({ children }) => {
             </div>
           </div>
           <div className="footer__legal label">
-            <span>© 2026 VisiLogo, Kielce, Poland</span>
+            <span suppressHydrationWarning>{`© ${new Date().getFullYear()} VisiLogo, Kielce, Poland`}</span>
             {HAS_TRACKING && (
               <span className="footer__legal-links">
                 <button type="button" className="footer__cookie" onClick={openConsentSettings}>
