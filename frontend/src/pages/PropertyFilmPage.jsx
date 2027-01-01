@@ -8,7 +8,7 @@ import { PHONE_DISPLAY, PHONE_HREF, SITE_URL } from '../lib/site';
 import { trackFilmPlay } from '../lib/tracking';
 import { sendLead } from '../lib/leads';
 import { nb } from '../lib/typo';
-import { FAN, PINS, ROUTE } from '../data/showFlat';
+import { FAN, ROUTE } from '../data/showFlat';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
 import '../styles/nieruchomosci.css';
 
@@ -236,30 +236,25 @@ const LeadForm = () => {
 /*
  * The first screen: each move of the scroll glides the camera through the show flat, from the living room to the dining table.
  * The flat is our own 3D scene (render/nieruchomosci/flat.py), rebuilt from the generated photo shown lower on the page.
- * The picture stays clean: the words sit on a panel, and the room names are pinned to real points of the scene.
- * FOCUS = [progress, % of the picture kept in view on a narrow phone].
+ * One clip (render/nieruchomosci/plynnie.py) holds seven ready moves at 60 frames a second, each with its own soft start and stop:
+ * the opening, three moves on and three back. The browser plays them; it never scrubs, because scrubbing drops frames.
+ * Every move starts on the very picture the last one ended on. Between two moves the clip holds still for 12 frames.
  */
-const FOCUS = [[0,40],[.4,46],[.75,38],[1,42]];
-// The clip starts and stops softly. Read through this table, every bit of scroll moves the camera the same distance.
-const PACE = [.0,.043,.067,.091,.115,.139,.163,.187,.211,.235,.259,.284,.308,.332,.356,.38,.404,.428,.452,.476,.5,.524,.548,.572,.596,.62,.644,.668,.692,.716,.741,.765,.789,.813,.837,.861,.885,.909,.933,.957,1.0].map((n) => [n]);
-// The camera sets off by itself when the page opens and covers this part of the way.
-const LEAD = 0.1;
-const BEATS = [
-  { from: -1, to: 0.22 },
-  { from: 0.28, to: 0.52 },
-  { from: 0.58, to: 0.82 },
-  { from: 0.88, to: 2 },
-];
+const MOVES = (() => {
+  let at = 0;
+  return [216, 144, 144, 144, 144, 144, 144].map((frames) => {
+    const move = [at / 60, (at + frames) / 60];
+    at += frames + 13;
+    return move;
+  });
+})();
+const LAST = 3;
+const moveTo = (i, from) => MOVES[i > from ? i : 4 + i];
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const between = (list, t) => {
   const f = clamp(t, 0, 1) * (list.length - 1);
   const i = Math.min(list.length - 2, Math.floor(f));
   return list[i].map((n, k) => n + (list[i + 1][k] - n) * (f - i));
-};
-const focusAt = (t) => {
-  const i = Math.max(1, FOCUS.findIndex(([at]) => t <= at));
-  const [a, b] = [FOCUS[i - 1], FOCUS[i]];
-  return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]);
 };
 const FlatWalk = () => {
   const box = useRef(null);
@@ -270,94 +265,97 @@ const FlatWalk = () => {
     const view = root.querySelector('.pf-tour__view');
     const says = [...root.querySelectorAll('.pf-tour__say')];
     const bars = [...root.querySelectorAll('.pf-tour__bar i')];
-    const pins = [...root.querySelectorAll('.pf-pin')];
     const nav = document.querySelector('.pf-nav');
     const [small, large] = root.querySelectorAll('video');
     const stop = new AbortController();
     const { signal } = stop;
     const urls = [];
-    let video = null;
-    let now = 0;
-    let last = -1;
-    let lead = 0;
-    let set = 0;
-    let clock = 0;
-    let raf = 0;
+    const sleep = (ms) => new Promise((done) => { setTimeout(done, ms); });
 
-    let size = [0, 0, 0];
-    const measure = () => { size = [view.offsetWidth, view.offsetHeight, nav.offsetHeight]; last = -1; };
-    const sizes = new ResizeObserver(measure);
-    sizes.observe(view);
-    measure();
+    const show = (i) => {
+      says.forEach((el, k) => { el.classList.toggle('is-on', k === i); el.classList.toggle('is-past', k < i); });
+      bars.forEach((el, k) => el.classList.toggle('is-on', k <= i));
+    };
 
-    const draw = (t) => {
-      says.forEach((el, i) => {
-        const { from, to } = BEATS[i];
-        const o = clamp(Math.min((t - from) / 0.05, (to - t) / 0.05), 0, 1);
-        el.style.opacity = o;
-        el.style.visibility = o ? 'visible' : 'hidden';
-        // In from below, out at the top, with the direction of the scroll.
-        el.style.transform = `translateY(${(1 - o) * (t < (from + to) / 2 ? 40 : -40)}px)`;
-      });
-      bars.forEach((el, i) => { el.style.transform = `scaleX(${clamp((t - (i ? BEATS[i - 1].to : -0.1)) / (i ? 0.1 : 0.01), 0, 1)})`; });
-      // Same crop as object-fit: cover, so a label stays on its point of the picture.
-      const [w, h] = size;
-      const focus = w < 760 ? focusAt(t) : 46;
-      view.style.setProperty('--focus', `${focus}%`);
-      const pw = Math.max(w, (h * 16) / 9);
-      const ph = (pw * 9) / 16;
-      const row = between(PACE, t)[0] * (ROUTE.length - 1);
-      const k = Math.min(ROUTE.length - 2, Math.floor(row));
-      pins.forEach((el, i) => {
-        const a = PINS[i].at[k];
-        const b = PINS[i].at[k + 1];
-        if (!a || !b) { el.style.opacity = 0; return; }
-        const x = ((a[0] + (b[0] - a[0]) * (row - k)) / 100) * pw - (pw - w) * (focus / 100);
-        const y = ((a[1] + (b[1] - a[1]) * (row - k)) / 100) * ph - (ph - h) / 2;
-        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
-        el.style.opacity = clamp(Math.min(x - 50, w - 60 - x, y - 90, h * 0.82 - y) / 30, 0, 1);
-      });
-    };
-    const place = (v) => {
-      const s = between(PACE, now)[0] * (v.duration - 0.03);
-      if (!v.seeking && Math.abs(v.currentTime - s) > 0.012) v.currentTime = s;
-    };
-    const walk = () => root.offsetHeight - window.innerHeight + size[2];
-    const tick = (ms = 0) => {
-      const dt = Math.min(50, ms - clock || 16);
-      clock = ms;
-      if (video && lead < 1) {
-        set = Math.min(1, set + dt / 2600);
-        lead = 1 - (1 - set) ** 3;
+    /* The camera: knows where it stands (at), where it should be (want) and plays the moves in between. */
+    const film = { video: null, at: -1, want: 0, busy: false };
+    const seek = (v, t) => new Promise((done) => {
+      // Half a frame in, so rounding can never land on the picture before.
+      const to = t + 1 / 120;
+      if (Math.abs(v.currentTime - to) < 0.004 && !v.seeking) { done(); return; }
+      v.addEventListener('seeked', done, { once: true, signal });
+      v.currentTime = to;
+    });
+    const stillOf = (i) => (i ? MOVES[i][1] : MOVES[0][1]);
+    const play = async (v, [from, to]) => {
+      await seek(v, from);
+      try {
+        await v.play();
+      } catch (err) {
+        await seek(v, to);
+        return;
       }
-      const scrolled = clamp((size[2] - root.getBoundingClientRect().top) / walk(), 0, 1);
-      const start = LEAD * lead;
-      const want = start + (1 - start) * scrolled;
-      now += (want - now) * (1 - Math.exp(-dt / 70));
-      if (Math.abs(want - now) < 0.0004) now = want;
-      if (now !== last) {
-        draw(now);
-        last = now;
+      let seen = -1;
+      let since = performance.now();
+      while (!signal.aborted && v.currentTime < to + 1 / 120) {
+        if (v.currentTime !== seen) {
+          seen = v.currentTime;
+          since = performance.now();
+        } else if (v.paused && !document.hidden) {
+          v.play().catch(() => {});
+        }
+        // Stuck for long, for example in a power saving mode: take the last picture and go on.
+        if (!document.hidden && performance.now() - since > 1500) break;
+        // eslint-disable-next-line no-await-in-loop
+        await new Promise(requestAnimationFrame);
       }
-      if (video) place(video);
-      raf = requestAnimationFrame(tick);
+      v.pause();
+      if (v.currentTime < to) await seek(v, to);
+    };
+    const run = async () => {
+      if (film.busy || !film.video) return;
+      film.busy = true;
+      while (!signal.aborted && film.at !== film.want) {
+        const { video: v, at, want } = film;
+        const next = at < 0 || Math.abs(want - at) > 1 ? want : at + Math.sign(want - at);
+        // eslint-disable-next-line no-await-in-loop
+        if (next === 0 && at < 0) await play(v, MOVES[0]);
+        // eslint-disable-next-line no-await-in-loop
+        else if (at < 0 || Math.abs(next - at) > 1) await seek(v, stillOf(next));
+        // eslint-disable-next-line no-await-in-loop
+        else await play(v, moveTo(next, at));
+        film.at = next;
+      }
+      film.busy = false;
+      // Wait on the first picture of the next move on: it looks the same, and the move then starts at once.
+      if (!signal.aborted && film.at < LAST) await seek(film.video, MOVES[film.at + 1][0]);
+    };
+    const go = (i) => {
+      film.want = clamp(i, 0, LAST);
+      show(film.want);
+      run();
     };
 
     /*
      * One move of the thumb or the wheel takes the visitor to the next caption (asked for by Michał on 31.12.2026).
      * The four stops are evenly spaced; a fifth one is the section below. Zooming, the ends of the walk and the rest of the page scroll as usual.
      */
+    let bar = nav.offsetHeight;
+    const sizes = new ResizeObserver(() => { bar = nav.offsetHeight; });
+    sizes.observe(nav);
+    const walk = () => root.offsetHeight - window.innerHeight + bar;
     const fly = { on: false, to: 0, k: 0, end: 0 };
-    const top = () => root.getBoundingClientRect().top + window.scrollY - size[2];
-    const final = BEATS.length - 1;
+    const top = () => root.getBoundingClientRect().top + window.scrollY - bar;
+    const final = LAST;
     const stopAt = (i) => Math.round(i > final ? top() + root.offsetHeight : top() + (walk() * i) / final);
     const goTo = (i) => {
       const from = window.scrollY;
       const to = stopAt(i);
       if (Math.abs(to - from) < 2) return;
       const id = {};
+      go(i);
       Object.assign(fly, { on: true, to: i, k: 0, id });
-      const time = i > final ? 900 : 1250;
+      const time = 900;
       let t0 = 0;
       const move = (ms) => {
         if (signal.aborted || fly.id !== id) return;
@@ -441,6 +439,8 @@ const FlatWalk = () => {
     const onScroll = () => {
       clearTimeout(rest);
       if (fly.on) return;
+      const near = clamp(Math.round(((window.scrollY - top()) / walk()) * final), 0, final);
+      if (near !== film.want) go(near);
       rest = setTimeout(() => {
         const at = ((window.scrollY - top()) / walk()) * final;
         if (!fly.on && touch.y === null && at > 0 && at < final && Math.abs(at - Math.round(at)) > 0.01) goTo(Math.round(at));
@@ -453,9 +453,9 @@ const FlatWalk = () => {
     window.addEventListener('keydown', onKey, { signal });
     window.addEventListener('scroll', onScroll, { passive: true, signal });
 
-    // A whole clip is fetched first, so every jump of the scroll is already in memory.
-    const load = async (el, width) => {
-      const file = `${M}/mieszkanie-${width}.mp4`;
+    // The whole clip is fetched first, so a move never waits for the network.
+    const load = async (el, name) => {
+      const file = `${M}/przejazd-${name}.mp4`;
       let src = file;
       try {
         const res = await fetch(file, { signal });
@@ -471,35 +471,36 @@ const FlatWalk = () => {
         el.preload = 'auto';
         el.src = src;
         el.load();
-        // iOS decodes frames only after a first play.
-        window.addEventListener('touchstart', () => el.play().then(() => el.pause()).catch(() => {}), { once: true, passive: true, signal });
       });
-      // Move to the current spot before it is shown, so the sharper clip takes over without a jump.
-      if (now > 0.01) {
-        await new Promise((done) => {
-          el.addEventListener('seeked', done, { once: true, signal });
-          el.currentTime = between(PACE, now)[0] * (el.duration - 0.03);
-        });
-      }
-      video = el;
+      // The sharper clip takes over between two moves, on the same picture.
+      // eslint-disable-next-line no-await-in-loop
+      while (film.busy && !signal.aborted) await sleep(100);
+      if (signal.aborted) return;
+      film.busy = true;
+      if (film.at >= 0) await seek(el, film.at < LAST ? MOVES[film.at + 1][0] : stillOf(LAST));
+      film.video = el;
       el.style.opacity = 1;
+      film.busy = false;
+      run();
     };
-    const shown = Math.max(size[0], (size[1] * 16) / 9);
-    const width = window.innerWidth < 760 ? 1280 : pickSize([1920, 2880], shown);
-    load(small, 1280).then(() => {
-      if (width > 1280 && !signal.aborted) load(large, width);
-    });
-    tick();
+    const [w, h] = [view.offsetWidth, view.offsetHeight];
+    if (w < 760 && w / h < 0.94) load(small, 'telefon');
+    else {
+      load(small, 1280).then(() => {
+        const width = pickSize([1280, 1920, 2880], Math.max(w, (h * 16) / 9));
+        if (width > 1280 && !signal.aborted) load(large, width);
+      });
+    }
+    onScroll();
     return () => {
       stop.abort();
       sizes.disconnect();
       clearTimeout(rest);
-      cancelAnimationFrame(raf);
       urls.forEach((u) => URL.revokeObjectURL(u));
     };
   }, []);
 
-  const say = (i) => ({ className: 'pf-tour__say', style: i ? { opacity: 0, visibility: 'hidden' } : undefined });
+  const say = (i) => ({ className: i ? 'pf-tour__say' : 'pf-tour__say is-on' });
   return (
     <section className="pf-tour" ref={box} aria-label="Przejazd przez mieszkanie pokazowe">
       <div className="pf-tour__stage">
@@ -507,10 +508,9 @@ const FlatWalk = () => {
           <img src={`${M}/mieszkanie-1920.jpg`} srcSet={`${M}/mieszkanie-1280.jpg 1280w, ${M}/mieszkanie-1920.jpg 1920w, ${M}/mieszkanie-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Jasny salon z sofą, orzechową ścianą i wyjściem na balkon, w głębi jadalnia i kuchnia" fetchPriority="high" />
           <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
           <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
-          {PINS.map((p) => <span className="pf-pin" key={p.name} style={{ opacity: 0 }} aria-hidden="true"><b>{p.name}</b></span>)}
         </div>
         <div className="pf-tour__panel">
-          <div className="pf-tour__bar" aria-hidden="true">{BEATS.map((b) => <span key={b.to}><i /></span>)}</div>
+          <div className="pf-tour__bar" aria-hidden="true">{[0, 1, 2, 3].map((i) => <span key={i}><i className={i ? undefined : 'is-on'} /></span>)}</div>
           <div {...say(0)}>
             <h1>{nb('Film ze zdjęć, które masz już w ogłoszeniu')}</h1>
             <p>{nb('Dla biur nieruchomości i agentów. Ok. 30 sekund płynnego ruchu przez dom lub mieszkanie, z muzyką i logo biura.')}</p>

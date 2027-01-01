@@ -29,7 +29,17 @@ Salon z `salon-probny.jpg` odtworzony jako scena 3D: aparat i wymiary odczytane 
 Przejazd kamery (300 klatek, stała prędkość): `./mieszkanie.sh` pobiera brakujące skany i składa `flat.blend`, a `GPU=1 Blender -b --python anim.py -- flat.blend out-salon/s- 2880 96 0 299 1` liczy klatki (pomija gotowe). Widok za oknem robi `view_fix.py`.
 `salon_film.py <klatki JPEG> frontend/public/media/nieruchomosci` składa z klatek filmy i zdjęcia na podstronę (30 kl./s, wyrównane światło).
 
-## Przekrój i nazwy pomieszczeń na stronie
+## Przekrój mieszkania na stronie
 
 - `python przekroj.py 2400 72 out/cut-final.png 48,20,59` liczy mieszkanie otwarte od góry (ok. 2,5 min na 4 rdzeniach w chmurze, przezroczyste tło). Na stronie: `przekroj-1200/1600/2400.webp`, z cieniem wygaszonym przy krawędziach obrazu.
-- `python pins.py` zapisuje `out/pins.json`: położenie nazw pomieszczeń w kadrze oraz trasę i pole widzenia kamery na przekroju. Wynik jest w `frontend/src/data/showFlat.js`. Po zmianie trasy kamery albo ujęcia przekroju policzyć od nowa.
+- `python pins.py` zapisuje `out/pins.json`: trasę i pole widzenia kamery na przekroju. Wynik jest w `frontend/src/data/showFlat.js`. Po zmianie trasy kamery albo ujęcia przekroju policzyć od nowa.
+
+## Płynny przejazd na stronę (60 klatek na sekundę)
+
+Strona odtwarza gotowe ruchy kamery, zamiast przeskakiwać po klatkach. `plynnie.py` układa je z 300 policzonych klatek (`/tmp/fr/s-0000.jpg`…): otwarcie, trzy ruchy w przód i trzy w tył, każdy z łagodnym startem i zatrzymaniem. Klatki pośrednie powstają z prawdziwej geometrii sceny, nie ze zgadywania ruchu.
+
+1. `python plynnie.py plan` zapisuje listę potrzebnych miejsc kamery.
+2. `python geo.py /tmp/z 2880 @/tmp/need0` (i `need1` równolegle) liczy odległości w scenie, ok. 1 s na klatkę.
+3. `python plynnie.py frames K 4` dla K = 0…3 równolegle, potem `python plynnie.py encode KATALOG`.
+
+Czasy ruchów są też wpisane w `MOVES` w `PropertyFilmPage.jsx`. Przy zmianie `OPEN`, `MOVE` lub `HOLD` zmienić oba miejsca. Potrzebne: bpy, opencv, OpenEXR, ffmpeg.

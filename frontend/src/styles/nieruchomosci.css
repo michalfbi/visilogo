@@ -2,7 +2,7 @@
  * /filmy-dla-nieruchomosci (pages/PropertyFilmPage.jsx). Scoped under .pf.
  * Idea: a bright show flat framed in deep blue, with one warm accent, like lamp light at dusk.
  * Type: Instrument Sans (self-hosted variable, SIL OFL) for everything: 500 for headings and figures, 400 for text.
- * Signature: our own 3D flat, used twice: the scroll glide with pinned room names, and the cut-open view with the camera route.
+ * Signature: our own 3D flat, used twice: the scroll glide, and the cut-open view with the camera route.
  * Square corners and hairlines, like an architect's drawing. The render is never darkened: words sit on panels.
  */
 @font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/instrument-sans-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
@@ -52,18 +52,17 @@
 .pf-tour { position: relative; height: 320vh; background: var(--night); color: var(--white); }
 .pf-tour__stage { position: sticky; top: var(--bar); height: calc(100vh - var(--bar)); height: calc(100svh - var(--bar)); overflow: hidden; }
 .pf-tour__view { position: absolute; inset: 0; overflow: hidden; }
-.pf-tour__view img, .pf-tour__view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 46%) 50%; }
+.pf-tour__view img, .pf-tour__view video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42% 50%; }
 .pf-tour__view video { opacity: 0; }
-.pf-pin { position: absolute; z-index: 1; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
-.pf-pin::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1px var(--night); }
-.pf-pin::after { content: ""; position: absolute; left: -.5px; bottom: 4px; width: 1px; height: 34px; background: var(--white); }
-.pf-pin b { position: absolute; bottom: 38px; left: 0; transform: translateX(-50%); padding: 5px 11px 6px; background: var(--white); color: var(--ink); font: 500 15px/1.2 var(--head); white-space: nowrap; }
 .pf-tour__panel { position: absolute; z-index: 2; right: var(--side); bottom: 0; display: grid; align-content: start; width: min(600px, 46vw); padding: 30px 40px 40px; background: var(--night); }
 .pf-tour__bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 28px; }
 .pf-tour__bar span { height: 2px; background: #3a4a5a; }
-.pf-tour__bar i { display: block; height: 100%; background: var(--lamp); transform: scaleX(0); transform-origin: 0 0; }
-.pf-tour__bar span:first-child i { transform: none; }
-.pf-tour__say { grid-area: 2 / 1; will-change: transform, opacity; }
+.pf-tour__bar i { display: block; height: 100%; background: var(--lamp); transform: scaleX(0); transform-origin: 0 0; transition: transform .9s cubic-bezier(.4, 0, .2, 1); }
+.pf-tour__bar i.is-on { transform: none; }
+/* The old words leave at once, the new ones arrive while the camera is still gliding. */
+.pf-tour__say { grid-area: 2 / 1; opacity: 0; visibility: hidden; transform: translateY(22px); transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
+.pf-tour__say.is-past { transform: translateY(-22px); }
+.pf-tour__say.is-on { opacity: 1; visibility: visible; transform: none; transition: opacity .7s ease .55s, transform .9s cubic-bezier(.2, .7, .2, 1) .55s, visibility 0s .55s; }
 .pf .pf-tour__say h1, .pf .pf-tour__say h2 { font-size: clamp(30px, 3.1vw, 46px); line-height: 1.1; }
 .pf-tour__say p { margin-top: 16px; color: #dbe3ea; }
 .pf .pf-tour__say .pf-tour__price { font-size: clamp(54px, 5.6vw, 84px); letter-spacing: -.045em; line-height: 1; white-space: nowrap; }
@@ -185,8 +184,7 @@
   .pf-tour__say p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
   .pf-tour__act { margin-top: 16px; }
   .pf-tour__act .pf-btn { min-height: 50px; padding: 0 24px; }
-  .pf-pin b { font-size: 14px; }
-  .pf-shots { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+    .pf-shots { grid-template-columns: 1fr 1fr; gap: 28px 12px; }
   .pf-shots h3 { margin-top: 10px; font-size: 17px; }
   .pf-shots h3 span { display: block; font-size: 15px; }
   .pf-shots p { font-size: 15px; line-height: 1.45; }
@@ -208,8 +206,7 @@
   .pf .pf-tour__say h1, .pf .pf-tour__say h2 { font-size: 64px; }
   .pf .pf-tour__say .pf-tour__price { font-size: 112px; }
   .pf-tour__panel { width: 860px; padding: 40px 56px 56px; }
-  .pf-pin b, .pf-shots p, .pf-cut__stops button { font-size: 20px; }
-  .pf-shots h3 { font-size: 24px; }
+    .pf-shots h3 { font-size: 24px; }
   .pf-nav .pf-btn { min-height: 54px; font-size: 19px; }
   .pf-truth h2 { font-size: 54px; }
   .pf-btn, .pf-field input { font-size: 20px; }
@@ -221,7 +218,6 @@
 @media (prefers-reduced-motion: reduce) {
   .pf-tour, .pf-tour__stage { height: auto; overflow: visible; position: relative; top: auto; }
   .pf-tour__view { position: relative; inset: auto; height: 64vh; }
-  .pf-tour__view video, .pf-tour__bar, .pf-pin { display: none; }
-  .pf-tour__panel { position: static; width: auto; gap: 44px; padding: 36px var(--side); }
+  .pf-tour__view video, .pf-tour__bar,   .pf-tour__panel { position: static; width: auto; gap: 44px; padding: 36px var(--side); }
   .pf-tour__say { grid-area: auto; opacity: 1 !important; visibility: visible !important; transform: none !important; }
 }
