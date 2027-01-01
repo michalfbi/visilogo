@@ -8,6 +8,7 @@ import { PHONE_DISPLAY, PHONE_HREF, SITE_URL } from '../lib/site';
 import { trackFilmPlay } from '../lib/tracking';
 import { sendLead } from '../lib/leads';
 import { nb } from '../lib/typo';
+import { FAN, PINS, ROUTE } from '../data/showFlat';
 import { HONEYPOT_NAME, useSpamGuard } from '../lib/spamGuard';
 import '../styles/nieruchomosci.css';
 
@@ -20,27 +21,39 @@ import '../styles/nieruchomosci.css';
 export const PROPERTY_FILM_PATH = '/filmy-dla-nieruchomosci';
 const M = '/media/nieruchomosci';
 
+const SHOTS = [
+  { file: 'przedpokoj', room: 'Przedpokój', text: 'Od progu widać salon na końcu korytarza.' },
+  { file: 'salon', room: 'Salon', text: 'Kamera płynie obok sofy w stronę jadalni.' },
+  { file: 'kuchnia', room: 'Kuchnia z jadalnią', text: 'Zbliżenie do stołu, aneks zostaje w tle.' },
+  { file: 'sypialnia', room: 'Sypialnia', text: 'Powolny ruch od okna do zabudowanej szafy.' },
+  { file: 'lazienka', room: 'Łazienka', text: 'Krótki najazd od umywalki do prysznica.' },
+  { file: 'balkon', room: 'Balkon', text: 'Ostatnie ujęcie: widok i logo biura.' },
+];
+
 const FACTS = [
-  ['Długość', 'ok. 30 sekund'],
-  ['Ujęcia', 'ok. 6, każde z innego zdjęcia'],
-  ['Format', 'poziomy 16:9, na stronę oferty, YouTube i Facebooka'],
-  ['Muzyka', 'w cenie'],
-  ['Logo biura', 'w cenie'],
+  ['Długość', 'ok. 30 sekund, ok. 6 ujęć, każde z innego zdjęcia'],
+  ['Plik', 'poziomy film 16:9 na stronę oferty, YouTube i Facebooka oraz do wysłania kupującemu'],
+  ['Muzyka i logo biura', 'w cenie'],
   ['Lektor', 'na życzenie, w cenie'],
   ['Poprawki', 'jedna runda w cenie'],
+  ['Wersja pionowa', 'osobne ujęcia, wyceniamy ją oddzielnie'],
 ];
 
 const STEPS = [
-  { title: 'Wysyłasz zdjęcia', text: 'Te same, które trafiają do ogłoszenia. Najlepiej co najmniej sześć ostrych, poziomych kadrów. Nie potrzebujemy ekipy ani drugiej wizyty na miejscu.' },
-  { title: 'Robimy ujęcia i montaż', text: 'Z każdego zdjęcia powstaje płynny przejazd kamery. Porównujemy go z oryginałem, a potem składamy film z muzyką i logo biura.' },
-  { title: 'Sprawdzasz i publikujesz', text: 'Znasz tę nieruchomość, więc ostatnie słowo należy do Ciebie. Po poprawkach dostajesz gotowy plik do ogłoszenia.' },
+  { title: 'Wysyłasz link do ogłoszenia', text: 'W ciągu jednego dnia roboczego mówimy, które zdjęcia nadają się do filmu, i potwierdzamy cenę oraz termin.' },
+  { title: 'Ustalamy kolejność ujęć', text: 'Przesyłasz wybrane zdjęcia i logo. Układamy je tak, jak prowadzisz kupującego: od wejścia, przez część dzienną, po balkon albo ogród.' },
+  { title: 'Robimy film', text: 'Każde ujęcie porównujemy ze zdjęciem. Potem montujemy całość z muzyką, logo i, jeśli chcesz, z lektorem.' },
+  { title: 'Sprawdzasz i publikujesz', text: 'Znasz tę nieruchomość, więc ostatnie słowo należy do Ciebie. Po poprawkach dostajesz gotowy plik.' },
 ];
 
 const FAQS = [
-  { q: 'Czy wystarczą zdjęcia z telefonu?', a: 'Tak, jeśli są ostre, jasne i poziome. Film nie poprawi ciemnego ani krzywego kadru, więc przed startem powiemy, których zdjęć lepiej nie używać.' },
+  { q: 'Jakie zdjęcia są potrzebne?', a: 'Najlepiej co najmniej sześć ostrych, jasnych i poziomych zdjęć, każde z innego miejsca. Mogą być z telefonu. Film nie naprawi ciemnego ani krzywego kadru, dlatego przed startem mówimy, których zdjęć lepiej nie używać.' },
+  { q: 'Czy ktoś musi przyjechać na miejsce?', a: 'Nie. Pracujemy tylko na przesłanych zdjęciach, więc film może powstać także wtedy, gdy mieszkanie jest już wynajęte albo klucze ma właściciel.' },
+  { q: 'Ile trwa przygotowanie filmu?', a: 'Termin podajemy razem z potwierdzeniem ceny, po obejrzeniu zdjęć. Zależy od liczby ujęć i od tego, czy film ma mieć lektora.' },
+  { q: 'Czy film będzie oznaczony jako zrobiony z pomocą AI?', a: 'Tak. Na filmie jest krótki napis, że ruch kamery stworzyła AI. Kupujący wie, co ogląda, a biuro nie ryzykuje zarzutu, że wprowadza w błąd.' },
+  { q: 'Kto musi zgodzić się na użycie zdjęć?', a: 'Biuro potrzebuje prawa do przerabiania zdjęć i zgody właściciela nieruchomości. Prosimy o potwierdzenie, zanim zaczniemy.' },
   { q: 'Czy zrobicie też wersję pionową, na rolki?', a: 'Tak. Pionowy film wymaga osobnych ujęć, dlatego wyceniamy go oddzielnie.' },
-  { q: 'Kto musi zgodzić się na użycie zdjęć?', a: 'Biuro potrzebuje prawa do przerabiania zdjęć i zgody właściciela nieruchomości. Prosimy o potwierdzenie przed rozpoczęciem pracy.' },
-  { q: 'Czy pokażecie nasz film innym?', a: 'Tylko za Waszą zgodą. Bez niej film trafia wyłącznie do biura.' },
+  { q: 'Czy pokażecie nasz film innym?', a: 'Tylko za zgodą biura. Bez niej film trafia wyłącznie do Was.' },
 ];
 
 const Mark = () => (
@@ -125,7 +138,7 @@ const PhotoToFilm = () => {
         <figcaption><b>Przed</b> jedno zdjęcie</figcaption>
       </figure>
       <figure>
-        <div className="pf-pair__film">
+        <div className="pf-film">
           <video ref={video} poster={`${M}/salon-film-start.jpg`} width="1920" height="1080" muted playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="Film z tego samego zdjęcia: kamera płynie obok sofy w stronę jadalni" />
           <button type="button" onClick={toggle}>{playing ? 'Zatrzymaj' : 'Odtwórz'}</button>
         </div>
@@ -223,9 +236,9 @@ const LeadForm = () => {
 /*
  * The first screen: each move of the scroll glides the camera through the show flat, from the living room to the dining table.
  * The flat is our own 3D scene (render/nieruchomosci/flat.py), rebuilt from the generated photo shown lower on the page.
- * WAY = camera [x, y, angle] along the walk, FOCUS = [progress, % of the picture kept in view on a narrow phone].
+ * The picture stays clean: the words sit on a panel, and the room names are pinned to real points of the scene.
+ * FOCUS = [progress, % of the picture kept in view on a narrow phone].
  */
-const WAY = [[0.0,0.0,90.0],[0.02,0.08,90.0],[0.08,0.24,90.1],[0.13,0.4,90.1],[0.18,0.57,90.2],[0.23,0.73,90.2],[0.29,0.9,90.3],[0.34,1.06,90.4],[0.4,1.23,90.5],[0.46,1.39,90.6],[0.52,1.55,90.8],[0.59,1.71,91.0],[0.65,1.87,91.2],[0.72,2.03,91.4],[0.79,2.19,91.7],[0.85,2.35,92.1],[0.9,2.5,92.4],[0.95,2.67,92.9],[1.0,2.83,93.4],[1.04,3.0,94.0],[1.07,3.17,94.7],[1.11,3.34,95.6],[1.13,3.51,96.5],[1.15,3.69,97.7],[1.16,3.86,99.0],[1.17,4.03,100.6],[1.16,4.2,102.4],[1.16,4.38,104.5],[1.15,4.55,106.7],[1.14,4.72,108.9],[1.14,4.8,110.0]];
 const FOCUS = [[0,40],[.4,46],[.75,38],[1,42]];
 // The clip starts and stops softly. Read through this table, every bit of scroll moves the camera the same distance.
 const PACE = [.0,.043,.067,.091,.115,.139,.163,.187,.211,.235,.259,.284,.308,.332,.356,.38,.404,.428,.452,.476,.5,.524,.548,.572,.596,.62,.644,.668,.692,.716,.741,.765,.789,.813,.837,.861,.885,.909,.933,.957,1.0].map((n) => [n]);
@@ -248,24 +261,17 @@ const focusAt = (t) => {
   const [a, b] = [FOCUS[i - 1], FOCUS[i]];
   return a[1] + ((b[1] - a[1]) * (t - a[0])) / (b[0] - a[0]);
 };
-const WAY_LINE = `M${WAY.map(([x, y]) => `${x} ${-y}`).join('L')}`;
-const viewCone = ([x, y, deg]) => {
-  const r = (deg * Math.PI) / 180;
-  const ray = (a) => `${(x + Math.cos(a) * 2.4).toFixed(2)} ${(-(y + Math.sin(a) * 2.4)).toFixed(2)}`;
-  return `M${x.toFixed(2)} ${(-y).toFixed(2)}L${ray(r + 0.8)}A2.4 2.4 0 0 1 ${ray(r - 0.8)}Z`;
-};
-
 const FlatWalk = () => {
   const box = useRef(null);
 
   useEffect(() => {
     const root = box.current;
     if (PRERENDER || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const stage = root.querySelector('.pf-tour__stage');
+    const view = root.querySelector('.pf-tour__view');
     const says = [...root.querySelectorAll('.pf-tour__say')];
-    const dim = root.querySelector('.pf-tour__dim');
-    const cone = root.querySelector('.pf-tour__cone');
-    const dot = root.querySelector('.pf-tour__cam');
+    const bars = [...root.querySelectorAll('.pf-tour__bar i')];
+    const pins = [...root.querySelectorAll('.pf-pin')];
+    const nav = document.querySelector('.pf-nav');
     const [small, large] = root.querySelectorAll('video');
     const stop = new AbortController();
     const { signal } = stop;
@@ -278,28 +284,45 @@ const FlatWalk = () => {
     let clock = 0;
     let raf = 0;
 
+    let size = [0, 0, 0];
+    const measure = () => { size = [view.offsetWidth, view.offsetHeight, nav.offsetHeight]; last = -1; };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(view);
+    measure();
+
     const draw = (t) => {
-      let shade = 0.3;
       says.forEach((el, i) => {
         const { from, to } = BEATS[i];
         const o = clamp(Math.min((t - from) / 0.05, (to - t) / 0.05), 0, 1);
         el.style.opacity = o;
         el.style.visibility = o ? 'visible' : 'hidden';
         // In from below, out at the top, with the direction of the scroll.
-        el.style.transform = `translateY(${(1 - o) * (t < (from + to) / 2 ? 72 : -72)}px)`;
-        shade = Math.max(shade, o);
+        el.style.transform = `translateY(${(1 - o) * (t < (from + to) / 2 ? 40 : -40)}px)`;
       });
-      dim.style.opacity = shade;
-      const cam = between(WAY, between(PACE, t)[0]);
-      cone.setAttribute('d', viewCone(cam));
-      dot.setAttribute('cx', cam[0]);
-      dot.setAttribute('cy', -cam[1]);
-      stage.style.setProperty('--focus', `${focusAt(t)}%`);
+      bars.forEach((el, i) => { el.style.transform = `scaleX(${clamp((t - (i ? BEATS[i - 1].to : -0.1)) / (i ? 0.1 : 0.01), 0, 1)})`; });
+      // Same crop as object-fit: cover, so a label stays on its point of the picture.
+      const [w, h] = size;
+      const focus = w < 760 ? focusAt(t) : 46;
+      view.style.setProperty('--focus', `${focus}%`);
+      const pw = Math.max(w, (h * 16) / 9);
+      const ph = (pw * 9) / 16;
+      const row = between(PACE, t)[0] * (ROUTE.length - 1);
+      const k = Math.min(ROUTE.length - 2, Math.floor(row));
+      pins.forEach((el, i) => {
+        const a = PINS[i].at[k];
+        const b = PINS[i].at[k + 1];
+        if (!a || !b) { el.style.opacity = 0; return; }
+        const x = ((a[0] + (b[0] - a[0]) * (row - k)) / 100) * pw - (pw - w) * (focus / 100);
+        const y = ((a[1] + (b[1] - a[1]) * (row - k)) / 100) * ph - (ph - h) / 2;
+        el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        el.style.opacity = clamp(Math.min(x - 50, w - 60 - x, y - 90, h * 0.82 - y) / 30, 0, 1);
+      });
     };
     const place = (v) => {
       const s = between(PACE, now)[0] * (v.duration - 0.03);
       if (!v.seeking && Math.abs(v.currentTime - s) > 0.012) v.currentTime = s;
     };
+    const walk = () => root.offsetHeight - window.innerHeight + size[2];
     const tick = (ms = 0) => {
       const dt = Math.min(50, ms - clock || 16);
       clock = ms;
@@ -307,7 +330,7 @@ const FlatWalk = () => {
         set = Math.min(1, set + dt / 2600);
         lead = 1 - (1 - set) ** 3;
       }
-      const scrolled = clamp(-root.getBoundingClientRect().top / (root.offsetHeight - window.innerHeight), 0, 1);
+      const scrolled = clamp((size[2] - root.getBoundingClientRect().top) / walk(), 0, 1);
       const start = LEAD * lead;
       const want = start + (1 - start) * scrolled;
       now += (want - now) * (1 - Math.exp(-dt / 70));
@@ -325,8 +348,7 @@ const FlatWalk = () => {
      * The four stops are evenly spaced; a fifth one is the section below. Zooming, the ends of the walk and the rest of the page scroll as usual.
      */
     const fly = { on: false, to: 0, k: 0, end: 0 };
-    const top = () => root.getBoundingClientRect().top + window.scrollY;
-    const walk = () => root.offsetHeight - window.innerHeight;
+    const top = () => root.getBoundingClientRect().top + window.scrollY - size[2];
     const final = BEATS.length - 1;
     const stopAt = (i) => Math.round(i > final ? top() + root.offsetHeight : top() + (walk() * i) / final);
     const goTo = (i) => {
@@ -462,7 +484,7 @@ const FlatWalk = () => {
       video = el;
       el.style.opacity = 1;
     };
-    const shown = Math.max(stage.offsetWidth, (stage.offsetHeight * 16) / 9);
+    const shown = Math.max(size[0], (size[1] * 16) / 9);
     const width = window.innerWidth < 760 ? 1280 : pickSize([1920, 2880], shown);
     load(small, 1280).then(() => {
       if (width > 1280 && !signal.aborted) load(large, width);
@@ -470,6 +492,7 @@ const FlatWalk = () => {
     tick();
     return () => {
       stop.abort();
+      sizes.disconnect();
       clearTimeout(rest);
       cancelAnimationFrame(raf);
       urls.forEach((u) => URL.revokeObjectURL(u));
@@ -478,51 +501,147 @@ const FlatWalk = () => {
 
   const say = (i) => ({ className: 'pf-tour__say', style: i ? { opacity: 0, visibility: 'hidden' } : undefined });
   return (
-    <section className="pf-tour" ref={box} aria-label="Spacer po mieszkaniu">
+    <section className="pf-tour" ref={box} aria-label="Przejazd przez mieszkanie pokazowe">
       <div className="pf-tour__stage">
-        <img src={`${M}/mieszkanie-1920.jpg`} srcSet={`${M}/mieszkanie-1280.jpg 1280w, ${M}/mieszkanie-1920.jpg 1920w, ${M}/mieszkanie-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Jasny salon z sofą, orzechową ścianą i wyjściem na balkon, w głębi jadalnia i kuchnia" fetchPriority="high" />
-        <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
-        <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
-        <div className="pf-tour__dim" />
-        <div {...say(0)}>
-          <h1>{nb('Pokaż mieszkanie w ruchu. Wystarczą zdjęcia z ogłoszenia.')}</h1>
-          <p>{nb('Dla biur nieruchomości i agentów. Przewiń w dół i przejdź przez salon.')}</p>
-          <div className="pf-tour__act">
-            <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
-            <span>od 199 zł za film</span>
+        <div className="pf-tour__view">
+          <img src={`${M}/mieszkanie-1920.jpg`} srcSet={`${M}/mieszkanie-1280.jpg 1280w, ${M}/mieszkanie-1920.jpg 1920w, ${M}/mieszkanie-2880.jpg 2880w`} sizes="max(100vw, 178vh)" alt="Jasny salon z sofą, orzechową ścianą i wyjściem na balkon, w głębi jadalnia i kuchnia" fetchPriority="high" />
+          <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+          <video muted playsInline preload="none" aria-hidden="true" tabIndex={-1} />
+          {PINS.map((p) => <span className="pf-pin" key={p.name} style={{ opacity: 0 }} aria-hidden="true"><b>{p.name}</b></span>)}
+        </div>
+        <div className="pf-tour__panel">
+          <div className="pf-tour__bar" aria-hidden="true">{BEATS.map((b) => <span key={b.to}><i /></span>)}</div>
+          <div {...say(0)}>
+            <h1>{nb('Film ze zdjęć, które masz już w ogłoszeniu')}</h1>
+            <p>{nb('Dla biur nieruchomości i agentów. Ok. 30 sekund płynnego ruchu przez dom lub mieszkanie, z muzyką i logo biura.')}</p>
+            <div className="pf-tour__act">
+              <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
+              <span>od 199 zł za film</span>
+            </div>
+          </div>
+          <div {...say(1)}>
+            <h2>{nb('Kupujący od razu widzi układ')}</h2>
+            <p>{nb('Z osobnych zdjęć trzeba go sobie złożyć w głowie. W ruchu widać, jak salon przechodzi w jadalnię i kuchnię.')}</p>
+          </div>
+          <div {...say(2)}>
+            <h2>{nb('Bez ekipy i bez drugiej wizyty')}</h2>
+            <p>{nb('Pracujemy na zdjęciach z ogłoszenia. Nie umawiasz operatora, właściciela ani kluczy.')}</p>
+          </div>
+          <div {...say(3)}>
+            <h2 className="pf-tour__price"><small>od</small> 199 zł</h2>
+            <p>{nb('za film jednego domu lub mieszkania. Muzyka, logo biura i runda poprawek są w cenie.')}</p>
+            <div className="pf-tour__act">
+              <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
+            </div>
           </div>
         </div>
-        <div {...say(1)}>
-          <h2>{nb('Kupujący widzi, jak salon łączy się z jadalnią i kuchnią')}</h2>
-          <p>{nb('Zdjęcia pokazują pomieszczenia osobno. Film pokazuje, jak się przez nie przechodzi.')}</p>
-        </div>
-        <div {...say(2)}>
-          <h2>{nb('Około sześciu ujęć, każde z innego zdjęcia')}</h2>
-          <p>{nb('Razem ok. 30 sekund, z muzyką i logo biura w cenie.')}</p>
-        </div>
-        <div {...say(3)}>
-          <h2 className="pf-tour__price"><small>od</small> 199 zł</h2>
-          <p>{nb('za film jednej nieruchomości, domu albo mieszkania')}</p>
-          <div className="pf-tour__act">
-            <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
-          </div>
-        </div>
-        <svg className="pf-tour__plan" viewBox="-2.4 -9.1 6.7 9.9" aria-hidden="true">
-          <path className="pf-tour__cone" d={viewCone(WAY[0])} />
-          <g className="pf-tour__thin">
-            <path d="M-1.45 -5.35V-2.5H-.4V-4.15H.3V-5.2H-.4V-5.35z" />
-            <circle cx=".27" cy="-3.02" r=".45" />
-            <path d="M1.7 -4.64H2.1V-2.54H1.7z" />
-            <path d="M-1.02 -7V-6.13H.75V-7z" />
-            <path d="M-1.93 -8.25H2.08" />
-          </g>
-          <path className="pf-tour__wall" d="M2.1 .4V-5.18H4.1M4.1 -6.65H2.1V-8.8H-2.1V-7.66M-2.1 -6.28V-3.94M-2.1 -.4V.4" />
-          <path className="pf-tour__glass" d="M-2.1 -7.66V-6.28M-2.1 -3.94V-.4" />
-          <path className="pf-tour__way" d={WAY_LINE} />
-          <circle className="pf-tour__cam" cx={WAY[0][0]} cy={-WAY[0][1]} r=".17" />
-        </svg>
       </div>
     </section>
+  );
+};
+
+/* The same flat cut open and seen from above: the camera on its route, in step with what it sees. */
+const STOPS = [
+  { at: 0, name: 'Przy wejściu do salonu' },
+  { at: 0.36, name: 'Przy stoliku' },
+  { at: 0.7, name: 'Między salonem a jadalnią' },
+  { at: 1, name: 'Przy stole' },
+];
+const points = (row) => row.map((n, i) => `${i % 2 ? ',' : ' '}${Math.round(n)}`).join('').trim();
+
+const CutFlat = () => {
+  const box = useRef(null);
+  const video = useRef(null);
+  const [near, setNear] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  const wish = useRef(true);
+
+  useEffect(() => {
+    const v = video.current;
+    if (PRERENDER) return undefined;
+    wish.current = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cam = box.current.querySelector('.pf-cut__cam');
+    const fan = box.current.querySelector('.pf-cut__fan');
+    let raf = 0;
+    let wait = 0;
+    let visible = false;
+    let was = -1;
+    const start = () => { if (visible && wish.current) v.play().catch(() => {}); };
+    const follow = () => {
+      if (v.duration && v.currentTime !== was) {
+        was = v.currentTime;
+        const t = was / v.duration;
+        const [x, y] = between(ROUTE, t);
+        cam.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+        fan.setAttribute('points', points(between(FAN, t)));
+        setNear(STOPS.reduce((best, s, i) => (Math.abs(s.at - t) < Math.abs(STOPS[best].at - t) ? i : best), 0));
+      }
+      raf = requestAnimationFrame(follow);
+    };
+    const load = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      load.disconnect();
+      v.preload = 'auto';
+      v.src = `${M}/mieszkanie-${pickSize([1280, 1920], v.offsetWidth)}.mp4`;
+    }, { rootMargin: '500px' });
+    load.observe(v);
+    const seen = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      cancelAnimationFrame(raf);
+      clearTimeout(wait);
+      if (visible) {
+        raf = requestAnimationFrame(follow);
+        start();
+      } else v.pause();
+    }, { threshold: 0.3 });
+    seen.observe(box.current);
+    const again = () => { wait = setTimeout(start, 2200); };
+    v.addEventListener('canplay', start, { once: true });
+    v.addEventListener('ended', again);
+    return () => {
+      load.disconnect();
+      seen.disconnect();
+      clearTimeout(wait);
+      cancelAnimationFrame(raf);
+      v.removeEventListener('canplay', start);
+      v.removeEventListener('ended', again);
+    };
+  }, []);
+
+  const jump = (at) => {
+    const v = video.current;
+    wish.current = false;
+    v.pause();
+    if (v.duration) v.currentTime = at * (v.duration - 0.04);
+  };
+  const toggle = () => {
+    wish.current = !playing;
+    if (playing) video.current.pause();
+    else video.current.play().catch(() => {});
+  };
+
+  return (
+    <div className="pf-cut" ref={box}>
+      <div className="pf-cut__flat">
+        <img src={`${M}/przekroj-1600.webp`} srcSet={`${M}/przekroj-1200.webp 1200w, ${M}/przekroj-1600.webp 1600w, ${M}/przekroj-2400.webp 2400w`} sizes="(max-width: 960px) 100vw, 60vw" width="1600" height="900" loading="lazy" alt="Mieszkanie pokazowe w przekroju, widok z góry: sofa i stolik, dalej stół z czterema krzesłami i aneks kuchenny" />
+        <svg viewBox="0 0 1600 900" aria-hidden="true">
+          <polygon className="pf-cut__fan" points={points(FAN[0])} />
+          <polyline className="pf-cut__way" points={points(ROUTE.flat())} />
+          <g className="pf-cut__cam" transform={`translate(${ROUTE[0].join(' ')})`}><circle r="26" /><circle r="13" /></g>
+        </svg>
+      </div>
+      <div className="pf-cut__side">
+        <div className="pf-film">
+          <video ref={video} poster={`${M}/mieszkanie-1280.jpg`} width="1920" height="1080" muted playsInline preload="none" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} aria-label="To samo mieszkanie z perspektywy kamery, przejazd od salonu do jadalni" />
+          <button type="button" onClick={toggle}>{playing ? 'Zatrzymaj' : 'Odtwórz'}</button>
+        </div>
+        <div className="pf-cut__stops" role="group" aria-label="Miejsce kamery">
+          {STOPS.map((s, i) => (
+            <button type="button" key={s.name} aria-pressed={near === i} onClick={() => jump(s.at)}>{s.name}</button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -554,10 +673,14 @@ const PropertyFilmPage = () => (
       </Link>
       <nav aria-label="Sekcje">
         <a href="#przejazd">Przed i po</a>
+        <a href="#uklad">Układ mieszkania</a>
         <a href="#zakres">Zakres i cena</a>
         <a href="#pytania">Pytania</a>
       </nav>
-      <a className="pf-nav__tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+      <div className="pf-nav__act">
+        <a className="pf-nav__tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+        <a className="pf-btn pf-btn--lamp" href="#zamow">Zapytaj o film</a>
+      </div>
     </header>
 
     <FlatWalk />
@@ -565,20 +688,49 @@ const PropertyFilmPage = () => (
     <section className="pf-band pf-night" id="przejazd">
       <div className="pf-wrap">
         <div className="pf-head">
-          <h2>{nb('Przed: zdjęcie. Po: film.')}</h2>
-          <p>{nb('Zdjęcie to kadr, jaki trafia do ogłoszenia. Film powstał z tego jednego zdjęcia, bez kamery i bez wizyty na miejscu. Tak samo powstanie film z Twoich zdjęć.')}</p>
+          <h2>{nb('Jedno zdjęcie i sześć sekund filmu')}</h2>
+          <p>{nb('Zdjęcie to kadr, jaki trafia do ogłoszenia. Ujęcie powstało tylko z niego, bez kamery na miejscu. Kamera płynie równo, bez szarpnięć i nagłych przyspieszeń.')}</p>
         </div>
         <PhotoToFilm />
-        <p className="pf-small">{nb('To mieszkanie pokazowe. Zdjęcie i ruch kamery w filmie stworzyła AI, a spacer na początku strony to nasza wizualizacja 3D tego samego salonu. Nie jest to oferta sprzedaży ani realizacja dla klienta.')}</p>
+        <p className="pf-small">{nb('To mieszkanie pokazowe. Zdjęcia i ruch kamery w tym ujęciu stworzyła AI, a przejazd na początku strony i przekrój niżej to nasza wizualizacja 3D tego samego salonu. Nie jest to oferta sprzedaży ani realizacja dla klienta.')}</p>
+      </div>
+    </section>
+
+    <section className="pf-band" id="ujecia">
+      <div className="pf-wrap">
+        <div className="pf-head">
+          <h2>{nb('Sześć zdjęć układa się w jedną prezentację')}</h2>
+          <p>{nb('Ujęcia idą w takiej kolejności, w jakiej oprowadzasz kupującego. Tak wyglądałby plan filmu dla naszego mieszkania pokazowego.')}</p>
+        </div>
+        <ol className="pf-shots">
+          {SHOTS.map((s, i) => (
+            <li key={s.file}>
+              <img src={`${M}/kadr-${s.file}-1280.jpg`} srcSet={`${M}/kadr-${s.file}-640.jpg 640w, ${M}/kadr-${s.file}-1280.jpg 1280w`} sizes="(max-width: 760px) 50vw, 32vw" width="1280" height="720" loading="lazy" alt="" />
+              <h3><span>{`0:${String(i * 5).padStart(2, '0')}`}</span>{s.room}</h3>
+              <p>{nb(s.text)}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section className="pf-band pf-plan" id="uklad">
+      <div className="pf-wrap">
+        <div className="pf-head">
+          <h2>{nb('Jeden przejazd pokazuje całą część dzienną')}</h2>
+          <p>{nb('Zobacz z góry, którędy płynie kamera i co w tym czasie widzi kupujący. Wybierz miejsce albo obejrzyj cały przejazd.')}</p>
+        </div>
+        <CutFlat />
+        <p className="pf-small">{nb('Wizualizacja 3D mieszkania pokazowego. Do filmu dla biura nie potrzebujemy projektu ani modelu, wystarczą zdjęcia.')}</p>
       </div>
     </section>
 
     <section className="pf-band" id="zakres">
       <div className="pf-wrap pf-sheet">
         <div className="pf-sheet__price">
-          <h2>Karta filmu</h2>
+          <h2>{nb('Co dostaje biuro i ile to kosztuje')}</h2>
           <p className="pf-price"><small>od</small> <span>199 zł</span></p>
-          <p>{nb('za film jednej nieruchomości, domu albo mieszkania')}</p>
+          <p>{nb('za film jednego domu lub mieszkania. Cenę potwierdzamy po obejrzeniu zdjęć, zanim zaczniemy pracę.')}</p>
           <a className="pf-btn pf-btn--night" href="#zamow">Zapytaj o film</a>
         </div>
         <dl className="pf-facts">
@@ -592,9 +744,9 @@ const PropertyFilmPage = () => (
       </div>
     </section>
 
-    <section className="pf-band pf-band--join">
+    <section className="pf-band pf-band--join" id="wspolpraca">
       <div className="pf-wrap">
-        <h2>Od zdjęć do filmu</h2>
+        <h2>{nb('Od linku do gotowego filmu')}</h2>
         <ol className="pf-steps">
           {STEPS.map((s) => (
             <li key={s.title}>
@@ -606,18 +758,26 @@ const PropertyFilmPage = () => (
       </div>
     </section>
 
-    <section className="pf-truth">
-      <img src={`${M}/balkon-1920.jpg`} alt="" width="1920" height="1080" loading="lazy" />
-      <div className="pf-truth__copy">
-        <h2>{nb('Film ma się zgadzać ze zdjęciem')}</h2>
-        <p>{nb('Każde ujęcie porównujemy ze zdjęciem: układ, meble, okna i widok mają się zgadzać. Nie dodajemy mebli i nie poprawiamy wnętrz.')}</p>
-        <p>{nb('Kiedy kamera się przesuwa, odsłania miejsca, których zdjęcie nie pokazało, na przykład podłogę za sofą albo to, co zasłania krzesło. Te fragmenty dorysowuje AI. W filmie z salonu są to drzwi, które pod koniec wyłaniają się zza orzechowej ściany. Takie miejsca wskażemy przed publikacją, a na filmie będzie napis, że ruch kamery stworzyła AI.')}</p>
+    <section className="pf-band pf-night" id="zgodnosc">
+      <div className="pf-wrap pf-truth">
+        <figure>
+          <div className="pf-truth__frame">
+            <img src={`${M}/salon-film-koniec-1920.jpg`} srcSet={`${M}/salon-film-koniec-1280.jpg 1280w, ${M}/salon-film-koniec-1920.jpg 1920w`} sizes="(max-width: 960px) 100vw, 58vw" width="1920" height="1080" loading="lazy" alt="Ostatnia klatka ujęcia salonu: zza orzechowej ściany wyłaniają się białe drzwi, których nie było na zdjęciu" />
+            <span aria-hidden="true" />
+          </div>
+          <figcaption>{nb('Ostatnia klatka ujęcia z salonu. Zaznaczonych drzwi nie było na zdjęciu, dorysowała je AI.')}</figcaption>
+        </figure>
+        <div>
+          <h2>{nb('Film musi się zgadzać z mieszkaniem')}</h2>
+          <p>{nb('Układ, meble, okna i widok porównujemy ze zdjęciem w każdym ujęciu. Nie dodajemy mebli i nie poprawiamy wnętrz.')}</p>
+          <p>{nb('Gdy kamera się przesuwa, odsłania miejsca, których zdjęcie nie pokazało. Te fragmenty dorysowuje AI, tak jak drzwi na tej klatce. Wskazujemy je przed publikacją, a jeśli nie zgadzają się z rzeczywistością, skracamy albo zmieniamy ujęcie.')}</p>
+        </div>
       </div>
     </section>
 
     <section className="pf-band" id="pytania">
       <div className="pf-wrap pf-faq">
-        <h2>Pytania</h2>
+        <h2>{nb('Pytania agentów i biur')}</h2>
         <div>
           {FAQS.map((f) => (
             <details key={f.q}>
@@ -633,7 +793,7 @@ const PropertyFilmPage = () => (
       <div className="pf-wrap pf-end">
         <div>
           <h2>{nb('Od której nieruchomości zaczynamy?')}</h2>
-          <p>{nb('Wyślij link do ogłoszenia. W ciągu jednego dnia roboczego powiemy, czy zdjęcia nadają się na film, i potwierdzimy cenę oraz termin.')}</p>
+          <p>{nb('Wyślij link do ogłoszenia. W ciągu jednego dnia roboczego powiemy, które zdjęcia nadają się do filmu, i potwierdzimy cenę oraz termin. Zapytanie do niczego nie zobowiązuje.')}</p>
           <p>
             <a className="pf-tel" href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
