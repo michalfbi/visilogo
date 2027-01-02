@@ -18,7 +18,7 @@ import { nb } from '../lib/typo';
  * "Dla agencji": white-label website work for marketing agencies (decided 28.12.2026).
  * Agencies that find us write here instead of us writing to them (no cold e-mails).
  * No prices on the page: Michał sends the agency rates in the reply.
- * Honest scope: sites coded from scratch, not WordPress (Michał has no WordPress portfolio).
+ * Scope: sites coded from scratch or on WordPress, plus WordPress fixes (Michał, 2.01.2027).
  */
 export const AGENCY_PATH = '/dla-agencji';
 const DESCRIPTION = 'Strony internetowe pod marką Twojej agencji: wizytówki i landingi z Waszego projektu, poprawki i przyspieszanie stron. Stała cena i termin przed startem, zdalnie w całej Polsce.';
@@ -35,7 +35,7 @@ const rules = [
   ['Klient', 'nie kontaktuję się z Waszym klientem bez Waszej zgody'],
   ['Cena', 'stała cena i termin na piśmie przed startem'],
   ['Odbiór', 'po oddaniu krótki opis zmian, który możecie przekazać klientowi'],
-  ['Technologia', 'strony pisane od zera, szybkie na telefonie; nie pracuję na WordPressie'],
+  ['Technologia', 'strony pisane od zera albo na WordPressie, szybkie na telefonie; naprawiam też istniejące strony WordPress'],
 ];
 
 const steps = [
@@ -52,7 +52,7 @@ const faqs = [
   },
   {
     question: 'Czy robicie strony na WordPressie?',
-    answer: 'Nie. Piszę strony od zera, bez kreatora, dzięki czemu są lekkie i szybkie. Jeśli Wasz klient potrzebuje WordPressa, powiem to od razu.',
+    answer: 'Tak. Robię strony od zera albo na WordPressie, zależnie od tego, czego potrzebuje Wasz klient, i naprawiam też istniejące strony WordPress: błędy, wtyczki, szybkość.',
   },
   {
     question: 'Kto rozmawia z klientem?',
