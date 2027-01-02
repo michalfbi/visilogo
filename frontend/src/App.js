@@ -28,6 +28,7 @@ import Blog from './components/Blog';
 import BlogPost from './components/BlogPost';
 import Checkout from './pages/Checkout';
 import VideoPage, { VIDEO_PATH } from './pages/VideoPage';
+import PropertyFilmPage, { PROPERTY_FILM_PATH } from './pages/PropertyFilmPage';
 import DetailingPage, { DETAILING_PATH } from './pages/DetailingPage';
 import AuditPage, { AuditAutoPage, AuditDentalPage, AuditLocalPage } from './pages/AuditPage';
 import AuditReportPage from './pages/AuditReportPage';
@@ -101,6 +102,7 @@ const ROUTES = [
   ['/proces', ProcessPage],
   ['/realizacje', WorksPage],
   [VIDEO_PATH, VideoPage],
+  [PROPERTY_FILM_PATH, PropertyFilmPage],
   ['/blog', Blog],
   ['/blog/:slug', BlogPost],
   ['/zamowienie/:planId', Checkout],
